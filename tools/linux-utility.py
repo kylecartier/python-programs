@@ -812,26 +812,120 @@ if category == '1':
                     os.system('sudo shutdown now')
         
     if admin_tool == '14':
-        service = input('Enter service: ')
-        command = input('Enter command: ')
-        if service != '' and command == 'is-active':
-            os.system('sudo systemctl is-active ' + service)
-        if service != '' and command == 'is-enabled':
-            os.system('sudo systemctl is-enabled ' + service)
-        if service != '' and command == 'start':
-            os.system('sudo systemctl start ' + service)
-        if service != '' and command == 'stop':
-            os.system('sudo systemctl stop ' + service)
-        if service != '' and command == 'restart':
-            os.system('sudo systemctl restart ' + service)
-        if service != '' and command == 'reload':
-            os.system('sudo systemctl reload ' + service)
-        if service != '' and command == 'status':
-            os.system('sudo systemctl status ' + service)
-        if service == '' and command == '':
-            os.system('systemd --version')
-        else:
-            exit(0)
+        print('\nCommands')
+        print('-------------------------------------')
+        print('1.  disable service')
+        print('2.  enable service')
+        print('3.  is-active')
+        print('4.  is-enbabled')
+        print('5.  mask service')
+        print('6.  reload service')
+        print('7   restart service')
+        print('8.  start service')
+        print('9.  status of service')
+        print('10. stop service')
+        print('11. unmask service')
+        print('12. version of systemctl')
+        print('13. --full')
+                        
+        system_ctl = input('\nChoose an option: ')
+
+        if system_ctl == '1':
+            service = input('Enter service: ')
+            if service != '':
+                os.system('sudo systemctl disable ' + service)
+            else:
+                exit(0)
+        
+        if system_ctl == '2':
+            service = input('Enter service: ')
+            if service != '':
+                os.system('sudo systemctl enable ' + service)
+            else:
+                exit(0)
+
+        if system_ctl == '3':
+            service = input('Enter service: ')
+            if service != '':
+                os.system('sudo systemctl is-active ' + service)
+            else:
+                exit(0)
+
+        if system_ctl == '4':
+            service = input('Enter service: ')
+            if service != '':
+                os.system('sudo systemctl is-enabled ' + service)
+            else:
+                exit(0)
+
+        if system_ctl == '5':
+            service = input('Enter service: ')
+            if service != '':
+                os.system('sudo systemctl mask ' + service)
+            else:
+                exit(0)
+
+        if system_ctl == '6':
+            service = input('Enter service: ')
+            if service != '':
+                os.system('sudo systemctl reload ' + service)
+            else:
+                exit(0)
+
+        if system_ctl == '7':
+            service = input('Enter service: ')
+            if service != '':
+                os.system('sudo systemctl restart ' + service)
+            else:
+                exit(0)
+
+        if system_ctl == '8':
+            service = input('Enter service: ')
+            if service != '':
+                os.system('sudo systemctl start ' + service)
+            else:
+                exit(0)
+
+
+        if system_ctl == '9':
+            service = input('Enter service: ')
+            if service != '':
+                os.system('sudo systemctl status ' + service)
+            else:
+                exit(0)
+
+        if system_ctl == '10':
+            service = input('Enter service: ')
+            if service != '':
+                os.system('sudo systemctl stop ' + service)
+            else:
+                exit(0)
+
+        if system_ctl == '11':
+            service = input('Enter service: ')
+            if service != '':
+                os.system('sudo systemctl unmask ' + service)
+            else:
+                exit(0)
+
+        if system_ctl == '12':
+                os.system('sudo systemctl --version')
+
+        if system_ctl == '13':
+            service = input('Search for a service?: ')
+            if service == 'y':
+                service = input('Enter service: ')
+                if service != '':
+                    os.system('sudo systemctl --full | grep -n ' + service)
+                else:
+                    exit(0)
+            if service == 'n':        
+                os.system('sudo systemctl --full')
+            else:
+                exit(0)
+
+
+                
         
     if admin_tool == '15':
         print('\nCommands')
