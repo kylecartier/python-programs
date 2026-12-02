@@ -924,6 +924,9 @@ if category == '1':
             else:
                 exit(0)
 
+        else:
+            exit(0)
+
 
                 
         
