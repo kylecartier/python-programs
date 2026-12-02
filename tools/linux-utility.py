@@ -927,9 +927,6 @@ if category == '1':
         else:
             exit(0)
 
-
-                
-        
     if admin_tool == '15':
         print('\nCommands')
         print('-------------------------------------')
