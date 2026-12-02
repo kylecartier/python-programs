@@ -820,7 +820,7 @@ if category == '1':
         print('4.  is-enbabled')
         print('5.  mask service')
         print('6.  reload service')
-        print('7   restart service')
+        print('7.   restart service')
         print('8.  start service')
         print('9.  status of service')
         print('10. stop service')
