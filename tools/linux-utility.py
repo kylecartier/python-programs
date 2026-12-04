@@ -886,7 +886,6 @@ if category == '1':
             else:
                 exit(0)
 
-
         if system_ctl == '9':
             service = input('Enter service: ')
             if service != '':
@@ -2120,6 +2119,7 @@ if category == '4':
         os.system('yay -Yc')
         # os.system('sudo pacman -Rns $(pacman -Qtdq)')
         clear_cache = input('Do you want to clear package cache?: ')
+        next_dns = input('Do you want to install / configure / remove NextDNS?: ')
         if clear_cache == 'y':
             print('\nPackage Cache')
             print('-------------------------------------')
@@ -2130,7 +2130,9 @@ if category == '4':
                 os.system('yay -Sc --aur')
             if package_cache == '2':
                 os.system('sudo pacman -S --needed pacman-contrib && paccache -ruk0 && paccache -rk3')
-        if clear_cache == 'n':
+        if next_dns == 'y':
+            os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
+        if clear_cache == 'n' and next_dns == 'n':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
                 os.system('sudo pacman -S --needed git')
@@ -2219,11 +2221,14 @@ if category == '4':
         os.system('sudo apt autoremove')
         clear_cache = input('Do you want to clear package cache?: ')
         clear_disk_space = input('Do you need to clean up disk space?: ')
+        next_dns = input('Do you want to install / configure / remove NextDNS?: ')
         if clear_cache == 'y' and clear_disk_space == 'n':
             os.system('sudo apt autoclean')
         if clear_cache == 'y' and clear_disk_space == 'y':
             os.system('sudo apt clean')
-        if clear_cache == 'n' and clear_disk_space == 'n':
+        if next_dns == 'y':
+            os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
+        if clear_cache == 'n' and clear_disk_space == 'n' and next_dns == 'n':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
                 os.system('sudo apt install --no-upgrade git')
@@ -2298,9 +2303,12 @@ if category == '4':
     if run_script == '3':
         os.system('sudo dnf update && sudo dnf autoremove')
         clear_cache = input('Do you want to clear package cache?: ')
+        next_dns = input('Do you want to install / configure / remove NextDNS?: ')
         if clear_cache == 'y':
             os.system('sudo dnf clean all')
-        if clear_cache == 'n':
+        if next_dns == 'y':
+            os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
+        if clear_cache == 'n' and next_dns == 'n':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
                 os.system('sudo dnf install git')
@@ -2428,11 +2436,14 @@ if category == '4':
         os.system('sudo apt autoremove')
         clear_cache = input('Do you want to clear package cache?: ')
         clear_disk_space = input('Do you need to clean up disk space?: ')
+        next_dns = input('Do you want to install / configure / remove NextDNS?: ')
         if clear_cache == 'y' and clear_disk_space == 'n':
             os.system('sudo apt autoclean')
         if clear_cache == 'y' and clear_disk_space == 'y':
             os.system('sudo apt clean')
-        if clear_cache == 'n' and clear_disk_space == 'n':
+        if next_dns == 'y':
+            os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
+        if clear_cache == 'n' and clear_disk_space == 'n' and next_dns == 'n':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
                 os.system('sudo apt install --no-upgrade git')
