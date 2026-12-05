@@ -2120,6 +2120,7 @@ if category == '4':
         # os.system('sudo pacman -Rns $(pacman -Qtdq)')
         clear_cache = input('Do you want to clear package cache?: ')
         next_dns = input('Do you want to install / configure / remove NextDNS?: ')
+        ms_fonts = input('Do you want to install Microsoft fonts?: ')
         if clear_cache == 'y':
             print('\nPackage Cache')
             print('-------------------------------------')
@@ -2132,7 +2133,9 @@ if category == '4':
                 os.system('sudo pacman -S --needed pacman-contrib && paccache -ruk0 && paccache -rk3')
         if next_dns == 'y':
             os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
-        if clear_cache == 'n' and next_dns == 'n':
+        if ms_fonts == 'y':
+            os.system('sudo pacman -S --needed ttf-ms-fonts')
+        if clear_cache == 'n' and next_dns == 'n' and ms_fonts == 'n':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
                 os.system('sudo pacman -S --needed git')
@@ -2222,13 +2225,16 @@ if category == '4':
         clear_cache = input('Do you want to clear package cache?: ')
         clear_disk_space = input('Do you need to clean up disk space?: ')
         next_dns = input('Do you want to install / configure / remove NextDNS?: ')
+        ms_fonts = input('Do you want to install Microsoft fonts?: ')
         if clear_cache == 'y' and clear_disk_space == 'n':
             os.system('sudo apt autoclean')
         if clear_cache == 'y' and clear_disk_space == 'y':
             os.system('sudo apt clean')
         if next_dns == 'y':
             os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
-        if clear_cache == 'n' and clear_disk_space == 'n' and next_dns == 'n':
+        if ms_fonts == 'y':
+            os.system('sudo apt install ttf-mscorefonts-installer')
+        if clear_cache == 'n' and clear_disk_space == 'n' and next_dns == 'n' and ms_fonts == 'n':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
                 os.system('sudo apt install --no-upgrade git')
@@ -2298,17 +2304,26 @@ if category == '4':
             exit(0)
 
     # Rocky Linux script (Choose Workstation and choose GNOME Applications, Graphical Administration Tools, Security Tools, and System Tools during installation) 
-    # Install libreoffice (run sudo rpm -ih *.rpm in RPM directory), steam, veracrypt, virtualbox, vscode, and ventoy manually
+    # Install libreoffice (run sudo rpm -ih *.rpm in RPMS directory), steam, veracrypt, virtualbox, vscode, and ventoy manually
 
     if run_script == '3':
         os.system('sudo dnf update && sudo dnf autoremove')
         clear_cache = input('Do you want to clear package cache?: ')
         next_dns = input('Do you want to install / configure / remove NextDNS?: ')
+        libreoffice = input('Do you have LibreOffice downloaded?: ')
         if clear_cache == 'y':
             os.system('sudo dnf clean all')
         if next_dns == 'y':
             os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
-        if clear_cache == 'n' and next_dns == 'n':
+        if libreoffice == 'y':
+            version = input('What version are you installing?: ')
+            if version != '':
+                os.system('tar -xvf LibreOffice_' + version + '_Linux_x86-64_rpm.tar.gz && cd LibreOffice_' + version + '_Linux_x86-64_rpm/RPM5 && sudo rpm -ih *.rpm && cd ../.. && rm -rf LibreOffice_' + version + '_Linux_x86-64_rpm/ && rm LibreOffice_' + version + '_Linux_x86-64_rpm.tar.gz')
+            if version == '':
+                exit(0)
+        if libreoffice == 'n':
+            exit(0)
+        if clear_cache == 'n' and next_dns == 'n' and libreoffice == 'n':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
                 os.system('sudo dnf install git')
@@ -2437,13 +2452,16 @@ if category == '4':
         clear_cache = input('Do you want to clear package cache?: ')
         clear_disk_space = input('Do you need to clean up disk space?: ')
         next_dns = input('Do you want to install / configure / remove NextDNS?: ')
+        ms_fonts = input('Do you want to install Microsoft fonts?: ')
         if clear_cache == 'y' and clear_disk_space == 'n':
             os.system('sudo apt autoclean')
         if clear_cache == 'y' and clear_disk_space == 'y':
             os.system('sudo apt clean')
         if next_dns == 'y':
             os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
-        if clear_cache == 'n' and clear_disk_space == 'n' and next_dns == 'n':
+        if ms_fonts == 'y':
+            os.system('sudo apt install ttf-mscorefonts-installer')
+        if clear_cache == 'n' and clear_disk_space == 'n' and next_dns == 'n' and ms_fonts == 'n':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
                 os.system('sudo apt install --no-upgrade git')
