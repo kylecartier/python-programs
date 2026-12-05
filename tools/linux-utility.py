@@ -2226,7 +2226,7 @@ if category == '4':
         clear_disk_space = input('Do you need to clean up disk space?: ')
         next_dns = input('Do you want to install / configure / remove NextDNS?: ')
         ms_fonts = input('Do you want to install Microsoft fonts?: ')
-        virtualbox = input('Do you have VirtualBox installed?: ')
+        virtualbox = input('Do you have VirtualBox downloaded?: ')
         if clear_cache == 'y' and clear_disk_space == 'n':
             os.system('sudo apt autoclean')
         if clear_cache == 'y' and clear_disk_space == 'y':
@@ -2236,7 +2236,7 @@ if category == '4':
         if ms_fonts == 'y':
             os.system('sudo apt install ttf-mscorefonts-installer')
         if virtualbox == 'y':
-            os.system('sudo usermod -aG vboxusers kyle')
+            os.system('sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers kyle')
         if clear_cache == 'n' and clear_disk_space == 'n' and next_dns == 'n' and ms_fonts == 'n' and virtualbox == 'n':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
@@ -2320,13 +2320,14 @@ if category == '4':
         if next_dns == 'y':
             os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
         if libreoffice == 'y':
+            os.system('ls LibreOffice*tar.gz')
             version = input('What version are you installing?: ')
             if version != '':
                 os.system('tar -xvf LibreOffice_' + version + '_Linux_x86-64_rpm.tar.gz && cd LibreOffice_' + version + '_Linux_x86-64_rpm/RPM5 && sudo rpm -ih *.rpm && cd ../.. && rm -rf LibreOffice_' + version + '_Linux_x86-64_rpm/ && rm LibreOffice_' + version + '_Linux_x86-64_rpm.tar.gz')
             if version == '':
                 exit(0)
         if virtualbox == 'y':
-            os.system('sudo usermod -aG vboxusers kyle')
+            os.system('sudo dnf install ./virtualbox*.rpm && sudo usermod -aG vboxusers kyle')
         if clear_cache == 'n' and next_dns == 'n' and libreoffice == 'n' and virtualbox == 'n':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
@@ -2467,7 +2468,7 @@ if category == '4':
         if ms_fonts == 'y':
             os.system('sudo apt install ttf-mscorefonts-installer')
         if virtualbox == 'y':
-            os.system('sudo usermod -aG vboxusers kyle')
+            os.system('sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers kyle')
         if clear_cache == 'n' and clear_disk_space == 'n' and next_dns == 'n' and ms_fonts == 'n' and virtualbox == 'n':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
