@@ -2323,7 +2323,7 @@ if category == '4':
             os.system('ls LibreOffice*tar.gz')
             version = input('What version are you installing?: ')
             if version != '':
-                os.system('tar -xvf LibreOffice_' + version + '_Linux_x86-64_rpm.tar.gz && cd LibreOffice_' + version + '_Linux_x86-64_rpm/RPM5 && sudo rpm -ih *.rpm && cd ../.. && rm -rf LibreOffice_' + version + '_Linux_x86-64_rpm/ && rm LibreOffice_' + version + '_Linux_x86-64_rpm.tar.gz')
+                os.system('tar -xvf LibreOffice_' + version + '_Linux_x86-64_rpm.tar.gz && cd LibreOffice_' + version + '_Linux_x86-64_rpm/RPMS && sudo rpm -ih *.rpm && cd ../.. && rm -rf LibreOffice_' + version + '_Linux_x86-64_rpm/ && rm LibreOffice_' + version + '_Linux_x86-64_rpm.tar.gz')
             if version == '':
                 exit(0)
         if virtualbox == 'y':
