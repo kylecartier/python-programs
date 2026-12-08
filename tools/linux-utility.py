@@ -2222,6 +2222,7 @@ if category == '4':
     if run_script == '2':
         os.system('sudo apt update && sudo apt upgrade')
         os.system('sudo apt autoremove')
+        os.system('sudo apt install --no-upgrade mint-meta-codecs')
         clear_cache = input('Do you want to clear package cache?: ')
         clear_disk_space = input('Do you need to clean up disk space?: ')
         next_dns = input('Do you want to install / configure / remove NextDNS?: ')
