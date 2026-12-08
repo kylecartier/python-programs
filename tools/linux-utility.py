@@ -2228,6 +2228,8 @@ if category == '4':
         next_dns = input('Do you want to install / configure / remove NextDNS?: ')
         ms_fonts = input('Do you want to install Microsoft fonts?: ')
         virtualbox = input('Do you have VirtualBox downloaded?: ')
+        vscode = input('Do you have VSCode downloaded?: ')
+        veracrypt = input('Do you have VeraCrypt downloaded?: ')
         if clear_cache == 'y' and clear_disk_space == 'n':
             os.system('sudo apt autoclean')
         if clear_cache == 'y' and clear_disk_space == 'y':
@@ -2238,7 +2240,11 @@ if category == '4':
             os.system('sudo apt install ttf-mscorefonts-installer')
         if virtualbox == 'y':
             os.system('sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers kyle')
-        if clear_cache == 'n' and clear_disk_space == 'n' and next_dns == 'n' and ms_fonts == 'n' and virtualbox == 'n':
+        if vscode == 'y':
+            os.system('sudo apt install ./vscode*.deb')
+        if veracrypt == 'y':
+            os.system('sudo apt install ./veracrypt*.deb')
+        if clear_cache == 'n' and clear_disk_space == 'n' and next_dns == 'n' and ms_fonts == 'n' and virtualbox == 'n' and vscode == 'n' and veracrypt == 'n':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
                 os.system('sudo apt install --no-upgrade git')
@@ -2316,6 +2322,8 @@ if category == '4':
         next_dns = input('Do you want to install / configure / remove NextDNS?: ')
         libreoffice = input('Do you have LibreOffice downloaded?: ')
         virtualbox = input('Do you have VirtualBox installed?: ')
+        vscode = input('Do you have VSCode downloaded?: ')
+        veracrypt = input('Do you have VeraCrypt downloaded?: ')
         if clear_cache == 'y':
             os.system('sudo dnf clean all')
         if next_dns == 'y':
@@ -2329,7 +2337,11 @@ if category == '4':
                 exit(0)
         if virtualbox == 'y':
             os.system('sudo dnf install ./virtualbox*.rpm && sudo usermod -aG vboxusers kyle')
-        if clear_cache == 'n' and next_dns == 'n' and libreoffice == 'n' and virtualbox == 'n':
+        if vscode == 'y':
+            os.system('sudo dnf install ./vscode*.rpm')
+        if veracrypt == 'y':
+            os.system('sudo dnf install ./veracrypt*.rpm')
+        if clear_cache == 'n' and next_dns == 'n' and libreoffice == 'n' and virtualbox == 'n' and vscode == 'n' and veracrypt == 'n':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
                 os.system('sudo dnf install git')
@@ -2455,11 +2467,14 @@ if category == '4':
     if run_script == '4':
         os.system('sudo apt update && sudo apt upgrade')
         os.system('sudo apt autoremove')
+        os.system('sudo apt install ubuntu-restricted-extras')
         clear_cache = input('Do you want to clear package cache?: ')
         clear_disk_space = input('Do you need to clean up disk space?: ')
         next_dns = input('Do you want to install / configure / remove NextDNS?: ')
         ms_fonts = input('Do you want to install Microsoft fonts?: ')
-        virtualbox = input('Do you have VirtualBox installed?: ')
+        virtualbox = input('Do you have VirtualBox downloaded?: ')
+        vscode = input('Do you have VSCode downloaded?: ')
+        veracrypt = input('Do you have VeraCrypt downloaded?: ')
         if clear_cache == 'y' and clear_disk_space == 'n':
             os.system('sudo apt autoclean')
         if clear_cache == 'y' and clear_disk_space == 'y':
@@ -2470,7 +2485,11 @@ if category == '4':
             os.system('sudo apt install ttf-mscorefonts-installer')
         if virtualbox == 'y':
             os.system('sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers kyle')
-        if clear_cache == 'n' and clear_disk_space == 'n' and next_dns == 'n' and ms_fonts == 'n' and virtualbox == 'n':
+        if vscode == 'y':
+            os.system('sudo apt install ./vscode*.deb')
+        if veracrypt == 'y':
+            os.system('sudo apt install ./veracrypt*.deb')
+        if clear_cache == 'n' and clear_disk_space == 'n' and next_dns == 'n' and ms_fonts == 'n' and virtualbox == 'n' and vscode == 'n' and veracrypt == 'n':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
                 os.system('sudo apt install --no-upgrade git')
