@@ -134,8 +134,9 @@ if category == '1':
         print('6.  search for packages')
         print('7.  ssh')
         print('8.  timeshift')
-        print('9.  version of a package')
-        print('10. update repositories, upgrade packages, and remove no longer needed packages')
+        print('9.  update repositories, upgrade packages, and remove no longer needed packages')
+        print('10. verify currently installed distribution')
+        print('11. version of a package')
         
         maintenance_command = input('\nChoose an option: ')
         
@@ -501,16 +502,9 @@ if category == '1':
             # Once the program is finished executing
                 
             else:
-                exit(0)
+                exit(0)          
 
         if maintenance_command == '9':
-            package = input('Enter package: ')
-            if package != '':
-                os.system(package + ' ' + '--version')
-            else:
-                exit(0)            
-
-        if maintenance_command == '10':
             print('\nPackage Managers')
             print('-------------------------------------')
             print('1. apt')
@@ -529,6 +523,16 @@ if category == '1':
             if package_manager == '3':
                 os.system('sudo pacman -Syu')
                 os.system('sudo pacman -Rns $(pacman -Qtdq)')
+
+        if maintenance_command == '10':
+            os.system('cat /etc/os-release')
+
+        if maintenance_command == '11':
+            package = input('Enter package: ')
+            if package != '':
+                os.system(package + ' ' + '--version')
+            else:
+                exit(0)  
         
     if admin_tool == '8':
         os.system('localectl')
