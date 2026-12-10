@@ -46,9 +46,9 @@ if category == '1':
     print('4.  hostnamectl')
     print('5.  htop')
     print('6.  id')
-    print('7.  maintenance')
-    print('8.  localectl')
-    print('9.  ls')
+    print('7.  localectl')
+    print('8.  ls')
+    print('9.  maintenance')
     print('10. package management')
     print('11. pwd')
     print('12. reboot system')
@@ -122,8 +122,125 @@ if category == '1':
             else:
                 os.system('id')
 
-
     if admin_tool == '7':
+            os.system('localectl')
+            
+    if admin_tool == '8':
+        print('\nCommands')
+        print('-------------------------------------')
+        print('1. ls')
+        print('2. lsblk')
+        print('3. lscpu')
+        print('4. lshw')
+        print('5. lsmem')
+        print('6. lsmod')
+        print('7. lspci')
+        print('8. lsusb')
+            
+        ls_command = input('\nChoose an option: ')
+            
+        if ls_command == '1':
+            flag = input('Enter ls flag: ')
+            directory = input('Enter directory: ') 
+            if directory != '' and flag != '':
+                os.system('ls ' + flag + ' ' + directory)
+            if flag == '' and directory != '':
+                os.system('ls ' + directory)
+            if directory == '' and flag != '':
+                os.system('ls ' + flag)
+            else:
+                exit(0)
+                
+        if ls_command == '2':
+            flag = input('Enter lsblk flag: ')
+            if flag != '':
+                os.system('lsblk' + ' ' + flag)
+            else:
+                os.system('lsblk')
+                        
+        if ls_command == '3':
+            flag = input('Enter lscpu flag: ')
+            if flag != '':
+                os.system('lscpu' + ' ' + flag)
+            else:
+                os.system('lscpu')
+                    
+        if ls_command == '4':
+            print('\nCommands')
+            print('-------------------------------------')
+            print('1. install lshw')
+            print('2. run lshw')
+            print('3. uninstall lshw')
+                
+            lshw_option = input('\nChoose an option: ')
+    
+            if lshw_option == '1':
+                print('\nPackage Managers')
+                print('-------------------------------------')
+                print('1. apt')
+                print('2. dnf')
+                print('3. pacman')
+    
+                package_manager = input('\nChoose an option: ')
+                    
+                if package_manager == '1':
+                    os.system('sudo apt install lshw')
+                if package_manager == '2':
+                    os.system('sudo dnf install lshw')
+                if package_manager == '3':
+                    os.system('sudo pacman -S lshw')
+                else:
+                    exit(0)
+    
+            if lshw_option == '2':
+                flag = input('Enter lshw flag: ')
+                if flag != '':
+                    os.system('lshw' + ' ' + flag)
+                else:
+                    os.system('lshw')
+    
+            if lshw_option == '3':
+                print('\nPackage Managers')
+                print('-------------------------------------')
+                print('1. apt')
+                print('2. dnf')
+                print('3. pacman')
+    
+                package_manager = input('\nChoose an option: ')
+                    
+                if package_manager == '1':
+                    os.system('sudo apt remove lshw')
+                if package_manager == '2':
+                    os.system('sudo dnf remove lshw')
+                    os.system('sudo pacman -Rns lshw')
+                else:
+                    exit(0)
+    
+        if ls_command == '5':
+            flag = input('Enter lsmem flag: ')
+            if flag != '':
+                os.system('lsmem' + ' ' + flag)
+            else:
+                os.system('lsmem')
+                    
+        if ls_command == '6':
+            os.system('lsmod')
+                              
+        if ls_command == '7':
+            flag = input('Enter lspci flag: ')
+            if flag != '':
+                os.system('lspci' + ' ' + flag)
+            else:
+                os.system('lspci')
+                        
+        if ls_command == '8':
+            flag = input('Enter lsusb flag: ')
+            if flag != '':
+                os.system('lsusb' + ' ' + flag)
+            else:
+                os.system('lsusb')
+
+    if admin_tool == '9':
         print('\nCommands')
         print('-------------------------------------')
         print('1.  dmesg')
@@ -533,125 +650,6 @@ if category == '1':
                 os.system(package + ' ' + '--version')
             else:
                 exit(0)  
-        
-    if admin_tool == '8':
-        os.system('localectl')
-        
-    if admin_tool == '9':
-        print('\nCommands')
-        print('-------------------------------------')
-        print('1. ls')
-        print('2. lsblk')
-        print('3. lscpu')
-        print('4. lshw')
-        print('5. lsmem')
-        print('6. lsmod')
-        print('7. lspci')
-        print('8. lsusb')
-        
-        ls_command = input('\nChoose an option: ')
-        
-        if ls_command == '1':
-            flag = input('Enter ls flag: ')
-            directory = input('Enter directory: ') 
-            if directory != '' and flag != '':
-                os.system('ls ' + flag + ' ' + directory)
-            if flag == '' and directory != '':
-                os.system('ls ' + directory)
-            if directory == '' and flag != '':
-                os.system('ls ' + flag)
-            else:
-                exit(0)
-            
-        if ls_command == '2':
-            flag = input('Enter lsblk flag: ')
-            if flag != '':
-                os.system('lsblk' + ' ' + flag)
-            else:
-                os.system('lsblk')
-                    
-        if ls_command == '3':
-            flag = input('Enter lscpu flag: ')
-            if flag != '':
-                os.system('lscpu' + ' ' + flag)
-            else:
-                os.system('lscpu')
-                
-        if ls_command == '4':
-            print('\nCommands')
-            print('-------------------------------------')
-            print('1. install lshw')
-            print('2. run lshw')
-            print('3. uninstall lshw')
-            
-            lshw_option = input('\nChoose an option: ')
-
-            if lshw_option == '1':
-                print('\nPackage Managers')
-                print('-------------------------------------')
-                print('1. apt')
-                print('2. dnf')
-                print('3. pacman')
-
-                package_manager = input('\nChoose an option: ')
-                
-                if package_manager == '1':
-                    os.system('sudo apt install lshw')
-                if package_manager == '2':
-                    os.system('sudo dnf install lshw')
-                if package_manager == '3':
-                    os.system('sudo pacman -S lshw')
-                else:
-                    exit(0)
-
-            if lshw_option == '2':
-                flag = input('Enter lshw flag: ')
-                if flag != '':
-                    os.system('lshw' + ' ' + flag)
-                else:
-                    os.system('lshw')
-
-            if lshw_option == '3':
-                print('\nPackage Managers')
-                print('-------------------------------------')
-                print('1. apt')
-                print('2. dnf')
-                print('3. pacman')
-
-                package_manager = input('\nChoose an option: ')
-                
-                if package_manager == '1':
-                    os.system('sudo apt remove lshw')
-                if package_manager == '2':
-                    os.system('sudo dnf remove lshw')
-                if package_manager == '3':
-                    os.system('sudo pacman -Rns lshw')
-                else:
-                    exit(0)
-
-        if ls_command == '5':
-            flag = input('Enter lsmem flag: ')
-            if flag != '':
-                os.system('lsmem' + ' ' + flag)
-            else:
-                os.system('lsmem')
-                
-        if ls_command == '6':
-            os.system('lsmod')
-                          
-        if ls_command == '7':
-            flag = input('Enter lspci flag: ')
-            if flag != '':
-                os.system('lspci' + ' ' + flag)
-            else:
-                os.system('lspci')
-                    
-        if ls_command == '8':
-            flag = input('Enter lsusb flag: ')
-            if flag != '':
-                os.system('lsusb' + ' ' + flag)
-            else:
-                os.system('lsusb')
                 
     if admin_tool == '10':
         print('\nPackage Format')
