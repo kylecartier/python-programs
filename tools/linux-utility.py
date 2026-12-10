@@ -129,8 +129,8 @@ if category == '1':
         print('1.  dmesg')
         print('2.  history')
         print('3.  journalctl')
-        print('4.  nmcli')
-        print('5.  list available shells (change shell too!)')
+        print('4.  list available shells (change shell too!)')
+        print('5.  nmcli')
         print('6.  search for packages')
         print('7.  ssh')
         print('8.  timeshift')
@@ -187,6 +187,24 @@ if category == '1':
                 os.system('journalctl')
 
         if maintenance_command == '4':
+                    os.system('cat /etc/shells')
+                    print()
+                    os.system('echo Current shell:')
+                    os.system('echo $SHELL')
+                    print()
+                    chsh_or_not = input('Change login shell?: ')
+                    if chsh_or_not == 'y':
+                        shell = input('Change shell to:  ')
+                        if shell != '':
+                            os.system('chsh -s ' + shell)
+                            os.system('shutdown -r 1')
+                            os.system('echo ' + shell + ' will be the login shell upon reboot!')
+                        else:
+                            exit(0)
+                    if chsh_or_not == 'n':
+                        exit(0)
+
+        if maintenance_command == '5':
             print('\nCommands')
             print('-------------------------------------')
             print('1. install nmcli (network-manager')
@@ -253,24 +271,6 @@ if category == '1':
             
                 if package_manager == '3':
                     os.system('sudo pacman -Rns network-manager')
-    
-        if maintenance_command == '5':
-            os.system('cat /etc/shells')
-            print()
-            os.system('echo Current shell:')
-            os.system('echo $SHELL')
-            print()
-            chsh_or_not = input('Change login shell?: ')
-            if chsh_or_not == 'y':
-                shell = input('Change shell to:  ')
-                if shell != '':
-                    os.system('chsh -s ' + shell)
-                    os.system('shutdown -r 1')
-                    os.system('echo ' + shell + ' will be the login shell upon reboot!')
-                else:
-                    exit(0)
-            if chsh_or_not == 'n':
-                exit(0)
 
         if maintenance_command == '6':
             print('\nPackage Managers')
