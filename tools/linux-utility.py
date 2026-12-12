@@ -677,24 +677,24 @@ if category == '1':
                 exit(0)
                 
             if flatpak_installed == 'n':
-                os = input('What operating system is installed?: ')
+                distribution = input('What distribution is installed?: ')
                 
                 debian_distros = ('ubuntu', 'debian', 'raspberry pi')
                 no_setup = ('linux mint', 'manjaro', 'fedora', 'pop!_os', 'zorin os')
                 
-                if os in debian_distros:
+                if distribution in debian_distros:
                     os.system('sudo apt install flatpak')
                     os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
                     
-                if os == 'endeavouros':
+                if distribution == 'endeavouros':
                     os.system('sudo pacman -S flatpak')
                     os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
                     
-                if os == 'rocky':
+                if distribution == 'rocky':
                     os.system('sudo dnf install flatpak')
                     os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
                     
-                if os in no_setup:
+                if distribution in no_setup:
                     print('There is no need for setup.')
                 
                 else:
@@ -1522,9 +1522,9 @@ if category == '1':
         if user_command == '4':
             user = input('Enter user: ')
             if user != 'root':
-                os.system('sudo usermod -L ' + user)
+                os.system('sudo usermod -U ' + user)
             else:
-                os.system('sudo usermod -L root')
+                os.system('sudo usermod -U root')
 
     if admin_tool == '20':
         flag = input('Enter whoami flag: ')
@@ -1798,7 +1798,7 @@ if category == '3':
             ip_or_url = input("Enter ip address or url: ")
             os.system('dig ' + ip_or_url)
 
-        if dig_option == '1':
+        if dig_option == '3':
                             
             print('\nPackage Managers')
             print('-------------------------------------')
@@ -2026,7 +2026,7 @@ if category == '3':
             ip_or_url = input("Enter ip address or url: ")
             os.system('nslookup ' + ip_or_url)
         
-        if nslookup_option == '1':
+        if nslookup_option == '3':
                                     
             print('\nPackage Managers')
             print('-------------------------------------')
@@ -2783,7 +2783,7 @@ if category == '5':
                     if package_manager == '3':
                         os.system('sudo pacman -Rns ufw')
                         
-                if ufw_command == '7':
+                if ufw_command == '8':
                     print('\nPackage Managers')
                     print('-------------------------------------')
                     print('1. apt')
