@@ -212,6 +212,7 @@ if category == '1':
                     os.system('sudo apt remove lshw')
                 if package_manager == '2':
                     os.system('sudo dnf remove lshw')
+                if package_manager == '3':
                     os.system('sudo pacman -Rns lshw')
                 else:
                     exit(0)
@@ -707,7 +708,7 @@ if category == '1':
             print('2. dnf')
             print('3. pacman')
             
-            package_manager = input('\nEnter package manager: ')
+            package_manager = input('\nChoose an option: ')
             package = input('Enter name of package: ')
             command = input('Want to install or remove package?: ')
             
@@ -761,7 +762,7 @@ if category == '1':
                 if snapd_installed == 'y':
                     os.system('snap list')
                 if snapd_installed == 'n':
-                    os.system('sudo pacman -S install snapd')
+                    os.system('sudo pacman -S snapd')
                 else:
                     exit(0)
                 
@@ -952,14 +953,12 @@ if category == '1':
         if tdctl == '1':
             os.system('timedatectl set-ntp false')
         if tdctl == '2':
-            os.system('timdatectl set-ntp true')
+            os.system('timedatectl set-ntp true')
         if tdctl == '3':
             os.system('timedatectl list-timezones')
        
         timezones = (
-                    'Africa/Abidjan' 
-                    ,'Africa/Accra' 
-                    ,'Africa/Abidjan'
+                    'Africa/Abidjan'
                     ,'Africa/Accra'
                     ,'Africa/Addis_Ababa'
                     ,'Africa/Algiers'
@@ -1676,12 +1675,12 @@ if category == '2':
 
     if files_command == '5':
         grep_flag = input('Enter grep flag: ')
-        grep_files_dirs = input('Enter file: ')
+        grep_file_dir = input('Enter file: ')
         grep_words = input('What word(s) do you want to look for?: ')
-        if grep_flag != '' and grep_files_dirs != '' and grep_words != '':
-            os.system('grep ' + grep_flag + ' ' + grep_words + ' ' + grep_files_dirs)
-        if grep_flag == '' and grep_files_dirs != '' and grep_words != '':
-            os.system('grep ' + grep_words + ' ' + grep_files_dirs)
+        if grep_flag != '' and grep_file_dir != '' and grep_words != '':
+            os.system('grep ' + grep_flag + ' "' + grep_words + '" ' + grep_file_dir)
+        if grep_flag == '' and grep_file_dir != '' and grep_words != '':
+            os.system('grep "' + grep_words + '" ' + grep_file_dir)
         else:
             exit(0)
 
@@ -1722,10 +1721,10 @@ if category == '2':
     if files_command == '8':
         flag = input('Enter tree flag: ')
         directory = input('Enter directory: ')
-        if flag == '':
+        if flag == '' and directory != '':
             os.system('tree ' + directory)
         
-        if directory and flag != '':
+        if flag != '' and directory != '':
             os.system('tree ' + flag + ' ' + directory)
         
         if flag != '' and directory == '':
@@ -1796,7 +1795,10 @@ if category == '3':
 
         if dig_option == '2':
             ip_or_url = input("Enter ip address or url: ")
-            os.system('dig ' + ip_or_url)
+            if ip_or_url != '':
+                os.system('dig ' + ip_or_url)
+            else:
+                exit(0)
 
         if dig_option == '3':
                             
@@ -2024,7 +2026,10 @@ if category == '3':
         
         if nslookup_option == '2':
             ip_or_url = input("Enter ip address or url: ")
-            os.system('nslookup ' + ip_or_url)
+            if ip_or_url != '':
+                os.system('nslookup ' + ip_or_url)
+            else:
+                exit(0)
         
         if nslookup_option == '3':
                                     
@@ -2083,7 +2088,7 @@ if category == '3':
         
             flag = input('Enter tcpdump flag: ')
             interface = input('Enter network interface: ')
-            if flag and interface != '':
+            if flag != '' and interface != '':
                 os.system('sudo tcpdump ' + flag + ' ' + interface)
             
             if flag != '' and interface == '':
@@ -2180,6 +2185,7 @@ if category == '4':
                     os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
                     os.system('flatpak install chrome zoom')
                     os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
+                    os.system('sudo systemctl enable --now bluetooth')
                     os.system('sudo ufw limit 22/tcp && sudo ufw enable')
                     os.system('sudo usermod -aG vboxusers kyle')
                     os.system('sudo updatedb')
@@ -2194,6 +2200,7 @@ if category == '4':
                     os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
                     os.system('flatpak install chrome zoom')
                     os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
+                    os.system('sudo systemctl enable --now bluetooth')
                     os.system('sudo ufw limit 22/tcp && sudo ufw enable')
                     os.system('sudo usermod -aG vboxusers kyle')
                     os.system('sudo updatedb')
@@ -2214,6 +2221,7 @@ if category == '4':
                     os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
                     os.system('flatpak install chrome zoom')
                     os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
+                    os.system('sudo systemctl enable --now bluetooth')
                     os.system('sudo ufw limit 22/tcp && sudo ufw enable')
                     os.system('sudo usermod -aG vboxusers kyle')
                     os.system('sudo updatedb')
@@ -2397,8 +2405,7 @@ if category == '4':
                     os.system('cd geany-themes && ./install.sh')
                     os.system('rm -rf geany-themes/')
                     os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
-                    os.system('sudo dnf install timeshift geany vlc gparted ghc gparted')
-                    os.system('sudo ufw limit 22/tcp && sudo ufw enable')
+                    os.system('sudo dnf install timeshift geany vlc ghc gparted')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
                 if nvidia == 'n':
@@ -2421,8 +2428,7 @@ if category == '4':
                     os.system('cd geany-themes && ./install.sh')
                     os.system('rm -rf geany-themes/')
                     os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
-                    os.system('sudo dnf install timeshift geany vlc gparted ghc gparted ')
-                    os.system('sudo ufw limit 22/tcp && sudo ufw enable')
+                    os.system('sudo dnf install timeshift geany vlc ghc gparted ')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
             if wallpapers == 'n':
@@ -2432,7 +2438,6 @@ if category == '4':
                 if nvidia == 'y':
                     os.system('sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release')
                     os.system('sudo dnf install kernel-devel-matched kernel-headers')
-                    os.system('sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release')
                     os.system('sudo dnf config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel9/x86_64/cuda-rhel9.repo')
                     os.system('sudo dnf module enable nvidia-driver:open-dkms')
                     os.system('sudo dnf install nvidia-open')
@@ -2453,8 +2458,7 @@ if category == '4':
                     os.system('cd geany-themes && ./install.sh')
                     os.system('rm -rf geany-themes/')
                     os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
-                    os.system('sudo dnf install timeshift geany vlc gparted ghc ufw gparted ')
-                    os.system('sudo ufw limit 22/tcp && sudo ufw enable')
+                    os.system('sudo dnf install timeshift geany vlc ghc gparted ')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
                 if nvidia == 'n':
@@ -2477,8 +2481,7 @@ if category == '4':
                     os.system('cd geany-themes && ./install.sh')
                     os.system('rm -rf geany-themes/')
                     os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
-                    os.system('sudo dnf install timeshift geany vlc gparted ghc ufw gparted ')
-                    os.system('sudo ufw limit 22/tcp && sudo ufw enable')
+                    os.system('sudo dnf install timeshift geany vlc ghc gparted ')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
                 else:
@@ -2567,7 +2570,7 @@ if category == '4':
                 os.system('git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git')
                 os.system('cd Tela-circle-icon-theme && ./install.sh -a')
                 os.system('rm -rf Tela-circle-icon-theme/')
-                os.system('gsettings set org.gnone.desktop.interface icon-theme "Tela-circle-nord-dark"')
+                os.system('gsettings set org.gnome.desktop.interface icon-theme "Tela-circle-nord-dark"')
                 os.system('git clone https://github.com/geany/geany-themes.git')
                 os.system('cd geany-themes && ./install.sh')
                 os.system('rm -rf geany-themes/')
@@ -2646,13 +2649,8 @@ if category == '5':
                     if package_manager == '3':
                         os.system('sudo pacman -S firewalld')
 
-
-
-
-
-
-
-
+                if firewalld_option == '2':
+                    os.system('sudo firewall-cmd --state')
 
                 if firewalld_option == '3':
 
@@ -2864,7 +2862,7 @@ if category == '6':
             flag = input('Enter calc flag: ')
             
             if flag != "":
-                os.system('calc' + flag)
+                os.system('calc ' + flag)
             
             else:
                 os.system('calc')
@@ -2919,7 +2917,7 @@ if category == '6':
             flag = input('Enter ncal flag: ')
             
             if flag != "":
-                os.system('ncal' + flag)
+                os.system('ncal ' + flag)
             
             else:
                 os.system('ncal') 
@@ -3018,7 +3016,7 @@ if category == '6':
             
 if category == '0':
 
-    command_list = ('visudo', 'stat', 'bc', 'man', 'chsh', 'nmcli', 'NetworkManager', 'plocate', 'parted', 'ps', 'downgrade', 'paccache', 'grep', 'rofi', 'passwd', 'usermod', 'sudo', 'su', 'df', 'free', 'echo', 'id', 'hostnamectl', 'htop', 'apt', 'dnf', 'pacman', 'install', 'remove', 'localectl', 'ls', 'lsblk', 'lscpu', 'lshw', 'lsmem', 'lsmod', 'lspci', 'lsusb', 'pwd', 'shutdown', 'systemctl', 'timedatectl', 'top', 'touch', 'rm', 'rmdir', 'chmod', 'cat', 'ufw', 'gufw', 'arp', 'dig', 'ifconfig', 'ip', 'netstat', 'nmap', 'nslookup', 'ping', 'tcpdump', 'traceroute', 'nano', 'vi', 'vim', 'tree', 'dmesg', 'journalctl', 'history', 'blkid', 'firewalld', 'iptables', 'ssh', 'timeshift', 'wc', 'man', 'flatpak', 'snap', 'ncal', 'calc')
+    command_list = ('visudo', 'stat', 'bc', 'chsh', 'nmcli', 'NetworkManager', 'plocate', 'parted', 'ps', 'downgrade', 'paccache', 'grep', 'rofi', 'passwd', 'usermod', 'sudo', 'su', 'df', 'free', 'echo', 'id', 'hostnamectl', 'htop', 'apt', 'dnf', 'pacman', 'localectl', 'ls', 'lsblk', 'lscpu', 'lshw', 'lsmem', 'lsmod', 'lspci', 'lsusb', 'pwd', 'shutdown', 'systemctl', 'timedatectl', 'top', 'touch', 'rm', 'rmdir', 'chmod', 'cat', 'ufw', 'gufw', 'arp', 'dig', 'ifconfig', 'ip', 'netstat', 'nmap', 'nslookup', 'ping', 'tcpdump', 'traceroute', 'nano', 'vi', 'vim', 'tree', 'dmesg', 'journalctl', 'history', 'blkid', 'firewalld', 'iptables', 'ssh', 'timeshift', 'wc', 'man', 'flatpak', 'snap', 'ncal', 'calc')
     
     command = input('Enter command: ')
     if command in command_list:
