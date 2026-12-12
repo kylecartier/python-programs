@@ -1536,9 +1536,10 @@ if category == '2':
     print('3. permissions')
     print('4. read files')
     print('5. search file')
-    print('6. text editors')
-    print('7. tree')
-    print('8. wc')
+    print('6. stat of a file')
+    print('7. text editors')
+    print('8. tree')
+    print('9. wc')
     
     files_command = input('\nChoose an option: ')
     
@@ -1676,8 +1677,18 @@ if category == '2':
             os.system('grep ' + grep_words + ' ' + grep_files_dirs)
         else:
             exit(0)
-    
+
     if files_command == '6':
+        stat_flag = input('Enter stat flag: ')
+        file = input('Enter filename: ')
+        if stat_flag != '' and file != '':
+            os.system('stat ' + stat_flag + ' ' + file)
+        if stat_flag == '' and file != '':
+            os.system('stat ' + file)
+        else:
+            exit(0)
+    
+    if files_command == '7':
         print('\nCommands')
         print('-------------------------------------')
         print('1. nano')
@@ -1701,7 +1712,7 @@ if category == '2':
             if file != '':
                 os.system('vim ' + file)
                 
-    if files_command == '7':
+    if files_command == '8':
         flag = input('Enter tree flag: ')
         directory = input('Enter directory: ')
         if flag == '':
@@ -1716,7 +1727,7 @@ if category == '2':
         else:
             exit(0)
             
-    if files_command == '8':
+    if files_command == '9':
         file = input('Enter name of file: ')
         flag = input('Enter wc flag: ')
         if file != '' and flag == '':
@@ -2800,13 +2811,21 @@ if category == '5':
 if category == '6':
     print('\nUtility Tools')
     print('-------------------------------------')
-    print('1. calc')
-    print('2. ncal')
-    print('3. rofi')
+    print('1. bc')
+    print('2. calc')
+    print('3. ncal')
+    print('4. rofi')
 
     utility_tool = input('\nChoose an option: ')
 
     if utility_tool == '1':
+        bc_flag = input('Enter bc flag: ')
+        if bc_flag != '':
+            os.system('bc ' + bc_flag)
+        else:
+            os.system('bc')
+
+    if utility_tool == '2':
         print('\nOptions')
         print('-------------------------------------')
         print('1. install calc')
@@ -2861,7 +2880,7 @@ if category == '6':
             if package_manager == '3':
                 os.system('sudo pacman -Rns calc')
 
-    if utility_tool == '2':
+    if utility_tool == '3':
         print('\nOptions')
         print('-------------------------------------')
         print('1. install ncal')
@@ -2916,7 +2935,7 @@ if category == '6':
             if package_manager == '3':
                 os.system('yay -Rns bsdmainutils')
 
-    if utility_tool == '3':
+    if utility_tool == '4':
 
         print('\nOptions')
         print('-------------------------------------')
@@ -2992,7 +3011,7 @@ if category == '6':
             
 if category == '0':
 
-    command_list = ('chsh', 'nmcli', 'NetworkManager', 'plocate', 'parted', 'ps', 'downgrade', 'paccache', 'grep', 'rofi', 'passwd', 'usermod', 'sudo', 'su', 'df', 'free', 'echo', 'id', 'hostnamectl', 'htop', 'apt', 'dnf', 'pacman', 'install', 'remove', 'localectl', 'ls', 'lsblk', 'lscpu', 'lshw', 'lsmem', 'lsmod', 'lspci', 'lsusb', 'pwd', 'shutdown', 'systemctl', 'timedatectl', 'top', 'touch', 'rm', 'rmdir', 'chmod', 'cat', 'ufw', 'gufw', 'arp', 'dig', 'ifconfig', 'ip', 'netstat', 'nmap', 'nslookup', 'ping', 'tcpdump', 'traceroute', 'nano', 'vi', 'vim', 'tree', 'dmesg', 'journalctl', 'history', 'blkid', 'firewalld', 'iptables', 'ssh', 'timeshift', 'wc', 'man', 'flatpak', 'snap', 'ncal', 'calc')
+    command_list = ('stat', 'bc', 'man', 'chsh', 'nmcli', 'NetworkManager', 'plocate', 'parted', 'ps', 'downgrade', 'paccache', 'grep', 'rofi', 'passwd', 'usermod', 'sudo', 'su', 'df', 'free', 'echo', 'id', 'hostnamectl', 'htop', 'apt', 'dnf', 'pacman', 'install', 'remove', 'localectl', 'ls', 'lsblk', 'lscpu', 'lshw', 'lsmem', 'lsmod', 'lspci', 'lsusb', 'pwd', 'shutdown', 'systemctl', 'timedatectl', 'top', 'touch', 'rm', 'rmdir', 'chmod', 'cat', 'ufw', 'gufw', 'arp', 'dig', 'ifconfig', 'ip', 'netstat', 'nmap', 'nslookup', 'ping', 'tcpdump', 'traceroute', 'nano', 'vi', 'vim', 'tree', 'dmesg', 'journalctl', 'history', 'blkid', 'firewalld', 'iptables', 'ssh', 'timeshift', 'wc', 'man', 'flatpak', 'snap', 'ncal', 'calc')
     
     command = input('Enter command: ')
     if command in command_list:
