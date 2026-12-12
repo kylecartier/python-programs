@@ -254,6 +254,7 @@ if category == '1':
         print('9.  update repositories, upgrade packages, and remove no longer needed packages')
         print('10. verify currently installed distribution')
         print('11. version of a package')
+        print('12. visudo')
         
         maintenance_command = input('\nChoose an option: ')
         
@@ -649,7 +650,10 @@ if category == '1':
             if package != '':
                 os.system(package + ' ' + '--version')
             else:
-                exit(0)  
+                exit(0) 
+
+        if maintenance_command == '12':
+            os.system('sudo visudo')
                 
     if admin_tool == '10':
         print('\nPackage Format')
