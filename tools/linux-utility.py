@@ -1818,11 +1818,30 @@ if category == '3':
                 os.system('sudo pacman -Rns bind9-dnsutils')
             
     if network_tool == '3':
-        interface = input('Enter name of interface: ')
-        if interface != '':
-            os.system('ifconfig ' + interface)
-        else:
+        print('\nAvailable Network Interfaces')
+        print('-------------------------------------')
+        os.system('ip -br addr show')
+        interface = input('\nChoose an option: ')
+        if interface == '1':
+            os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+
+        if interface == '2':
+            os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+
+        if interface == '3':
+                    os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+
+        if interface == '4':
+                    os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+
+        if interface == '5':
+                    os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+
+        if interface == '':
             os.system('ifconfig')
+
+        else:
+            exit(0)
      
     if network_tool == '4':
         print('\nCommands')
@@ -1835,7 +1854,30 @@ if category == '3':
         ip_command = input('\nChoose an option: ')
         
         if ip_command == '1':
-            os.system('ip addr show')
+            print('\nAvailable Network Interfaces')
+            print('-------------------------------------')
+            os.system('ls -1 /sys/class/net | cat -n')
+            interface = input('\nChoose an option: ')
+            if interface == '1':
+                os.system('ip addr show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+            
+            if interface == '2':
+                os.system('ip addr show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+
+            if interface == '3':
+                os.system('ip addr show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+
+            if interface == '4':
+                os.system('ip addr show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+
+            if interface == '5':
+                os.system('ip addr show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+            
+            if interface == '':
+                os.system('ip addr show')
+            
+            else:
+                exit(0)
 
         if ip_command == '2':
             os.system('nmcli device status')
@@ -1853,15 +1895,57 @@ if category == '3':
                 exit(0) 
 
         if ip_command == '3':
-            os.system('ip link show')
+            print('\nAvailable Network Interfaces')
+            print('-------------------------------------')
+            os.system('ls -1 /sys/class/net | cat -n')
+            interface = input('\nChoose an option: ')
+            if interface == '1':
+                os.system('ip link show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+                        
+            if interface == '2':
+                os.system('ip link show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+            
+            if interface == '3':
+                os.system('ip link show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+            
+            if interface == '4':
+                os.system('ip link show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+            
+            if interface == '5':
+                os.system('ip link show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+
+            if interface == '':
+                os.system('ip link show')
+
+            else:
+                exit(0)
 
         if ip_command == '4':
-            os.system('ip route show')
+            print('\nAvailable Network Interfaces')
+            print('-------------------------------------')
+            os.system('ls -1 /sys/class/net | cat -n')
+            interface = input('\nChoose an option: ')
+            if interface == '1':
+                os.system('ip route show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+                                    
+            if interface == '2':
+                os.system('ip route show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+                        
+            if interface == '3':
+                os.system('ip route show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+                        
+            if interface == '4':
+                os.system('ip route show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+                        
+            if interface == '5':
+                os.system('ip route show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
 
+            if interface == '':
+                os.system('ip route show')
 
+            else:
+                exit(0)
 
-            
-        
     if network_tool == '5':
         flag = input('Enter netstat flag: ')
         os.system('netstat ' + flag)
@@ -3016,7 +3100,7 @@ if category == '6':
             
 if category == '0':
 
-    command_list = ('visudo', 'stat', 'bc', 'chsh', 'nmcli', 'NetworkManager', 'plocate', 'parted', 'ps', 'downgrade', 'paccache', 'grep', 'rofi', 'passwd', 'usermod', 'sudo', 'su', 'df', 'free', 'echo', 'id', 'hostnamectl', 'htop', 'apt', 'dnf', 'pacman', 'localectl', 'ls', 'lsblk', 'lscpu', 'lshw', 'lsmem', 'lsmod', 'lspci', 'lsusb', 'pwd', 'shutdown', 'systemctl', 'timedatectl', 'top', 'touch', 'rm', 'rmdir', 'chmod', 'cat', 'ufw', 'gufw', 'arp', 'dig', 'ifconfig', 'ip', 'netstat', 'nmap', 'nslookup', 'ping', 'tcpdump', 'traceroute', 'nano', 'vi', 'vim', 'tree', 'dmesg', 'journalctl', 'history', 'blkid', 'firewalld', 'iptables', 'ssh', 'timeshift', 'wc', 'man', 'flatpak', 'snap', 'ncal', 'calc')
+    command_list = ('sed', 'visudo', 'stat', 'bc', 'chsh', 'nmcli', 'NetworkManager', 'plocate', 'parted', 'ps', 'downgrade', 'paccache', 'grep', 'rofi', 'passwd', 'usermod', 'sudo', 'su', 'df', 'free', 'echo', 'id', 'hostnamectl', 'htop', 'apt', 'dnf', 'pacman', 'localectl', 'ls', 'lsblk', 'lscpu', 'lshw', 'lsmem', 'lsmod', 'lspci', 'lsusb', 'pwd', 'shutdown', 'systemctl', 'timedatectl', 'top', 'touch', 'rm', 'rmdir', 'chmod', 'cat', 'ufw', 'gufw', 'arp', 'dig', 'ifconfig', 'ip', 'netstat', 'nmap', 'nslookup', 'ping', 'tcpdump', 'traceroute', 'nano', 'vi', 'vim', 'tree', 'dmesg', 'journalctl', 'history', 'blkid', 'firewalld', 'iptables', 'ssh', 'timeshift', 'wc', 'man', 'flatpak', 'snap', 'ncal', 'calc')
     
     command = input('Enter command: ')
     if command in command_list:
