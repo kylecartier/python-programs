@@ -370,14 +370,13 @@ if category == '1':
                     os.system('nmcli connection show')
 
                 if nmcli_options_command == '2':
-                    os.system('nmcli device status ' )
+                    os.system('nmcli device status')
 
                 if nmcli_options_command == '3':
                     os.system('nmcli device status ' )
                     interface = input('\nEnter interface: ')
-                    if interface != '':
+                    if interface != '' and interface != 'lo':
                         os.system('nmcli device disconnect ' + interface)
-                        os.system('sudo shutdown -r 1')
 
                     else:
                         exit(0)
@@ -385,7 +384,7 @@ if category == '1':
                 if nmcli_options_command == '4':
                     os.system('nmcli device status ' )
                     interface = input('\nEnter interface: ')
-                    if interface != '':
+                    if interface != '' and interface != 'lo':
                         os.system('nmcli device connect ' + interface)
 
                     else:
