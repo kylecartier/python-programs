@@ -377,7 +377,7 @@ if category == '1':
                     interface = input('\nEnter interface: ')
                     if interface != '':
                         os.system('nmcli device disconnect ' + interface)
-                        os.system('sudo reboot -r 1')
+                        os.system('sudo shutdown -r 1')
 
                     else:
                         exit(0)
