@@ -1865,7 +1865,9 @@ if category == '3':
                 os.system('ip addr show')
 
         if ip_command == '2':
-            os.system('nmcli device status')
+            print('\nAvailable Network Interfaces')
+            print('-------------------------------------')
+            os.system('ip -br addr show')
             interface = input('Enter interface: ')
             up_or_down = input('Have interface go up or down?: ')
             if interface != '' and up_or_down == 'up':
