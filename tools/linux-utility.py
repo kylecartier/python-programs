@@ -85,8 +85,12 @@ if category == '1':
         hostname_option = input('Do you want to change the hostname of this system?: ')
         if hostname_option == 'y':
             new_hostname = input('Enter the new hostname: ')
-            os.system('sudo hostnamectl set-hostname ' + new_hostname)
-        
+            if new_hostname != '':
+                os.system('sudo hostnamectl set-hostname ' + new_hostname)
+
+            else:
+                exit(0)
+
         if hostname_option == 'n':    
             os.system('hostnamectl')
 
@@ -776,8 +780,8 @@ if category == '1':
             if package_manager == '1':
                 snapd_installed = input('Is snapd installed?: ')
                 if snapd_installed == 'y':
-                    update = input('Do you want to update flatpaks?: ')
-                    list = input('Do you want to list flatpaks?: ')
+                    update = input('Do you want to update snaps: ')
+                    list = input('Do you want to list snaps?: ')
                     if update == 'y' and list == 'n':
                         os.system('sudo snap refresh')
                     
@@ -810,22 +814,27 @@ if category == '1':
                 else:
                     exit(0)
 
-            if package == '4':
-                update = input('Update aur packages?: ')
-                install = input('Install aur packages?: ')
-                if update == 'y' and install == 'n':
-                    os.system('yay -Sua')
+            else:
+                exit(0)
 
-                if update == 'n' and install == 'y':
-                    packages = input('What packages do you want to install?: ')
-                    if packages != '':
-                        os.system('yay -S ' + packages)
+        if package == '4':
+            update = input('Update aur packages?: ')
+            install = input('Install aur packages?: ')
+            if update == 'y' and install == 'n':
+                os.system('yay -Sua')
 
-                    else:
-                        exit(0)
-
+            if update == 'n' and install == 'y':
+                packages = input('What packages do you want to install?: ')
+                if packages != '':
+                    os.system('yay -S ' + packages)
                 else:
                     exit(0)
+
+            else:
+                exit(0)
+
+        else:
+            exit(0)
 
 
                 
@@ -1682,10 +1691,12 @@ if category == '2':
         if add_or_del_folders == '2':
             folder = input('Enter folder to modify: ')
             empty = input('Is the folder empty: ')
-            if empty == 'no':
+            if folder != '' and empty == 'no':
                 os.system('rm -r ' + folder + '/')
-            if empty == 'yes':
+            if folder != '' and empty == 'yes':
                 os.system('rmdir ' + folder + '/')
+            else:
+                exit(0)
                 
     if files_command == '3':
         print('\nCommands')
@@ -1801,7 +1812,7 @@ if category == '2':
         flag = input('Enter wc flag: ')
         if file != '' and flag == '':
             os.system('cat ' + file + ' ' + '| wc')
-        if file and flag != '':
+        if file != '' and flag != '':
             os.system('wc ' + flag + ' ' + file)
         else:
             exit(0)
@@ -1827,7 +1838,11 @@ if category == '3':
     
     if network_tool == '1':
         flag = input('Enter arp flag: ')
-        os.system('arp ' + flag)
+        if flag != '':
+            os.system('arp ' + flag)
+
+        if flag == '':
+            os.system('arp')
         
     if network_tool == '2':
 
@@ -1966,7 +1981,7 @@ if category == '3':
             if interface != '' and interface == 'lo':
                 os.system('ip route show table local dev ' + interface)
 
-            else:
+            if interface == '':
                 os.system('ip route show')
 
     if network_tool == '5':
@@ -2158,10 +2173,12 @@ if category == '3':
     if network_tool == '8':
         address = input("Enter ip address: ")
         packet_num = input('How many packets to capture?: ')
-        if packet_num != '':
+        if address != '' and packet_num != '':
             os.system('ping -c ' + packet_num + ' ' + address)
-        else:
+        if address != '' and packet_num == '':
             os.system('ping ' + address)
+        else:
+            exit(0)
         
     if network_tool == '9': 
         
@@ -2227,7 +2244,11 @@ if category == '3':
         
     if network_tool == '10':
         address = input("Enter ip address: ")
-        os.system('traceroute ' + address)
+        if address != '':
+            os.system('traceroute ' + address)
+
+        else:
+            exit(0)
 
     if network_tool == '11':
         ip_url = input('Enter an ip or url: ')
@@ -2968,10 +2989,10 @@ if category == '6':
             
             flag = input('Enter calc flag: ')
             
-            if flag != "":
+            if flag != '':
                 os.system('calc ' + flag)
             
-            else:
+            if flag == '':
                 os.system('calc')
 
         if calc_option == '3':
@@ -3026,7 +3047,7 @@ if category == '6':
             if flag != "":
                 os.system('ncal ' + flag)
             
-            else:
+            if flag == '':
                 os.system('ncal') 
 
         if ncal_option == '3':
