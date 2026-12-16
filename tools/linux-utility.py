@@ -1897,8 +1897,11 @@ if category == '3':
             print('-------------------------------------')
             os.system('ip -br addr show')
             interface = input('\nChoose an option: ')
-            if interface != '':
-                os.system('ip route show ' + interface)
+            if interface != ''and interface != 'lo':
+                os.system('ip route show dev ' + interface)
+
+            if interface != '' and interface == 'lo':
+                os.system('ip route show table local dev ' + interface)
 
             else:
                 os.system('ip route show')
