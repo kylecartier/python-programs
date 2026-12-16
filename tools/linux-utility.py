@@ -361,6 +361,8 @@ if category == '1':
                 print('-------------------------------------')
                 print('1. connection show')
                 print('2. device status')
+                print('3. put interface down')
+                print('4. put interface up')
 
                 nmcli_options_command = input('\nChoose an option: ')
 
@@ -368,8 +370,31 @@ if category == '1':
                     os.system('nmcli connection show')
 
                 if nmcli_options_command == '2':
-                    os.system('nmcli device status')
+                    os.system('nmcli device status ' )
 
+                if nmcli_options_command == '3':
+                    os.system('nmcli device status ' )
+                    interface = input('\nEnter interface: ')
+                    if interface != '':
+                        os.system('nmcli device disconnect ' + interface)
+                        os.system('sudo reboot -r 1')
+
+                    else:
+                        exit(0)
+
+                if nmcli_options_command == '4':
+                    os.system('nmcli device status ' )
+                    interface = input('\nEnter interface: ')
+                    if interface != '':
+                        os.system('nmcli device connect ' + interface)
+
+                    else:
+                        exit(0)
+
+
+                
+                else:
+                    exit(0)
 
 
 
