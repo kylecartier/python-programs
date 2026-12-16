@@ -1829,13 +1829,13 @@ if category == '3':
             os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
 
         if interface == '3':
-                    os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+            os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
 
         if interface == '4':
-                    os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+            os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
 
         if interface == '5':
-                    os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
+            os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
 
         if interface == '':
             os.system('ifconfig')
@@ -1861,7 +1861,7 @@ if category == '3':
             if interface != '':
                 os.system('ip addr show ' + interface)
  
-	    else:
+            else:
                 os.system('ip addr show')
 
         if ip_command == '2':
