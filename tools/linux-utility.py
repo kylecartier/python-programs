@@ -693,13 +693,23 @@ if category == '1':
         print('1. flatpak')
         print('2. package managers')
         print('3. snap')
+        print('4. yay (aur)')
         
         package = input('\nChoose an option: ')
         
         if package == '1':
             flatpak_installed = input('Is flathub installed?: ')
             if flatpak_installed == 'y':
-                exit(0)
+                update = input('Do you want to update flatpaks?: ')
+                list = input('Do you want to list flatpaks?: ')
+                if update == 'y' and list == 'n':
+                    os.system('flatpak update')
+
+                if update == 'n' and list == 'y':
+                    os.system('flatpak list')
+
+                else:    
+                    exit(0)
                 
             if flatpak_installed == 'n':
                 distribution = input('What distribution is installed?: ')
@@ -766,7 +776,17 @@ if category == '1':
             if package_manager == '1':
                 snapd_installed = input('Is snapd installed?: ')
                 if snapd_installed == 'y':
-                    os.system('snap list')
+                    update = input('Do you want to update flatpaks?: ')
+                    list = input('Do you want to list flatpaks?: ')
+                    if update == 'y' and list == 'n':
+                        os.system('sudo snap refresh')
+                    
+                    if update == 'n' and list == 'y':
+                        os.system('snap list')
+
+                    else:
+                        exit(0)
+
                 if snapd_installed == 'n':
                     os.system('sudo apt install snapd')
                 else:
@@ -789,6 +809,25 @@ if category == '1':
                     os.system('sudo pacman -S snapd')
                 else:
                     exit(0)
+
+            if package == '4':
+                update = input('Update aur packages?: ')
+                install = input('Install aur packages?: ')
+                if update == 'y' and install == 'n':
+                    os.system('yay -Sua')
+
+                if update == 'n' and install == 'y':
+                    packages = input('What packages do you want to install?: ')
+                    if packages != '':
+                        os.system('yay -S ' + packages)
+
+                    else:
+                        exit(0)
+
+                else:
+                    exit(0)
+
+
                 
     if admin_tool == '11':
         os.system('pwd')
@@ -2212,7 +2251,7 @@ if category == '4':
     # EndeavourOS script (Install the Faded-Dream theme from the themes section of the settings app, do so before running script and download all wallpapers)
 
     if run_script == '1':
-        os.system('sudo pacman -Syu && yay -Syu')
+        os.system('sudo pacman -Syu && yay -Sua')
         os.system('yay -Yc')
         # os.system('sudo pacman -Rns $(pacman -Qtdq)')
         clear_cache = input('Do you want to clear package cache?: ')
