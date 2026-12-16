@@ -1820,7 +1820,7 @@ if category == '3':
     if network_tool == '3':
         print('\nAvailable Network Interfaces')
         print('-------------------------------------')
-        os.system('ip -br addr show')
+        os.system('ls -1 /sys/class/net | cat -n')
         interface = input('\nChoose an option: ')
         if interface == '1':
             os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
@@ -1856,28 +1856,13 @@ if category == '3':
         if ip_command == '1':
             print('\nAvailable Network Interfaces')
             print('-------------------------------------')
-            os.system('ls -1 /sys/class/net | cat -n')
+            os.system('ip -br addr show')
             interface = input('\nChoose an option: ')
-            if interface == '1':
-                os.system('ip addr show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
-            
-            if interface == '2':
-                os.system('ip addr show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
-
-            if interface == '3':
-                os.system('ip addr show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
-
-            if interface == '4':
-                os.system('ip addr show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
-
-            if interface == '5':
-                os.system('ip addr show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
-            
-            if interface == '':
+            if interface != '':
+                os.system('ip addr show ' + interface)
+ 
+	    else:
                 os.system('ip addr show')
-            
-            else:
-                exit(0)
 
         if ip_command == '2':
             os.system('nmcli device status')
@@ -1897,54 +1882,24 @@ if category == '3':
         if ip_command == '3':
             print('\nAvailable Network Interfaces')
             print('-------------------------------------')
-            os.system('ls -1 /sys/class/net | cat -n')
+            os.system('ip -br addr show')
             interface = input('\nChoose an option: ')
-            if interface == '1':
-                os.system('ip link show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
-                        
-            if interface == '2':
-                os.system('ip link show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
-            
-            if interface == '3':
-                os.system('ip link show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
-            
-            if interface == '4':
-                os.system('ip link show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
-            
-            if interface == '5':
-                os.system('ip link show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
-
-            if interface == '':
-                os.system('ip link show')
+            if interface != '':
+                os.system('ip link show ' + interface)
 
             else:
-                exit(0)
+                os.system('ip link show')
 
         if ip_command == '4':
             print('\nAvailable Network Interfaces')
             print('-------------------------------------')
-            os.system('ls -1 /sys/class/net | cat -n')
+            os.system('ip -br addr show')
             interface = input('\nChoose an option: ')
-            if interface == '1':
-                os.system('ip route show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
-                                    
-            if interface == '2':
-                os.system('ip route show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
-                        
-            if interface == '3':
-                os.system('ip route show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
-                        
-            if interface == '4':
-                os.system('ip route show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
-                        
-            if interface == '5':
-                os.system('ip route show $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
-
-            if interface == '':
-                os.system('ip route show')
+            if interface != '':
+                os.system('ip route show ' + interface)
 
             else:
-                exit(0)
+                os.system('ip route show')
 
     if network_tool == '5':
         flag = input('Enter netstat flag: ')
