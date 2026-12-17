@@ -330,7 +330,7 @@ if category == '1':
         if maintenance_command == '5':
             print('\nCommands')
             print('-------------------------------------')
-            print('1. install nmcli (network-manager')
+            print('1. install nmcli (network-manager)')
             print('2. options')
             print('3. uninstall nmcli (network-manager)')
             
@@ -903,7 +903,7 @@ if category == '1':
         print('1.  disable service')
         print('2.  enable service')
         print('3.  is-active')
-        print('4.  is-enbabled')
+        print('4.  is-enabled')
         print('5.  mask service')
         print('6.  reload service')
         print('7.  restart service')
@@ -1023,9 +1023,9 @@ if category == '1':
         tdctl = input('\nChoose an option: ')
         
         if tdctl == '1':
-            os.system('timedatectl set-ntp false')
+            os.system('sudo timedatectl set-ntp false')
         if tdctl == '2':
-            os.system('timedatectl set-ntp true')
+            os.system('sudo timedatectl set-ntp true')
         if tdctl == '3':
             os.system('timedatectl list-timezones')
        
@@ -1532,7 +1532,7 @@ if category == '1':
         if tdctl == '4':
             timezone = input('Enter timezone: ')
             if timezone in timezones:
-                os.system('timedatectl set-timezone ' + timezone)
+                os.system('sudo timedatectl set-timezone ' + timezone)
             else:
                 os.system('timedatectl')
         else:
@@ -1701,7 +1701,7 @@ if category == '2':
     if files_command == '3':
         print('\nCommands')
         print('-------------------------------------')
-        print('1. directory permssions')
+        print('1. directory permissions')
         print('2. file permissions')
 
         perm_command = input('\nChoose an option: ')
@@ -2814,7 +2814,7 @@ if category == '5':
                 print('5. install ufw')
                 print('6. install gufw (graphical ufw)')
                 print('7. uninstall ufw')
-                print('8. uninstall gufw (graphical ufw')
+                print('8. uninstall gufw (graphical ufw)')
                 
                 ufw_command = input('\nChoose an option: ')
                 
