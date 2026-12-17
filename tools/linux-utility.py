@@ -994,7 +994,7 @@ if category == '1':
                 exit(0)
 
         if system_ctl == '12':
-                os.system('sudo systemctl --version')
+            os.system('sudo systemctl --version')
 
         if system_ctl == '13':
             service = input('Search for a service?: ')
