@@ -2264,8 +2264,8 @@ if category == '4':
     print('-------------------------------------')
     print('1. EndeavourOS post installation')
     print('2. Linux Mint post installation')
-    print('3. Rocky Linux 9 post installation')
-    print('4. Ubuntu 24.04 post installation')
+    print('3. Rocky Linux post installation')
+    print('4. Ubuntu post installation')
 
     run_script = input('\nChoose script to run: ')  
 
@@ -2617,7 +2617,7 @@ if category == '4':
             else:
                 exit(0)
 
-    # Ubuntu 24.04 script (Install virtualbox, vscode, veracrypt, and ventoy manually)
+    # Ubuntu script (Install virtualbox, vscode, veracrypt, and ventoy manually)
     
     if run_script == '4':
         os.system('sudo apt update && sudo apt upgrade')
