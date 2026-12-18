@@ -2278,6 +2278,7 @@ if category == '4':
         clear_cache = input('Do you want to clear package cache?: ')
         next_dns = input('Do you want to install / configure / remove NextDNS?: ')
         ms_fonts = input('Do you want to install Microsoft fonts?: ')
+        post_install = input('Do you want to run my post installation script?: ')
         if clear_cache == 'y':
             print('\nPackage Cache')
             print('-------------------------------------')
@@ -2292,7 +2293,7 @@ if category == '4':
             os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
         if ms_fonts == 'y':
             os.system('sudo pacman -S --needed ttf-ms-fonts')
-        if clear_cache == 'n' and next_dns == 'n' and ms_fonts == 'n':
+        if post_install == 'y':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
                 os.system('sudo pacman -S --needed git')
@@ -2333,6 +2334,8 @@ if category == '4':
                     os.system('sudo usermod -aG vboxusers kyle')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
+                else:
+                    exit(0)
             if wallpapers == 'n':
                 os.system('sudo pacman --needed -S git')
                 os.system('git clone https://github.com/kylecartier/python-programs.git')
@@ -2390,6 +2393,7 @@ if category == '4':
         virtualbox = input('Do you have VirtualBox downloaded?: ')
         vscode = input('Do you have VSCode downloaded?: ')
         veracrypt = input('Do you have VeraCrypt downloaded?: ')
+        post_install = input('Do you want to run my post installation script?: ')
         if clear_cache == 'y' and clear_disk_space == 'n':
             os.system('sudo apt autoclean')
         if clear_cache == 'y' and clear_disk_space == 'y':
@@ -2404,7 +2408,7 @@ if category == '4':
             os.system('sudo apt install ./vscode*.deb')
         if veracrypt == 'y':
             os.system('sudo apt install ./veracrypt*.deb')
-        if clear_cache == 'n' and clear_disk_space == 'n' and next_dns == 'n' and ms_fonts == 'n' and virtualbox == 'n' and vscode == 'n' and veracrypt == 'n':
+        if post_install == 'y':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
                 os.system('sudo apt install --no-upgrade git')
@@ -2484,6 +2488,7 @@ if category == '4':
         virtualbox = input('Do you have VirtualBox installed?: ')
         vscode = input('Do you have VSCode downloaded?: ')
         veracrypt = input('Do you have VeraCrypt downloaded?: ')
+        post_install = input('Do you want to run my post installation script?: ')
         if clear_cache == 'y':
             os.system('sudo dnf clean all')
         if next_dns == 'y':
@@ -2501,7 +2506,7 @@ if category == '4':
             os.system('sudo dnf install ./vscode*.rpm')
         if veracrypt == 'y':
             os.system('sudo dnf install ./veracrypt*.rpm')
-        if clear_cache == 'n' and next_dns == 'n' and libreoffice == 'n' and virtualbox == 'n' and vscode == 'n' and veracrypt == 'n':
+        if post_install == 'y':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
                 os.system('sudo dnf install git')
@@ -2559,6 +2564,8 @@ if category == '4':
                     os.system('sudo dnf install timeshift geany vlc ghc gparted ')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
+                else:
+                    exit(0)
             if wallpapers == 'n':
                 os.system('sudo dnf install git')
                 #os.system('git clone https://github.com/kylecartier/python-programs.git')
@@ -2630,6 +2637,7 @@ if category == '4':
         virtualbox = input('Do you have VirtualBox downloaded?: ')
         vscode = input('Do you have VSCode downloaded?: ')
         veracrypt = input('Do you have VeraCrypt downloaded?: ')
+        post_install = input('Do you want to run my post installation script?: ')
         if clear_cache == 'y' and clear_disk_space == 'n':
             os.system('sudo apt autoclean')
         if clear_cache == 'y' and clear_disk_space == 'y':
@@ -2644,7 +2652,7 @@ if category == '4':
             os.system('sudo apt install ./vscode*.deb')
         if veracrypt == 'y':
             os.system('sudo apt install ./veracrypt*.deb')
-        if clear_cache == 'n' and clear_disk_space == 'n' and next_dns == 'n' and ms_fonts == 'n' and virtualbox == 'n' and vscode == 'n' and veracrypt == 'n':
+        if post_install == 'y':
             wallpapers = input('Do you want my wallpapers?: ')
             if wallpapers == 'y':
                 os.system('sudo apt install --no-upgrade git')
