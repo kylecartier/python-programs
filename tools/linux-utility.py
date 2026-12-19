@@ -2273,7 +2273,7 @@ if category == '4':
 
     if run_script == '1':
         os.system('sudo pacman -Syu && yay -Sua')
-        os.system('yay -Yc')
+        # os.system('yay -Yc')
         # os.system('sudo pacman -Rns $(pacman -Qtdq)')
         clear_cache = input('Do you want to clear package cache?: ')
         next_dns = input('Do you want to install / configure / remove NextDNS?: ')
