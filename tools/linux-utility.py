@@ -2288,7 +2288,7 @@ if category == '4':
             if package_cache == '1':
                 os.system('yay -Sc --aur')
             if package_cache == '2':
-                os.system('sudo pacman -S --needed pacman-contrib && sudo paccache -ruk0 && sudo paccache -rk3')
+                os.system('sudo pacman -S --needed pacman-contrib && paccache -ruk0 && paccache -rk3')
         if next_dns == 'y':
             os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
         if ms_fonts == 'y':
