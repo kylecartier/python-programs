@@ -3163,6 +3163,7 @@ if category == '0':
         os.system('man' + ' ' + command)
 
     else:
+        print(command + ' not found in command list')
         exit(0)
 
 else:
