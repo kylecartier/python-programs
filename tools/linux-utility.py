@@ -1986,7 +1986,11 @@ if category == '3':
 
     if network_tool == '5':
         flag = input('Enter netstat flag: ')
-        os.system('netstat ' + flag)
+        if flag != '':
+            os.system('netstat ' + flag)
+
+        if flag == '':
+            os.system('netstat')
         
     if network_tool == '6':
         
