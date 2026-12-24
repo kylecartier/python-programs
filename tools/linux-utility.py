@@ -2566,8 +2566,6 @@ if category == '4':
                     os.system('sudo dnf install timeshift geany vlc ghc gparted ')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
-                else:
-                    exit(0)
             if wallpapers == 'n':
                 os.system('sudo dnf install git')
                 #os.system('git clone https://github.com/kylecartier/python-programs.git')
