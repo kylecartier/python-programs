@@ -2320,7 +2320,7 @@ if category == '4':
                     os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
                     os.system('sudo systemctl enable --now bluetooth')
                     os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
-                    os.system('sudo usermod -aG vboxusers kyle')
+                    os.system('sudo usermod -aG vboxusers $USER')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
                 if nvidia == 'n':
@@ -2335,7 +2335,7 @@ if category == '4':
                     os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
                     os.system('sudo systemctl enable --now bluetooth')
                     os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
-                    os.system('sudo usermod -aG vboxusers kyle')
+                    os.system('sudo usermod -aG vboxusers $USER')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
             if wallpapers == 'n':
@@ -2356,7 +2356,7 @@ if category == '4':
                     os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
                     os.system('sudo systemctl enable --now bluetooth')
                     os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
-                    os.system('sudo usermod -aG vboxusers kyle')
+                    os.system('sudo usermod -aG vboxusers $USER')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
                 if nvidia == 'n':
@@ -2371,7 +2371,7 @@ if category == '4':
                     os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
                     os.system('sudo systemctl enable --now bluetooth')
                     os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
-                    os.system('sudo usermod -aG vboxusers kyle')
+                    os.system('sudo usermod -aG vboxusers $USER')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
                 else:
@@ -2405,7 +2405,7 @@ if category == '4':
         if ms_fonts == 'y':
             os.system('sudo apt install ttf-mscorefonts-installer')
         if virtualbox == 'y':
-            os.system('sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers kyle')
+            os.system('sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers $USER')
         if vscode == 'y':
             os.system('sudo apt install ./vscode*.deb')
         if veracrypt == 'y':
@@ -2503,7 +2503,7 @@ if category == '4':
             if version == '':
                 exit(0)
         if virtualbox == 'y':
-            os.system('sudo dnf install ./virtualbox*.rpm && sudo usermod -aG vboxusers kyle')
+            os.system('sudo dnf install ./virtualbox*.rpm && sudo usermod -aG vboxusers $USER')
         if vscode == 'y':
             os.system('sudo dnf install ./vscode*.rpm')
         if veracrypt == 'y':
@@ -2647,7 +2647,7 @@ if category == '4':
         if ms_fonts == 'y':
             os.system('sudo apt install ttf-mscorefonts-installer')
         if virtualbox == 'y':
-            os.system('sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers kyle')
+            os.system('sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers $USER')
         if vscode == 'y':
             os.system('sudo apt install ./vscode*.deb')
         if veracrypt == 'y':
@@ -2763,7 +2763,7 @@ if category == '5':
                 print('\nCommands')
                 print('-------------------------------------')
                 print('1. install firewalld')
-                print('2. run firewalld')
+                print('2. firewalld options')
                 print('3. uninstall firewalld')
 
                 firewalld_option = input('\nChoose an option: ')
@@ -2799,7 +2799,7 @@ if category == '5':
                     package_manager = input('\nChoose an option: ')
 
                     if package_manager == '1':
-                        os.system('sudo apt remove firewalld')
+                        os.system('sudo apt remove firewalld && sudo apt autoremove')
                     if package_manager == '2':
                         os.system('sudo dnf remove firewalld')
                     if package_manager == '3':
