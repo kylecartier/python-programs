@@ -153,7 +153,7 @@ if category == '1':
             if directory == '' and flag != '':
                 os.system('ls ' + flag)
             else:
-                exit(0)
+                os.system ('ls')
                 
         if ls_command == '2':
             flag = input('Enter lsblk flag: ')
@@ -711,6 +711,9 @@ if category == '1':
 
                 if update == 'n' and list == 'y':
                     os.system('flatpak list')
+
+                if update == 'y' and list == 'y':
+                    os.system ("flatpak update && flatpak list")
 
                 else:    
                     exit(0)
@@ -1603,6 +1606,9 @@ if category == '1':
             os.system('whoami ' + flag)
         else:
             os.system('whoami')
+
+    else:
+        exit(0)
         
 # Files and Directories
         
@@ -1816,6 +1822,9 @@ if category == '2':
             os.system('wc ' + flag + ' ' + file)
         else:
             exit(0)
+
+    else:
+        exit(0)
             
 # Networking Tools
       
@@ -1903,16 +1912,16 @@ if category == '3':
         if interface == '1':
             os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
 
-        if interface == '2':
+        elif interface == '2':
             os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
 
-        if interface == '3':
+        elif interface == '3':
             os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
 
-        if interface == '4':
+        elif interface == '4':
             os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
 
-        if interface == '5':
+        elif interface == '5':
             os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
 
         else:
@@ -1972,7 +1981,7 @@ if category == '3':
             print('-------------------------------------')
             os.system('ip -br addr show')
             interface = input('\nChoose an option: ')
-            if interface != ''and interface != 'lo':
+            if interface != '' and interface != 'lo':
                 os.system('ip route show dev ' + interface)
 
             if interface != '' and interface == 'lo':
@@ -2072,7 +2081,7 @@ if category == '3':
             if nmap_command == '4':
                 ip_address = input('Enter ip address: ')
                 if ip_address != '':
-                    os.system('nmap -sS ' + ip_address)
+                    os.system('sudo nmap -sS ' + ip_address)
                 else:
                     exit(0)
                     
@@ -2208,7 +2217,7 @@ if category == '3':
             flag = input('Enter tcpdump flag: ')
             interface = input('Enter network interface: ')
             if flag != '' and interface != '':
-                os.system('sudo tcpdump ' + flag + ' ' + interface)
+                os.system('sudo tcpdump ' + flag + '-i ' + interface)
             
             if flag != '' and interface == '':
                 os.system('sudo tcpdump ' + flag)
@@ -2389,7 +2398,7 @@ if category == '4':
         post_install = input('Do you want to run my post installation script?: ')
         if clear_cache == 'y' and clear_disk_space == 'n':
             os.system('sudo apt autoclean')
-        if clear_cache == 'y' and clear_disk_space == 'y':
+        if clear_cache == 'n' and clear_disk_space == 'y':
             os.system('sudo apt clean')
         if next_dns == 'y':
             os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
