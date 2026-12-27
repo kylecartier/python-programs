@@ -1811,7 +1811,7 @@ if category == '2':
         file = input('Enter name of file: ')
         flag = input('Enter wc flag: ')
         if file != '' and flag == '':
-            os.system('cat ' + file + ' ' + '| wc')
+            os.system('cat ' + file + ' | wc')
         if file != '' and flag != '':
             os.system('wc ' + flag + ' ' + file)
         else:
