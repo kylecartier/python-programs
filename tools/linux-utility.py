@@ -1692,7 +1692,7 @@ if category == '2':
             folder = input('Enter folder to modify: ')
             empty = input('Is the folder empty: ')
             if folder != '' and empty == 'no':
-                os.system('rm -r ' + folder + '/')
+                os.system('rm -rf ' + folder + '/')
             if folder != '' and empty == 'yes':
                 os.system('rmdir ' + folder + '/')
             else:
@@ -1780,17 +1780,17 @@ if category == '2':
         if editor_command == '1':
             file = input('Enter file to edit it: ')
             if file != '':
-                os.system('nano ' + file)
+                os.system('sudo nano ' + file)
 
         if editor_command == '2':
             file = input('Enter file to edit it: ')
             if file != '':
-                os.system('vi ' + file)
+                os.system('sudo vi ' + file)
 
         if editor_command == '3':
             file = input('Enter file to edit it: ')
             if file != '':
-                os.system('vim ' + file)
+                os.system('sudo vim ' + file)
                 
     if files_command == '8':
         flag = input('Enter tree flag: ')
