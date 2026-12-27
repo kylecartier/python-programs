@@ -1915,11 +1915,8 @@ if category == '3':
         if interface == '5':
             os.system('ifconfig $(ls -1 /sys/class/net | sed -n ' + interface + 'p)')
 
-        if interface == '':
-            os.system('ifconfig')
-
         else:
-            exit(0)
+            os.system('ifconfig')
      
     if network_tool == '4':
         print('\nCommands')
@@ -1947,7 +1944,7 @@ if category == '3':
             print('-------------------------------------')
             os.system('ip -br addr show')
             interface = input('Enter interface: ')
-            up_or_down = input('Have interface go up or down?: ')
+            up_or_down = input('Have interface up or down?: ')
             if interface != '' and up_or_down == 'up':
                 os.system('sudo ip link set ' + interface + ' up')
                 os.system('echo ' + interface + ' is now up!') 
@@ -2047,8 +2044,6 @@ if category == '3':
                 else:
                     exit(0)
 
-
-
             if nmap_command == '3':
 
                 print('\nCommands')
@@ -2073,8 +2068,6 @@ if category == '3':
                         os.system('nmap ' + ip_address + ' -sV -p ' + port_number_range)
                     else:
                         exit(0)
-
-
                     
             if nmap_command == '4':
                 ip_address = input('Enter ip address: ')
@@ -2103,8 +2096,6 @@ if category == '3':
                     os.system('nmap -sV ' + ip_address)
                 else:
                     exit(0)
-            
-            
             
         if nmap_option == '3':
             
