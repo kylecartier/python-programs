@@ -276,7 +276,7 @@ if category == '1':
             print('1. clear out .bash_history')
             print('2. history')
             print('3. history with numbers')
-            print('4. sudo hisotry commands via journalctl')
+            print('4. search for sudo hisotry commands via journalctl')
             
             history_command = input('\nChoose an option: ')
 
