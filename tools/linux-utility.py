@@ -2279,7 +2279,7 @@ if category == '4':
     print('-------------------------------------')
     print('1. EndeavourOS post installation')
     print('2. Linux Mint post installation')
-    print('3. Rocky Linux post installation')
+    print('3. Rocky 9 Linux post installation')
     print('4. Ubuntu post installation')
 
     run_script = input('\nChoose script to run: ')  
@@ -2699,6 +2699,7 @@ if category == '4':
                 os.system('sudo updatedb')
                 os.system('sudo shutdown -r 1')
             if wallpapers == 'n':
+                os.system('sudo apt install --no-upgrade git')
                 os.system('git clone https://github.com/kylecartier/python-programs.git')
                 os.system('sudo apt install --no-upgrade ssh cmake gdb timeshift gnome-tweaks brasero geany geany-plugins plocate gparted tree build-essential steam-installer numlockx git net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc flatpak  ')
                 os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
