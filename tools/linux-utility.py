@@ -2878,15 +2878,14 @@ elif category == '4':
             exit(0)
 
     elif run_script_and_config == "2":
-        print('\nwindow manager configs')
+        print('\nWindow Manager Configs')
         print('-------------------------------------')
         print('1. Qtile')
         print('2. XMonad')
 
         window_manager = input('\nChoose an option: ')
 
-        if window_manager == '1':
-            print('\nwindow manager configs') 
+        if window_manager == '1': 
             print('\nDistributions')
             print('-------------------------------------')
             print('1. Debian')
@@ -2913,7 +2912,6 @@ elif category == '4':
                 exit(0)
 
         elif window_manager == '1':
-            print('\nwindow manager configs') 
             print('\nDistributions')
             print('-------------------------------------')
             print('1. Debian')
