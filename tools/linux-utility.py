@@ -21,7 +21,7 @@ print('- ----------------------------------------------- -')
 print('-             1. Administration                   -')
 print('-             2. Files and Directories            -')
 print('-             3. Networking                       -')
-print('-             4. Scripts                          -')
+print('-             4. Scripts and Configs              -')
 print('-             5. Security                         -')
 print('-             6. Utilities                        -')
 print('-                                                 -')
@@ -70,18 +70,18 @@ if category == '1':
         else:
             os.system('df')
 
-    if admin_tool == '2':
+    elif admin_tool == '2':
         echo_command = input('Enter echo command: ')
         os.system('echo ' + echo_command)
          
-    if admin_tool == '3':
+    elif admin_tool == '3':
         flag = input('Enter free flag: ')
         if flag != '':
             os.system('free ' + flag)
         else:
             os.system('free')
         
-    if admin_tool == '4':
+    elif admin_tool == '4':
         hostname_option = input('Do you want to change the hostname of this system?: ')
         if hostname_option == 'y':
             new_hostname = input('Enter the new hostname: ')
@@ -97,14 +97,14 @@ if category == '1':
         else:
             exit(0)
 
-    if admin_tool == '5':
+    elif admin_tool == '5':
         flag = input('Enter htop flag: ')
         if flag != '':
             os.system('htop ' + flag)
         else:
             os.system('htop')
 
-    if admin_tool == '6':
+    elif admin_tool == '6':
         print('\nCommands')
         print('-------------------------------------')
         print('1. blkid')
@@ -119,7 +119,7 @@ if category == '1':
             else:
                 os.system('blkid')
         
-        if id_command == '2':
+        elif id_command == '2':
             flag = input('Enter id flag: ')
             if flag != '':
                 os.system('id ' + flag)
@@ -129,10 +129,10 @@ if category == '1':
         else:
             exit(0)
 
-    if admin_tool == '7':
+    elif admin_tool == '7':
             os.system('localectl')
             
-    if admin_tool == '8':
+    elif admin_tool == '8':
         print('\nCommands')
         print('-------------------------------------')
         print('1. ls')
@@ -158,21 +158,21 @@ if category == '1':
             else:
                 os.system ('ls')
                 
-        if ls_command == '2':
+        elif ls_command == '2':
             flag = input('Enter lsblk flag: ')
             if flag != '':
                 os.system('lsblk' + ' ' + flag)
             else:
                 os.system('lsblk')
                         
-        if ls_command == '3':
+        elif ls_command == '3':
             flag = input('Enter lscpu flag: ')
             if flag != '':
                 os.system('lscpu' + ' ' + flag)
             else:
                 os.system('lscpu')
                     
-        if ls_command == '4':
+        elif ls_command == '4':
             print('\nCommands')
             print('-------------------------------------')
             print('1. install lshw')
@@ -192,21 +192,21 @@ if category == '1':
                     
                 if package_manager == '1':
                     os.system('sudo apt install lshw')
-                if package_manager == '2':
+                elif package_manager == '2':
                     os.system('sudo dnf install lshw')
-                if package_manager == '3':
+                elif package_manager == '3':
                     os.system('sudo pacman -S lshw')
                 else:
                     exit(0)
     
-            if lshw_option == '2':
+            elif lshw_option == '2':
                 flag = input('Enter lshw flag: ')
                 if flag != '':
                     os.system('lshw' + ' ' + flag)
                 else:
                     os.system('lshw')
     
-            if lshw_option == '3':
+            elif lshw_option == '3':
                 print('\nPackage Managers')
                 print('-------------------------------------')
                 print('1. apt')
@@ -217,38 +217,41 @@ if category == '1':
                     
                 if package_manager == '1':
                     os.system('sudo apt remove lshw')
-                if package_manager == '2':
+                elif package_manager == '2':
                     os.system('sudo dnf remove lshw')
-                if package_manager == '3':
+                elif package_manager == '3':
                     os.system('sudo pacman -Rns lshw')
                 else:
                     exit(0)
     
-        if ls_command == '5':
+        elif ls_command == '5':
             flag = input('Enter lsmem flag: ')
             if flag != '':
                 os.system('lsmem' + ' ' + flag)
             else:
                 os.system('lsmem')
                     
-        if ls_command == '6':
+        elif ls_command == '6':
             os.system('lsmod')
                               
-        if ls_command == '7':
+        elif ls_command == '7':
             flag = input('Enter lspci flag: ')
             if flag != '':
                 os.system('lspci' + ' ' + flag)
             else:
                 os.system('lspci')
                         
-        if ls_command == '8':
-            flag = input('Enter lsusb flag: ')
-            if flag != '':
-                os.system('lsusb' + ' ' + flag)
-            else:
-                os.system('lsusb')
+        elif ls_command == '8':
+                flag = input('Enter lsusb flag: ')
+                if flag != '':
+                    os.system('lsusb' + ' ' + flag)
+                else:
+                    os.system('lsusb')
 
-    if admin_tool == '9':
+        else:
+            exit(0)
+
+    elif admin_tool == '9':
         print('\nCommands')
         print('-------------------------------------')
         print('1.  dmesg')
@@ -273,7 +276,7 @@ if category == '1':
             else:
                 os.system('sudo dmesg')
                 
-        if maintenance_command == '2':
+        elif maintenance_command == '2':
             print('\nCommands')
             print('-------------------------------------')
             print('1. clear out .bash_history')
@@ -286,28 +289,34 @@ if category == '1':
             if history_command == '1':
                 os.system('history -c && > $HOME/.bash_history')
                 
-            if history_command == '2':
+            elif history_command == '2':
                 os.system('cat $HOME/.bash_history')
 
-            if history_command == "3":
+            elif history_command == "3":
                 os.system('cat -n $HOME/.bash_history')
 
-            if history_command == "4":
+            elif history_command == "4":
                 os.system('sudo journalctl -t sudo')
+
+            else:
+                exit(0)
             
-        if maintenance_command == '3':
+        elif maintenance_command == '3':
             flag = input('Enter journalctl flag: ')
             service = input('Enter service: ')
             if flag != '' and service != '':
                 os.system('sudo journalctl ' + flag + ' ' + service)
             
-            if flag != '' and service == '':
+            elif flag != '' and service == '':
                 os.system('sudo journalctl ' + flag)
                 
-            if flag == '' and service == '':
+            elif flag == '' and service == '':
                 os.system('sudo journalctl')
 
-        if maintenance_command == '4':
+            else:
+                exit(0)
+
+        elif maintenance_command == '4':
             os.system('cat /etc/shells')
             print()
             os.system('echo Current shell:')
@@ -322,10 +331,10 @@ if category == '1':
                     os.system('echo ' + shell + ' will be the login shell upon reboot!')
                 else:
                     exit(0)
-            if chsh_or_not == 'n':
-                exit(0)
+            else:
+                exit(0)            
 
-        if maintenance_command == '5':
+        elif maintenance_command == '5':
             print('\nCommands')
             print('-------------------------------------')
             print('1. install nmcli (network-manager)')
@@ -348,17 +357,20 @@ if category == '1':
                     os.system('sudo systemctl enable --now NetworkManager')
                     os.system('sudo systemctl is-active NetworkManager && sudo systemctl is-enabled NetworkManager')
 
-                if package_manager == '2':
+                elif package_manager == '2':
                     os.system('sudo dnf install network-manager')
                     os.system('sudo systemctl enable --now NetworkManager')
                     os.system('sudo systemctl is-active NetworkManager && sudo systemctl is-enabled NetworkManager')
 
-                if package_manager == '3':
+                elif package_manager == '3':
                     os.system('sudo pacman -S network-manager')
                     os.system('sudo systemctl enable --now NetworkManager')
                     os.system('sudo systemctl is-active NetworkManager && sudo systemctl is-enabled NetworkManager')
 
-            if nmcli_command == '2':
+                else:
+                    exit(0)
+
+            elif nmcli_command == '2':
                 print('\nCommands')
                 print('-------------------------------------')
                 print('1. connection show')
@@ -371,35 +383,29 @@ if category == '1':
                 if nmcli_options_command == '1':
                     os.system('nmcli connection show')
 
-                if nmcli_options_command == '2':
+                elif nmcli_options_command == '2':
                     os.system('nmcli device status')
 
-                if nmcli_options_command == '3':
+                elif nmcli_options_command == '3':
                     os.system('nmcli device status ' )
                     interface = input('\nEnter interface: ')
                     if interface != '' and interface != 'lo':
                         os.system('nmcli device disconnect ' + interface)
-
                     else:
                         exit(0)
 
-                if nmcli_options_command == '4':
+                elif nmcli_options_command == '4':
                     os.system('nmcli device status ' )
                     interface = input('\nEnter interface: ')
                     if interface != '' and interface != 'lo':
                         os.system('nmcli device connect ' + interface)
-
                     else:
                         exit(0)
 
-
-                
                 else:
                     exit(0)
 
-
-
-            if nmcli_command == '3':
+            elif nmcli_command == '3':
                 print('\nPackage Managers')
                 print('-------------------------------------')
                 print('1. apt')
@@ -411,13 +417,16 @@ if category == '1':
                 if package_manager == '1':
                     os.system('sudo apt remove network-manager')
             
-                if package_manager == '2':
+                elif package_manager == '2':
                     os.system('sudo dnf remove network-manager')
             
-                if package_manager == '3':
+                elif package_manager == '3':
                     os.system('sudo pacman -Rns network-manager')
 
-        if maintenance_command == '6':
+                else:
+                    exit(0)
+
+        elif maintenance_command == '6':
             print('\nPackage Managers')
             print('-------------------------------------')
             print('1. apt')
@@ -450,7 +459,7 @@ if category == '1':
             else:
                 exit(0)
 
-        if maintenance_command == '7':
+        elif maintenance_command == '7':
             print('\nCommands')
             print('-------------------------------------')
             print('1. ssh service')
@@ -475,14 +484,14 @@ if category == '1':
                 if ssh_command == '1':
                     os.system('sudo systemctl disable ssh')
                 
-                if ssh_command == '2':
+                elif ssh_command == '2':
                     os.system('sudo systemctl enable ssh')
                     
-                if ssh_command == '3':
+                elif ssh_command == '3':
                     os.system('sudo systemctl is-active ssh')
                     os.system('sudo systemctl is-enabled ssh')
                     
-                if ssh_command == '4':
+                elif ssh_command == '4':
                     print('\nPackage Managers')
                     print('-------------------------------------')
                     print('1. apt')
@@ -494,13 +503,16 @@ if category == '1':
                     if package_manager == '1':
                         os.system('sudo apt install ssh')
 
-                    if package_manager == '2':
+                    elif package_manager == '2':
                         os.system('sudo dnf install ssh')
 
-                    if package_manager == '3':
+                    elif package_manager == '3':
                         os.system('sudo pacman -S ssh')
+
+                    else:
+                        exit(0)
                 
-                if ssh_command == '5':
+                elif ssh_command == '5':
                     username = input('What is the username?: ')
                     ip_address = input('What is the ip address?: ')
                     if username != '' and ip_address != '':
@@ -508,13 +520,13 @@ if category == '1':
                     else:
                         exit(0)
                         
-                if ssh_command == '6':
+                elif ssh_command == '6':
                     os.system('sudo systemctl start ssh')
                     
-                if ssh_command == '7':
+                elif ssh_command == '7':
                     os.system('sudo systemctl stop ssh')
 
-                if ssh_command == '8':
+                elif ssh_command == '8':
                     print('\nPackage Managers')
                     print('-------------------------------------')
                     print('1. apt')
@@ -526,13 +538,16 @@ if category == '1':
                     if package_manager == '1':
                         os.system('sudo apt remove ssh')
                 
-                    if package_manager == '2':
+                    elif package_manager == '2':
                         os.system('sudo dnf remove ssh')
                 
-                    if package_manager == '3':
+                    elif package_manager == '3':
                         os.system('sudo pacman -Rns ssh')
 
-            if ssh_option == '2':
+                    else:
+                        exit(0)
+
+            elif ssh_option == '2':
                 print('\nCommands')
                 print('-------------------------------------')
                 print('1. disable ssh socket')
@@ -546,20 +561,23 @@ if category == '1':
                 if ssh_socket == '1':
                     os.system('sudo systemctl disable ssh.socket')
 
-                if ssh_socket == '2':
+                elif ssh_socket == '2':
                     os.system('sudo systemctl enable ssh.socket')
 
-                if ssh_socket == '3':
+                elif ssh_socket == '3':
                     os.system('sudo systemctl is-active ssh.socket')
                     os.system('sudo systemctl is-enabled ssh.socket')
 
-                if ssh_socket == '4':
+                elif ssh_socket == '4':
                     os.system('sudo systemctl start ssh.socket')
 
-                if ssh_socket == '5':
+                elif ssh_socket == '5':
                     os.system('sudo systemctl stop ssh.socket')
+
+                else:
+                    exit(0)
                 
-        if maintenance_command == '8':
+        elif maintenance_command == '8':
             print('\nCommands')
             print('-------------------------------------')
             print('1. Installation')
@@ -584,13 +602,16 @@ if category == '1':
                 if install_command == '1':
                     os.system('sudo apt install timeshift')
                     
-                if install_command == '2':    
+                elif install_command == '2':    
                     os.system('sudo dnf install timeshift')
                 
-                if install_command == '3':
+                elif install_command == '3':
                     os.system('sudo pacman -S timeshift')
+
+                else:
+                    exit(0)
                     
-            if timeshift_command == '2':
+            elif timeshift_command == '2':
                 print('\nOptions')
                 print('-------------------------------------')
                 print('1. check timeshift status')
@@ -603,7 +624,7 @@ if category == '1':
                 if options_command == '1':
                     os.system('sudo timeshift --check')
                     
-                if options_command == '2':
+                elif options_command == '2':
                     print('\nCommands')
                     print('-------------------------------------')
                     print('1. delete a snapshot')
@@ -614,16 +635,22 @@ if category == '1':
                     if delete_command == '1':
                         os.system('sudo timeshift --delete')
                             
-                    if delete_command == '2':
+                    elif delete_command == '2':
                         os.system('sudo timeshift --delete-all')
+
+                    else:
+                        exit(0)
                 
-                if options_command == '3':
+                elif options_command == '3':
                     os.system('sudo timeshift --list')
                     
-                if options_command == '4':
+                elif options_command == '4':
                     os.system('timeshift --version')
+
+                else:
+                    exit(0)
                     
-            if timeshift_command == '3':
+            elif timeshift_command == '3':
                 print('\nPackage Manager')
                 print('-------------------------------------')
                 print('1. apt')
@@ -635,13 +662,16 @@ if category == '1':
                 if uninstall_command == '1':
                     os.system('sudo apt remove timeshift && sudo apt autoremove')
 
-                if uninstall_command == '2':
+                elif uninstall_command == '2':
                     os.system('sudo dnf remove timeshift && sudo dnf autoremove')
 
-                if uninstall_command == '3':
+                elif uninstall_command == '3':
                     os.system('sudo pacman -Rns timeshift')
+
+                else:
+                    exit(0)
                     
-            if timeshift_command == '0':
+            elif timeshift_command == '0':
                 os.system('sudo timeshift')   
 
             # Once the program is finished executing
@@ -649,7 +679,7 @@ if category == '1':
             else:
                 exit(0)          
 
-        if maintenance_command == '9':
+        elif maintenance_command == '9':
             print('\nPackage Managers')
             print('-------------------------------------')
             print('1. apt')
@@ -662,34 +692,40 @@ if category == '1':
                 os.system('sudo apt update && sudo apt upgrade')
                 os.system('sudo apt autoremove')
 
-            if package_manager == '2':
+            elif package_manager == '2':
                 os.system('sudo dnf update && sudo dnf autoremove')
 
-            if package_manager == '3':
+            elif package_manager == '3':
                 os.system('sudo pacman -Syu')
                 os.system('sudo pacman -Rns $(pacman -Qtdq)')
 
-        if maintenance_command == '10':
+            else:
+                exit*9
+
+        elif maintenance_command == '10':
             os.system('cat /etc/os-release')
 
-        if maintenance_command == '11':
+        elif maintenance_command == '11':
             package = input('Enter package: ')
             if package != '':
                 os.system(package + ' ' + '--version')
             else:
                 exit(0) 
 
-        if maintenance_command == '12':
+        elif maintenance_command == '12':
             visudo_status = input('Check status?: ')
             visudo_edit = input('Edit visudo?: ')
             if visudo_status == 'y' and visudo_edit == 'n':
                 os.system('sudo visudo -c')
-            if visudo_status == 'n' and visudo_edit == 'y':
+            elif visudo_status == 'n' and visudo_edit == 'y':
                 os.system('sudo visudo')
             else:
                 exit(0)
+
+        else:
+            exit(0)
                 
-    if admin_tool == '10':
+    elif admin_tool == '10':
         print('\nPackage Format')
         print('-------------------------------------')
         print('1. flatpak')
@@ -716,7 +752,7 @@ if category == '1':
                 else:    
                     exit(0)
                 
-            if flatpak_installed == 'n':
+            elif flatpak_installed == 'n':
                 distribution = input('What distribution is installed?: ')
                 
                 debian_distros = ('ubuntu', 'debian', 'raspberry pi')
@@ -726,21 +762,24 @@ if category == '1':
                     os.system('sudo apt install flatpak')
                     os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
                     
-                if distribution == 'endeavouros':
+                elif distribution == 'endeavouros':
                     os.system('sudo pacman -S flatpak')
                     os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
                     
-                if distribution == 'rocky':
+                elif distribution == 'rocky':
                     os.system('sudo dnf install flatpak')
                     os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
                     
-                if distribution in no_setup:
+                elif distribution in no_setup:
                     print('There is no need for setup.')
                 
                 else:
                     exit(0)
+
+            else:
+                exit(0)
         
-        if package_format == '2':
+        elif package_format == '2':
             print('\nPackage Managers')
             print('-------------------------------------')
             print('1. apt')
@@ -754,22 +793,30 @@ if category == '1':
             if package_manager == '1':
                 if command == 'install' and package != "":
                     os.system('sudo apt install ' + package)
-                if command == 'remove' and package != "":
+                elif command == 'remove' and package != "":
                     os.system('sudo apt remove ' + package)
+                else:
+                    exit(0)
 
-            if package_manager == '2':
+            elif package_manager == '2':
                 if command == 'install' and package != '':
                     os.system('sudo dnf install ' + package)
-                if command == 'remove' and package != '':
+                elif command == 'remove' and package != '':
                     os.system('sudo dnf remove ' + package)
+                else:
+                    exit(0)
 
-            if package_manager == '3':
+            elif package_manager == '3':
                 if command == 'install' and package != '':
                     os.system('sudo pacman -S ' + package)
-                if command == 'remove' and package != '':
+                elif command == 'remove' and package != '':
                     os.system('sudo pacman -Rns ' + package)
+                else:
+                    exit(0)
+            else:
+                exit(0)
                     
-        if package_format == '3':
+        elif package_format == '3':
             print('\nPackage Managers')
             print('-------------------------------------')
             print('1. apt')
@@ -792,12 +839,12 @@ if category == '1':
                     else:
                         exit(0)
 
-                if snapd_installed == 'n':
+                elif snapd_installed == 'n':
                     os.system('sudo apt install snapd')
                 else:
                     exit(0)
                         
-            if package_manager == '2':
+            elif package_manager == '2':
                 snapd_installed = input('Is snapd installed?: ')
                 if snapd_installed == 'y':
                     os.system('snap list')
@@ -806,7 +853,7 @@ if category == '1':
                 else:
                     exit(0)
                         
-            if package_manager == '3':
+            elif package_manager == '3':
                 snapd_installed = input('Is snapd installed?: ')
                 if snapd_installed == 'y':
                     os.system('snap list')
@@ -818,7 +865,7 @@ if category == '1':
             else:
                 exit(0)
 
-        if package_format == '4':
+        elif package_format == '4':
             yay_install = input('Do you have yay installed?: ')
             if yay_install == 'y':
                 update = input('Update aur packages?: ')
@@ -830,6 +877,11 @@ if category == '1':
                     packages = input('What packages do you want to install?: ')
                     if packages != '':
                         os.system('yay -S ' + packages)
+                    else:
+                        exit(0)
+
+                else:
+                    exit(0)
 
             if yay_install == 'n':
                 yay = input('Do you want to install yay?: ')
@@ -850,10 +902,10 @@ if category == '1':
 
 
                 
-    if admin_tool == '11':
+    elif admin_tool == '11':
         os.system('pwd')
         
-    if admin_tool == '12':
+    elif admin_tool == '12':
             print('\nCommands')
             print('-------------------------------------')
             print('1. minutes')
@@ -871,7 +923,7 @@ if category == '1':
                 else:
                     os.system('sudo reboot now')
                     
-            if minutes_time == '2':
+            elif minutes_time == '2':
                 time = input('Enter time: ')
                 if time != '':
                     if ':' in time:
@@ -880,8 +932,11 @@ if category == '1':
                         exit(0)
                 else:
                     os.system('sudo reboot now')
+
+            else:
+                exit(0)
         
-    if admin_tool == '13':
+    elif admin_tool == '13':
             print('\nCommands')
             print('-------------------------------------')
             print('1. minutes')
@@ -899,7 +954,7 @@ if category == '1':
                 else:
                     os.system('sudo shutdown now')
             
-            if minutes_time == '2':
+            elif minutes_time == '2':
                 time = input('Enter time: ')
                 if time != '':
                     if ':' in time:
@@ -908,8 +963,11 @@ if category == '1':
                         exit(0)
                 else:
                     os.system('sudo shutdown now')
+
+            else:
+                exit(0)
         
-    if admin_tool == '14':
+    elif admin_tool == '14':
         print('\nCommands')
         print('-------------------------------------')
         print('1.  disable service')
@@ -935,80 +993,80 @@ if category == '1':
             else:
                 exit(0)
         
-        if system_ctl == '2':
+        elif system_ctl == '2':
             service = input('Enter service: ')
             if service != '':
                 os.system('sudo systemctl enable ' + service)
             else:
                 exit(0)
 
-        if system_ctl == '3':
+        elif system_ctl == '3':
             service = input('Enter service: ')
             if service != '':
                 os.system('sudo systemctl is-active ' + service)
             else:
                 exit(0)
 
-        if system_ctl == '4':
+        elif system_ctl == '4':
             service = input('Enter service: ')
             if service != '':
                 os.system('sudo systemctl is-enabled ' + service)
             else:
                 exit(0)
 
-        if system_ctl == '5':
+        elif system_ctl == '5':
             service = input('Enter service: ')
             if service != '':
                 os.system('sudo systemctl mask ' + service)
             else:
                 exit(0)
 
-        if system_ctl == '6':
+        elif system_ctl == '6':
             service = input('Enter service: ')
             if service != '':
                 os.system('sudo systemctl reload ' + service)
             else:
                 exit(0)
 
-        if system_ctl == '7':
+        elif system_ctl == '7':
             service = input('Enter service: ')
             if service != '':
                 os.system('sudo systemctl restart ' + service)
             else:
                 exit(0)
 
-        if system_ctl == '8':
+        elif system_ctl == '8':
             service = input('Enter service: ')
             if service != '':
                 os.system('sudo systemctl start ' + service)
             else:
                 exit(0)
 
-        if system_ctl == '9':
+        elif system_ctl == '9':
             service = input('Enter service: ')
             if service != '':
                 os.system('sudo systemctl status ' + service)
             else:
                 exit(0)
 
-        if system_ctl == '10':
+        elif system_ctl == '10':
             service = input('Enter service: ')
             if service != '':
                 os.system('sudo systemctl stop ' + service)
             else:
                 exit(0)
 
-        if system_ctl == '11':
+        elif system_ctl == '11':
             service = input('Enter service: ')
             if service != '':
                 os.system('sudo systemctl unmask ' + service)
             else:
                 exit(0)
 
-        if system_ctl == '12':
+        elif system_ctl == '12':
             os.system('sudo systemctl --version')
 
-        if system_ctl == '13':
+        elif system_ctl == '13':
             service = input('Search for a service?: ')
             if service == 'y':
                 service = input('Enter service: ')
@@ -1024,7 +1082,7 @@ if category == '1':
         else:
             exit(0)
 
-    if admin_tool == '15':
+    elif admin_tool == '15':
         print('\nCommands')
         print('-------------------------------------')
         print('1. disable ntp')
@@ -1036,542 +1094,546 @@ if category == '1':
         
         if tdctl == '1':
             os.system('sudo timedatectl set-ntp false')
-        if tdctl == '2':
-            os.system('sudo timedatectl set-ntp true')
-        if tdctl == '3':
-            os.system('timedatectl list-timezones')
-       
-        timezones = (
-                    'Africa/Abidjan'
-                    ,'Africa/Accra'
-                    ,'Africa/Addis_Ababa'
-                    ,'Africa/Algiers'
-                    ,'Africa/Asmara'
-                    ,'Africa/Bamako'
-                    ,'Africa/Bangui'
-                    ,'Africa/Banjul'
-                    ,'Africa/Bissau'
-                    ,'Africa/Blantyre'
-                    ,'Africa/Brazzaville'
-                    ,'Africa/Bujumbura'
-                    ,'Africa/Cairo'
-                    ,'Africa/Casablanca'
-                    ,'Africa/Ceuta'
-                    ,'Africa/Conakry'
-                    ,'Africa/Dakar'
-                    ,'Africa/Dar_es_Salaam'
-                    ,'Africa/Djibouti'
-                    ,'Africa/Douala'
-                    ,'Africa/El_Aaiun'
-                    ,'Africa/Freetown'
-                    ,'Africa/Gaborone'
-                    ,'Africa/Harare'
-                    ,'Africa/Johannesburg'
-                    ,'Africa/Juba'
-                    ,'Africa/Kampala'
-                    ,'Africa/Khartoum'
-                    ,'Africa/Kigali'
-                    ,'Africa/Kinshasa'
-                    ,'Africa/Lagos'
-                    ,'Africa/Libreville'
-                    ,'Africa/Lome'
-                    ,'Africa/Luanda'
-                    ,'Africa/Lubumbashi'
-                    ,'Africa/Lusaka'
-                    ,'Africa/Malabo'
-                    ,'Africa/Maputo'
-                    ,'Africa/Maseru'
-                    ,'Africa/Mbabane'
-                    ,'Africa/Mogadishu'
-                    ,'Africa/Monrovia'
-                    ,'Africa/Nairobi'
-                    ,'Africa/Ndjamena'
-                    ,'Africa/Niamey'
-                    ,'Africa/Nouakchott'
-                    ,'Africa/Ouagadougou'
-                    ,'Africa/Porto-Novo'
-                    ,'Africa/Sao_Tome'
-                    ,'Africa/Timbuktu'
-                    ,'Africa/Tripoli'
-                    ,'Africa/Tunis' 
-                    ,'Africa/Windhoek'
-                    ,'America/Adak'
-                    ,'America/Anchorage'
-                    ,'America/Anguilla'
-                    ,'America/Antigua'
-                    ,'America/Araguaina'
-                    ,'America/Argentina/Buenos_Aires'
-                    ,'America/Argentina/Catamarca'
-                    ,'America/Argentina/Cordoba'
-                    ,'America/Argentina/Jujuy'
-                    ,'America/Argentina/La_Rioja'
-                    ,'America/Argentina/Mendoza'
-                    ,'America/Argentina/Rio_Gallegos'
-                    ,'America/Argentina/Salta'
-                    ,'America/Argentina/San_Juan'
-                    ,'America/Argentina/San_Luis'
-                    ,'America/Argentina/Tucuman'
-                    ,'America/Argentina/Ushuaia'
-                    ,'America/Aruba'
-                    ,'America/Asuncion'
-                    ,'America/Atikokan'
-                    ,'America/Atka'
-                    ,'America/Bahia'
-                    ,'America/Bahia_Banderas'
-                    ,'America/Barbados'
-                    ,'America/Belem'
-                    ,'America/Belize'
-                    ,'America/Blanc-Sablon'
-                    ,'America/Boa_Vista'
-                    ,'America/Bogota'
-                    ,'America/Boise'
-                    ,'America/Cambridge_Bay'
-                    ,'America/Campo_Grande'
-                    ,'America/Cancun'
-                    ,'America/Caracas'
-                    ,'America/Cayenne'
-                    ,'America/Cayman'
-                    ,'America/Chicago'
-                    ,'America/Chihuahua'
-                    ,'America/Ciudad_Juarez'
-                    ,'America/Coral_Harbour'
-                    ,'America/Costa_Rica'
-                    ,'America/Coyhaique'
-                    ,'America/Creston'
-                    ,'America/Cuiaba'
-                    ,'America/Curacao'
-                    ,'America/Danmarkshavn'
-                    ,'America/Dawson'
-                    ,'America/Dawson_Creek'
-                    ,'America/Denver'
-                    ,'America/Detroit'
-                    ,'America/Dominica'
-                    ,'America/Edmonton'
-                    ,'America/Eirunepe'
-                    ,'America/El_Salvador'
-                    ,'America/Ensenada'
-                    ,'America/Fort_Nelson'
-                    ,'America/Fortaleza'
-                    ,'America/Glace_Bay'
-                    ,'America/Goose_Bay'
-                    ,'America/Grand_Turk'
-                    ,'America/Grenada'
-                    ,'America/Guadeloupe'
-                    ,'America/Guatemala'
-                    ,'America/Guayaquil'
-                    ,'America/Guyana'
-                    ,'America/Halifax'
-                    ,'America/Havana'
-                    ,'America/Hermosillo'
-                    ,'America/Indiana/Indianapolis'
-                    ,'America/Indiana/Knox'
-                    ,'America/Indiana/Marengo'
-                    ,'America/Indiana/Petersburg'
-                    ,'America/Indiana/Tell_City'
-                    ,'America/Indiana/Vevay'
-                    ,'America/Indiana/Vincennes'
-                    ,'America/Indiana/Winamac'
-                    ,'America/Inuvik'
-                    ,'America/Iqaluit'
-                    ,'America/Jamaica'
-                    ,'America/Juneau'
-                    ,'America/Kentucky/Louisville'
-                    ,'America/Kentucky/Monticello'
-                    ,'America/Kralendijk'
-                    ,'America/La_Paz'
-                    ,'America/Lima'
-                    ,'America/Los_Angeles'
-                    ,'America/Lower_Princes'
-                    ,'America/Maceio'
-                    ,'America/Managua'
-                    ,'America/Manaus'
-                    ,'America/Marigot'
-                    ,'America/Martinique'
-                    ,'America/Matamoros'
-                    ,'America/Mazatlan'
-                    ,'America/Menominee'
-                    ,'America/Merida'
-                    ,'America/Metlakatla'
-                    ,'America/Mexico_City'
-                    ,'America/Miquelon'
-                    ,'America/Moncton'
-                    ,'America/Monterrey'
-                    ,'America/Montevideo'
-                    ,'America/Montreal'
-                    ,'America/Montserrat'
-                    ,'America/Nassau'
-                    ,'America/New_York'
-                    ,'America/Nipigon'
-                    ,'America/Nome'
-                    ,'America/Noronha'
-                    ,'America/North_Dakota/Beulah'
-                    ,'America/North_Dakota/Center'
-                    ,'America/North_Dakota/New_Salem'
-                    ,'America/Nuuk'
-                    ,'America/Ojinaga'
-                    ,'America/Panama'
-                    ,'America/Pangnirtung'
-                    ,'America/Paramaribo'
-                    ,'America/Phoenix'
-                    ,'America/Port-au-Prince'
-                    ,'America/Port_of_Spain'
-                    ,'America/Porto_Acre'
-                    ,'America/Porto_Velho'
-                    ,'America/Puerto_Rico'
-                    ,'America/Punta_Arenas'
-                    ,'America/Rainy_River'
-                    ,'America/Rankin_Inlet'
-                    ,'America/Recife'
-                    ,'America/Regina'
-                    ,'America/Resolute'
-                    ,'America/Rio_Branco'
-                    ,'America/Santa_Isabel'
-                    ,'America/Santarem'
-                    ,'America/Santiago'
-                    ,'America/Santo_Domingo'
-                    ,'America/Sao_Paulo'
-                    ,'America/Scoresbysund'
-                    ,'America/Shiprock'
-                    ,'America/Sitka'
-                    ,'America/St_Barthelemy'
-                    ,'America/St_Johns'
-                    ,'America/St_Kitts'
-                    ,'America/St_Lucia'
-                    ,'America/St_Thomas'
-                    ,'America/St_Vincent'
-                    ,'America/Swift_Current'
-                    ,'America/Tegucigalpa'
-                    ,'America/Thule'
-                    ,'America/Thunder_Bay'
-                    ,'America/Tijuana'
-                    ,'America/Toronto'
-                    ,'America/Tortola'
-                    ,'America/Vancouver'
-                    ,'America/Virgin'
-                    ,'America/Whitehorse'
-                    ,'America/Winnipeg'
-                    ,'America/Yakutat'
-                    ,'America/Yellowknife'
-                    ,'Antarctica/Casey'
-                    ,'Antarctica/Davis'
-                    ,'Antarctica/DumontDUrville'
-                    ,'Antarctica/Macquarie'
-                    ,'Antarctica/Mawson'
-                    ,'Antarctica/McMurdo'
-                    ,'Antarctica/Palmer'
-                    ,'Antarctica/Rothera'
-                    ,'Antarctica/Syowa'
-                    ,'Antarctica/Troll'
-                    ,'Antarctica/Vostok'
-                    ,'Arctic/Longyearbyen'
-                    ,'Asia/Aden'
-                    ,'Asia/Almaty'
-                    ,'Asia/Amman'
-                    ,'Asia/Anadyr'
-                    ,'Asia/Aqtau'
-                    ,'Asia/Aqtobe'
-                    ,'Asia/Ashgabat'
-                    ,'Asia/Atyrau'
-                    ,'Asia/Baghdad'
-                    ,'Asia/Bahrain'
-                    ,'Asia/Baku'
-                    ,'Asia/Bangkok'
-                    ,'Asia/Barnaul'
-                    ,'Asia/Beirut'
-                    ,'Asia/Bishkek'
-                    ,'Asia/Brunei'
-                    ,'Asia/Chita'
-                    ,'Asia/Choibalsan'
-                    ,'Asia/Chongqing'
-                    ,'Asia/Colombo'
-                    ,'Asia/Damascus'
-                    ,'Asia/Dhaka'
-                    ,'Asia/Dili'
-                    ,'Asia/Dubai'
-                    ,'Asia/Dushanbe'
-                    ,'Asia/Famagusta'
-                    ,'Asia/Gaza'
-                    ,'Asia/Harbin'
-                    ,'Asia/Hebron'
-                    ,'Asia/Ho_Chi_Minh'
-                    ,'Asia/Hong_Kong'
-                    ,'Asia/Hovd'
-                    ,'Asia/Irkutsk'
-                    ,'Asia/Istanbul'
-                    ,'Asia/Jakarta'
-                    ,'Asia/Jayapura'
-                    ,'Asia/Jerusalem'
-                    ,'Asia/Kabul'
-                    ,'Asia/Kamchatka'
-                    ,'Asia/Karachi'
-                    ,'Asia/Kashgar'
-                    ,'Asia/Kathmandu'
-                    ,'Asia/Khandyga'
-                    ,'Asia/Kolkata'
-                    ,'Asia/Krasnoyarsk'
-                    ,'Asia/Kuala_Lumpur'
-                    ,'Asia/Kuching'
-                    ,'Asia/Kuwait'
-                    ,'Asia/Macau'
-                    ,'Asia/Magadan'
-                    ,'Asia/Makassar'
-                    ,'Asia/Manila'
-                    ,'Asia/Muscat'
-                    ,'Asia/Nicosia'
-                    ,'Asia/Novokuznetsk'
-                    ,'Asia/Novosibirsk'
-                    ,'Asia/Omsk'
-                    ,'Asia/Oral'
-                    ,'Asia/Phnom_Penh'
-                    ,'Asia/Pontianak'
-                    ,'Asia/Pyongyang'
-                    ,'Asia/Qatar'
-                    ,'Asia/Qostanay'
-                    ,'Asia/Qyzylorda'
-                    ,'Asia/Riyadh'
-                    ,'Asia/Sakhalin'
-                    ,'Asia/Samarkand'
-                    ,'Asia/Seoul'
-                    ,'Asia/Shanghai'
-                    ,'Asia/Singapore'
-                    ,'Asia/Srednekolymsk'
-                    ,'Asia/Taipei'
-                    ,'Asia/Tashkent'
-                    ,'Asia/Tbilisi'
-                    ,'Asia/Tehran'
-                    ,'Asia/Tel_Aviv'
-                    ,'Asia/Thimphu'
-                    ,'Asia/Tokyo'
-                    ,'Asia/Tomsk'
-                    ,'Asia/Ulaanbaatar'
-                    ,'Asia/Urumqi'
-                    ,'Asia/Ust-Nera'
-                    ,'Asia/Vientiane'
-                    ,'Asia/Vladivostok'
-                    ,'Asia/Yakutsk'
-                    ,'Asia/Yangon'
-                    ,'Asia/Yekaterinburg'
-                    ,'Asia/Yerevan'
-                    ,'Atlantic/Azores'
-                    ,'Atlantic/Bermuda'
-                    ,'Atlantic/Canary'
-                    ,'Atlantic/Cape_Verde'
-                    ,'Atlantic/Faroe'
-                    ,'Atlantic/Jan_Mayen'
-                    ,'Atlantic/Madeira'
-                    ,'Atlantic/Reykjavik'
-                    ,'Atlantic/South_Georgia'
-                    ,'Atlantic/St_Helena'
-                    ,'Atlantic/Stanley'
-                    ,'Australia/Adelaide'
-                    ,'Australia/Brisbane'
-                    ,'Australia/Broken_Hill'
-                    ,'Australia/Canberra'
-                    ,'Australia/Currie'
-                    ,'Australia/Darwin'
-                    ,'Australia/Eucla'
-                    ,'Australia/Hobart'
-                    ,'Australia/Lindeman'
-                    ,'Australia/Lord_Howe'
-                    ,'Australia/Melbourne'
-                    ,'Australia/Perth'
-                    ,'Australia/Sydney'
-                    ,'Australia/Yancowinna'
-                    ,'CET'
-                    ,'CST6CDT'
-                    ,'EET'
-                    ,'EST'
-                    ,'EST5EDT'
-                    ,'Etc/GMT'
-                    ,'Etc/GMT+0'
-                    ,'Etc/GMT+1'
-                    ,'Etc/GMT+10'
-                    ,'Etc/GMT+11'
-                    ,'Etc/GMT+12'
-                    ,'Etc/GMT+2'
-                    ,'Etc/GMT+3'
-                    ,'Etc/GMT+4'
-                    ,'Etc/GMT+5'
-                    ,'Etc/GMT+6'
-                    ,'Etc/GMT+7'
-                    ,'Etc/GMT+8'
-                    ,'Etc/GMT+9'
-                    ,'Etc/GMT-0'
-                    ,'Etc/GMT-1'
-                    ,'Etc/GMT-10'
-                    ,'Etc/GMT-11'
-                    ,'Etc/GMT-12'
-                    ,'Etc/GMT-13'
-                    ,'Etc/GMT-14'
-                    ,'Etc/GMT-2'
-                    ,'Etc/GMT-3'
-                    ,'Etc/GMT-4'
-                    ,'Etc/GMT-5'
-                    ,'Etc/GMT-6'
-                    ,'Etc/GMT-7'
-                    ,'Etc/GMT-8'
-                    ,'Etc/GMT-9'
-                    ,'Etc/GMT0'
-                    ,'Etc/Greenwich'
-                    ,'Etc/UCT'
-                    ,'Etc/UTC'
-                    ,'Etc/Universal'
-                    ,'Etc/Zulu'
-                    ,'Europe/Amsterdam'
-                    ,'Europe/Andorra'
-                    ,'Europe/Astrakhan'
-                    ,'Europe/Athens'
-                    ,'Europe/Belfast'
-                    ,'Europe/Belgrade'
-                    ,'Europe/Berlin'
-                    ,'Europe/Bratislava'
-                    ,'Europe/Brussels'
-                    ,'Europe/Bucharest'
-                    ,'Europe/Budapest'
-                    ,'Europe/Busingen'
-                    ,'Europe/Chisinau'
-                    ,'Europe/Copenhagen'
-                    ,'Europe/Dublin'
-                    ,'Europe/Gibraltar'
-                    ,'Europe/Guernsey'
-                    ,'Europe/Helsinki'
-                    ,'Europe/Isle_of_Man'
-                    ,'Europe/Istanbul'
-                    ,'Europe/Jersey'
-                    ,'Europe/Kaliningrad'
-                    ,'Europe/Kirov'
-                    ,'Europe/Kyiv'
-                    ,'Europe/Lisbon'
-                    ,'Europe/Ljubljana'
-                    ,'Europe/London'
-                    ,'Europe/Luxembourg'
-                    ,'Europe/Madrid'
-                    ,'Europe/Malta'
-                    ,'Europe/Mariehamn'
-                    ,'Europe/Minsk'
-                    ,'Europe/Monaco'
-                    ,'Europe/Moscow'
-                    ,'Europe/Nicosia'
-                    ,'Europe/Oslo'
-                    ,'Europe/Paris'
-                    ,'Europe/Podgorica'
-                    ,'Europe/Prague'
-                    ,'Europe/Riga'
-                    ,'Europe/Rome'
-                    ,'Europe/Samara'
-                    ,'Europe/San_Marino'
-                    ,'Europe/Sarajevo'
-                    ,'Europe/Saratov'
-                    ,'Europe/Simferopol'
-                    ,'Europe/Skopje'
-                    ,'Europe/Sofia'
-                    ,'Europe/Stockholm'
-                    ,'Europe/Tallinn'
-                    ,'Europe/Tirane'
-                    ,'Europe/Tiraspol'
-                    ,'Europe/Ulyanovsk'
-                    ,'Europe/Vaduz'
-                    ,'Europe/Vatican'
-                    ,'Europe/Vienna'
-                    ,'Europe/Vilnius'
-                    ,'Europe/Volgograd'
-                    ,'Europe/Warsaw'
-                    ,'Europe/Zagreb'
-                    ,'Europe/Zurich'
-                    ,'Factory'
-                    ,'GMT'
-                    ,'HST'
-                    ,'Indian/Antananarivo'
-                    ,'Indian/Chagos'
-                    ,'Indian/Christmas'
-                    ,'Indian/Cocos'
-                    ,'Indian/Comoro'
-                    ,'Indian/Kerguelen'
-                    ,'Indian/Mahe'
-                    ,'Indian/Maldives'
-                    ,'Indian/Mauritius'
-                    ,'Indian/Mayotte'
-                    ,'Indian/Reunion'
-                    ,'MET'
-                    ,'MST'
-                    ,'MST7MDT'
-                    ,'PST8PDT'
-                    ,'Pacific/Apia'
-                    ,'Pacific/Auckland'
-                    ,'Pacific/Bougainville'
-                    ,'Pacific/Chatham'
-                    ,'Pacific/Chuuk'
-                    ,'Pacific/Easter'
-                    ,'Pacific/Efate'
-                    ,'Pacific/Fakaofo'
-                    ,'Pacific/Fiji'
-                    ,'Pacific/Funafuti'
-                    ,'Pacific/Galapagos'
-                    ,'Pacific/Gambier'
-                    ,'Pacific/Guadalcanal'
-                    ,'Pacific/Guam'
-                    ,'Pacific/Honolulu'
-                    ,'Pacific/Johnston'
-                    ,'Pacific/Kanton'
-                    ,'Pacific/Kiritimati'
-                    ,'Pacific/Kosrae'
-                    ,'Pacific/Kwajalein'
-                    ,'Pacific/Majuro'
-                    ,'Pacific/Marquesas'
-                    ,'Pacific/Midway'
-                    ,'Pacific/Nauru'
-                    ,'Pacific/Niue'
-                    ,'Pacific/Norfolk'
-                    ,'Pacific/Noumea'
-                    ,'Pacific/Pago_Pago'
-                    ,'Pacific/Palau'
-                    ,'Pacific/Pitcairn'
-                    ,'Pacific/Pohnpei'
-                    ,'Pacific/Port_Moresby'
-                    ,'Pacific/Rarotonga'
-                    ,'Pacific/Saipan'
-                    ,'Pacific/Samoa'
-                    ,'Pacific/Tahiti'
-                    ,'Pacific/Tarawa'
-                    ,'Pacific/Tongatapu'
-                    ,'Pacific/Wake'
-                    ,'Pacific/Wallis'
-                    ,'Pacific/Yap'
-                    ,'UTC'
-                    ,'WET'
-                    )
 
-        if tdctl == '4':
+        elif tdctl == '2':
+            os.system('sudo timedatectl set-ntp true')
+
+        elif tdctl == '3':
+            os.system('timedatectl list-timezones')
+
+        elif tdctl == '4':
+
+            timezones = (
+                                'Africa/Abidjan'
+                                ,'Africa/Accra'
+                                ,'Africa/Addis_Ababa'
+                                ,'Africa/Algiers'
+                                ,'Africa/Asmara'
+                                ,'Africa/Bamako'
+                                ,'Africa/Bangui'
+                                ,'Africa/Banjul'
+                                ,'Africa/Bissau'
+                                ,'Africa/Blantyre'
+                                ,'Africa/Brazzaville'
+                                ,'Africa/Bujumbura'
+                                ,'Africa/Cairo'
+                                ,'Africa/Casablanca'
+                                ,'Africa/Ceuta'
+                                ,'Africa/Conakry'
+                                ,'Africa/Dakar'
+                                ,'Africa/Dar_es_Salaam'
+                                ,'Africa/Djibouti'
+                                ,'Africa/Douala'
+                                ,'Africa/El_Aaiun'
+                                ,'Africa/Freetown'
+                                ,'Africa/Gaborone'
+                                ,'Africa/Harare'
+                                ,'Africa/Johannesburg'
+                                ,'Africa/Juba'
+                                ,'Africa/Kampala'
+                                ,'Africa/Khartoum'
+                                ,'Africa/Kigali'
+                                ,'Africa/Kinshasa'
+                                ,'Africa/Lagos'
+                                ,'Africa/Libreville'
+                                ,'Africa/Lome'
+                                ,'Africa/Luanda'
+                                ,'Africa/Lubumbashi'
+                                ,'Africa/Lusaka'
+                                ,'Africa/Malabo'
+                                ,'Africa/Maputo'
+                                ,'Africa/Maseru'
+                                ,'Africa/Mbabane'
+                                ,'Africa/Mogadishu'
+                                ,'Africa/Monrovia'
+                                ,'Africa/Nairobi'
+                                ,'Africa/Ndjamena'
+                                ,'Africa/Niamey'
+                                ,'Africa/Nouakchott'
+                                ,'Africa/Ouagadougou'
+                                ,'Africa/Porto-Novo'
+                                ,'Africa/Sao_Tome'
+                                ,'Africa/Timbuktu'
+                                ,'Africa/Tripoli'
+                                ,'Africa/Tunis' 
+                                ,'Africa/Windhoek'
+                                ,'America/Adak'
+                                ,'America/Anchorage'
+                                ,'America/Anguilla'
+                                ,'America/Antigua'
+                                ,'America/Araguaina'
+                                ,'America/Argentina/Buenos_Aires'
+                                ,'America/Argentina/Catamarca'
+                                ,'America/Argentina/Cordoba'
+                                ,'America/Argentina/Jujuy'
+                                ,'America/Argentina/La_Rioja'
+                                ,'America/Argentina/Mendoza'
+                                ,'America/Argentina/Rio_Gallegos'
+                                ,'America/Argentina/Salta'
+                                ,'America/Argentina/San_Juan'
+                                ,'America/Argentina/San_Luis'
+                                ,'America/Argentina/Tucuman'
+                                ,'America/Argentina/Ushuaia'
+                                ,'America/Aruba'
+                                ,'America/Asuncion'
+                                ,'America/Atikokan'
+                                ,'America/Atka'
+                                ,'America/Bahia'
+                                ,'America/Bahia_Banderas'
+                                ,'America/Barbados'
+                                ,'America/Belem'
+                                ,'America/Belize'
+                                ,'America/Blanc-Sablon'
+                                ,'America/Boa_Vista'
+                                ,'America/Bogota'
+                                ,'America/Boise'
+                                ,'America/Cambridge_Bay'
+                                ,'America/Campo_Grande'
+                                ,'America/Cancun'
+                                ,'America/Caracas'
+                                ,'America/Cayenne'
+                                ,'America/Cayman'
+                                ,'America/Chicago'
+                                ,'America/Chihuahua'
+                                ,'America/Ciudad_Juarez'
+                                ,'America/Coral_Harbour'
+                                ,'America/Costa_Rica'
+                                ,'America/Coyhaique'
+                                ,'America/Creston'
+                                ,'America/Cuiaba'
+                                ,'America/Curacao'
+                                ,'America/Danmarkshavn'
+                                ,'America/Dawson'
+                                ,'America/Dawson_Creek'
+                                ,'America/Denver'
+                                ,'America/Detroit'
+                                ,'America/Dominica'
+                                ,'America/Edmonton'
+                                ,'America/Eirunepe'
+                                ,'America/El_Salvador'
+                                ,'America/Ensenada'
+                                ,'America/Fort_Nelson'
+                                ,'America/Fortaleza'
+                                ,'America/Glace_Bay'
+                                ,'America/Goose_Bay'
+                                ,'America/Grand_Turk'
+                                ,'America/Grenada'
+                                ,'America/Guadeloupe'
+                                ,'America/Guatemala'
+                                ,'America/Guayaquil'
+                                ,'America/Guyana'
+                                ,'America/Halifax'
+                                ,'America/Havana'
+                                ,'America/Hermosillo'
+                                ,'America/Indiana/Indianapolis'
+                                ,'America/Indiana/Knox'
+                                ,'America/Indiana/Marengo'
+                                ,'America/Indiana/Petersburg'
+                                ,'America/Indiana/Tell_City'
+                                ,'America/Indiana/Vevay'
+                                ,'America/Indiana/Vincennes'
+                                ,'America/Indiana/Winamac'
+                                ,'America/Inuvik'
+                                ,'America/Iqaluit'
+                                ,'America/Jamaica'
+                                ,'America/Juneau'
+                                ,'America/Kentucky/Louisville'
+                                ,'America/Kentucky/Monticello'
+                                ,'America/Kralendijk'
+                                ,'America/La_Paz'
+                                ,'America/Lima'
+                                ,'America/Los_Angeles'
+                                ,'America/Lower_Princes'
+                                ,'America/Maceio'
+                                ,'America/Managua'
+                                ,'America/Manaus'
+                                ,'America/Marigot'
+                                ,'America/Martinique'
+                                ,'America/Matamoros'
+                                ,'America/Mazatlan'
+                                ,'America/Menominee'
+                                ,'America/Merida'
+                                ,'America/Metlakatla'
+                                ,'America/Mexico_City'
+                                ,'America/Miquelon'
+                                ,'America/Moncton'
+                                ,'America/Monterrey'
+                                ,'America/Montevideo'
+                                ,'America/Montreal'
+                                ,'America/Montserrat'
+                                ,'America/Nassau'
+                                ,'America/New_York'
+                                ,'America/Nipigon'
+                                ,'America/Nome'
+                                ,'America/Noronha'
+                                ,'America/North_Dakota/Beulah'
+                                ,'America/North_Dakota/Center'
+                                ,'America/North_Dakota/New_Salem'
+                                ,'America/Nuuk'
+                                ,'America/Ojinaga'
+                                ,'America/Panama'
+                                ,'America/Pangnirtung'
+                                ,'America/Paramaribo'
+                                ,'America/Phoenix'
+                                ,'America/Port-au-Prince'
+                                ,'America/Port_of_Spain'
+                                ,'America/Porto_Acre'
+                                ,'America/Porto_Velho'
+                                ,'America/Puerto_Rico'
+                                ,'America/Punta_Arenas'
+                                ,'America/Rainy_River'
+                                ,'America/Rankin_Inlet'
+                                ,'America/Recife'
+                                ,'America/Regina'
+                                ,'America/Resolute'
+                                ,'America/Rio_Branco'
+                                ,'America/Santa_Isabel'
+                                ,'America/Santarem'
+                                ,'America/Santiago'
+                                ,'America/Santo_Domingo'
+                                ,'America/Sao_Paulo'
+                                ,'America/Scoresbysund'
+                                ,'America/Shiprock'
+                                ,'America/Sitka'
+                                ,'America/St_Barthelemy'
+                                ,'America/St_Johns'
+                                ,'America/St_Kitts'
+                                ,'America/St_Lucia'
+                                ,'America/St_Thomas'
+                                ,'America/St_Vincent'
+                                ,'America/Swift_Current'
+                                ,'America/Tegucigalpa'
+                                ,'America/Thule'
+                                ,'America/Thunder_Bay'
+                                ,'America/Tijuana'
+                                ,'America/Toronto'
+                                ,'America/Tortola'
+                                ,'America/Vancouver'
+                                ,'America/Virgin'
+                                ,'America/Whitehorse'
+                                ,'America/Winnipeg'
+                                ,'America/Yakutat'
+                                ,'America/Yellowknife'
+                                ,'Antarctica/Casey'
+                                ,'Antarctica/Davis'
+                                ,'Antarctica/DumontDUrville'
+                                ,'Antarctica/Macquarie'
+                                ,'Antarctica/Mawson'
+                                ,'Antarctica/McMurdo'
+                                ,'Antarctica/Palmer'
+                                ,'Antarctica/Rothera'
+                                ,'Antarctica/Syowa'
+                                ,'Antarctica/Troll'
+                                ,'Antarctica/Vostok'
+                                ,'Arctic/Longyearbyen'
+                                ,'Asia/Aden'
+                                ,'Asia/Almaty'
+                                ,'Asia/Amman'
+                                ,'Asia/Anadyr'
+                                ,'Asia/Aqtau'
+                                ,'Asia/Aqtobe'
+                                ,'Asia/Ashgabat'
+                                ,'Asia/Atyrau'
+                                ,'Asia/Baghdad'
+                                ,'Asia/Bahrain'
+                                ,'Asia/Baku'
+                                ,'Asia/Bangkok'
+                                ,'Asia/Barnaul'
+                                ,'Asia/Beirut'
+                                ,'Asia/Bishkek'
+                                ,'Asia/Brunei'
+                                ,'Asia/Chita'
+                                ,'Asia/Choibalsan'
+                                ,'Asia/Chongqing'
+                                ,'Asia/Colombo'
+                                ,'Asia/Damascus'
+                                ,'Asia/Dhaka'
+                                ,'Asia/Dili'
+                                ,'Asia/Dubai'
+                                ,'Asia/Dushanbe'
+                                ,'Asia/Famagusta'
+                                ,'Asia/Gaza'
+                                ,'Asia/Harbin'
+                                ,'Asia/Hebron'
+                                ,'Asia/Ho_Chi_Minh'
+                                ,'Asia/Hong_Kong'
+                                ,'Asia/Hovd'
+                                ,'Asia/Irkutsk'
+                                ,'Asia/Istanbul'
+                                ,'Asia/Jakarta'
+                                ,'Asia/Jayapura'
+                                ,'Asia/Jerusalem'
+                                ,'Asia/Kabul'
+                                ,'Asia/Kamchatka'
+                                ,'Asia/Karachi'
+                                ,'Asia/Kashgar'
+                                ,'Asia/Kathmandu'
+                                ,'Asia/Khandyga'
+                                ,'Asia/Kolkata'
+                                ,'Asia/Krasnoyarsk'
+                                ,'Asia/Kuala_Lumpur'
+                                ,'Asia/Kuching'
+                                ,'Asia/Kuwait'
+                                ,'Asia/Macau'
+                                ,'Asia/Magadan'
+                                ,'Asia/Makassar'
+                                ,'Asia/Manila'
+                                ,'Asia/Muscat'
+                                ,'Asia/Nicosia'
+                                ,'Asia/Novokuznetsk'
+                                ,'Asia/Novosibirsk'
+                                ,'Asia/Omsk'
+                                ,'Asia/Oral'
+                                ,'Asia/Phnom_Penh'
+                                ,'Asia/Pontianak'
+                                ,'Asia/Pyongyang'
+                                ,'Asia/Qatar'
+                                ,'Asia/Qostanay'
+                                ,'Asia/Qyzylorda'
+                                ,'Asia/Riyadh'
+                                ,'Asia/Sakhalin'
+                                ,'Asia/Samarkand'
+                                ,'Asia/Seoul'
+                                ,'Asia/Shanghai'
+                                ,'Asia/Singapore'
+                                ,'Asia/Srednekolymsk'
+                                ,'Asia/Taipei'
+                                ,'Asia/Tashkent'
+                                ,'Asia/Tbilisi'
+                                ,'Asia/Tehran'
+                                ,'Asia/Tel_Aviv'
+                                ,'Asia/Thimphu'
+                                ,'Asia/Tokyo'
+                                ,'Asia/Tomsk'
+                                ,'Asia/Ulaanbaatar'
+                                ,'Asia/Urumqi'
+                                ,'Asia/Ust-Nera'
+                                ,'Asia/Vientiane'
+                                ,'Asia/Vladivostok'
+                                ,'Asia/Yakutsk'
+                                ,'Asia/Yangon'
+                                ,'Asia/Yekaterinburg'
+                                ,'Asia/Yerevan'
+                                ,'Atlantic/Azores'
+                                ,'Atlantic/Bermuda'
+                                ,'Atlantic/Canary'
+                                ,'Atlantic/Cape_Verde'
+                                ,'Atlantic/Faroe'
+                                ,'Atlantic/Jan_Mayen'
+                                ,'Atlantic/Madeira'
+                                ,'Atlantic/Reykjavik'
+                                ,'Atlantic/South_Georgia'
+                                ,'Atlantic/St_Helena'
+                                ,'Atlantic/Stanley'
+                                ,'Australia/Adelaide'
+                                ,'Australia/Brisbane'
+                                ,'Australia/Broken_Hill'
+                                ,'Australia/Canberra'
+                                ,'Australia/Currie'
+                                ,'Australia/Darwin'
+                                ,'Australia/Eucla'
+                                ,'Australia/Hobart'
+                                ,'Australia/Lindeman'
+                                ,'Australia/Lord_Howe'
+                                ,'Australia/Melbourne'
+                                ,'Australia/Perth'
+                                ,'Australia/Sydney'
+                                ,'Australia/Yancowinna'
+                                ,'CET'
+                                ,'CST6CDT'
+                                ,'EET'
+                                ,'EST'
+                                ,'EST5EDT'
+                                ,'Etc/GMT'
+                                ,'Etc/GMT+0'
+                                ,'Etc/GMT+1'
+                                ,'Etc/GMT+10'
+                                ,'Etc/GMT+11'
+                                ,'Etc/GMT+12'
+                                ,'Etc/GMT+2'
+                                ,'Etc/GMT+3'
+                                ,'Etc/GMT+4'
+                                ,'Etc/GMT+5'
+                                ,'Etc/GMT+6'
+                                ,'Etc/GMT+7'
+                                ,'Etc/GMT+8'
+                                ,'Etc/GMT+9'
+                                ,'Etc/GMT-0'
+                                ,'Etc/GMT-1'
+                                ,'Etc/GMT-10'
+                                ,'Etc/GMT-11'
+                                ,'Etc/GMT-12'
+                                ,'Etc/GMT-13'
+                                ,'Etc/GMT-14'
+                                ,'Etc/GMT-2'
+                                ,'Etc/GMT-3'
+                                ,'Etc/GMT-4'
+                                ,'Etc/GMT-5'
+                                ,'Etc/GMT-6'
+                                ,'Etc/GMT-7'
+                                ,'Etc/GMT-8'
+                                ,'Etc/GMT-9'
+                                ,'Etc/GMT0'
+                                ,'Etc/Greenwich'
+                                ,'Etc/UCT'
+                                ,'Etc/UTC'
+                                ,'Etc/Universal'
+                                ,'Etc/Zulu'
+                                ,'Europe/Amsterdam'
+                                ,'Europe/Andorra'
+                                ,'Europe/Astrakhan'
+                                ,'Europe/Athens'
+                                ,'Europe/Belfast'
+                                ,'Europe/Belgrade'
+                                ,'Europe/Berlin'
+                                ,'Europe/Bratislava'
+                                ,'Europe/Brussels'
+                                ,'Europe/Bucharest'
+                                ,'Europe/Budapest'
+                                ,'Europe/Busingen'
+                                ,'Europe/Chisinau'
+                                ,'Europe/Copenhagen'
+                                ,'Europe/Dublin'
+                                ,'Europe/Gibraltar'
+                                ,'Europe/Guernsey'
+                                ,'Europe/Helsinki'
+                                ,'Europe/Isle_of_Man'
+                                ,'Europe/Istanbul'
+                                ,'Europe/Jersey'
+                                ,'Europe/Kaliningrad'
+                                ,'Europe/Kirov'
+                                ,'Europe/Kyiv'
+                                ,'Europe/Lisbon'
+                                ,'Europe/Ljubljana'
+                                ,'Europe/London'
+                                ,'Europe/Luxembourg'
+                                ,'Europe/Madrid'
+                                ,'Europe/Malta'
+                                ,'Europe/Mariehamn'
+                                ,'Europe/Minsk'
+                                ,'Europe/Monaco'
+                                ,'Europe/Moscow'
+                                ,'Europe/Nicosia'
+                                ,'Europe/Oslo'
+                                ,'Europe/Paris'
+                                ,'Europe/Podgorica'
+                                ,'Europe/Prague'
+                                ,'Europe/Riga'
+                                ,'Europe/Rome'
+                                ,'Europe/Samara'
+                                ,'Europe/San_Marino'
+                                ,'Europe/Sarajevo'
+                                ,'Europe/Saratov'
+                                ,'Europe/Simferopol'
+                                ,'Europe/Skopje'
+                                ,'Europe/Sofia'
+                                ,'Europe/Stockholm'
+                                ,'Europe/Tallinn'
+                                ,'Europe/Tirane'
+                                ,'Europe/Tiraspol'
+                                ,'Europe/Ulyanovsk'
+                                ,'Europe/Vaduz'
+                                ,'Europe/Vatican'
+                                ,'Europe/Vienna'
+                                ,'Europe/Vilnius'
+                                ,'Europe/Volgograd'
+                                ,'Europe/Warsaw'
+                                ,'Europe/Zagreb'
+                                ,'Europe/Zurich'
+                                ,'Factory'
+                                ,'GMT'
+                                ,'HST'
+                                ,'Indian/Antananarivo'
+                                ,'Indian/Chagos'
+                                ,'Indian/Christmas'
+                                ,'Indian/Cocos'
+                                ,'Indian/Comoro'
+                                ,'Indian/Kerguelen'
+                                ,'Indian/Mahe'
+                                ,'Indian/Maldives'
+                                ,'Indian/Mauritius'
+                                ,'Indian/Mayotte'
+                                ,'Indian/Reunion'
+                                ,'MET'
+                                ,'MST'
+                                ,'MST7MDT'
+                                ,'PST8PDT'
+                                ,'Pacific/Apia'
+                                ,'Pacific/Auckland'
+                                ,'Pacific/Bougainville'
+                                ,'Pacific/Chatham'
+                                ,'Pacific/Chuuk'
+                                ,'Pacific/Easter'
+                                ,'Pacific/Efate'
+                                ,'Pacific/Fakaofo'
+                                ,'Pacific/Fiji'
+                                ,'Pacific/Funafuti'
+                                ,'Pacific/Galapagos'
+                                ,'Pacific/Gambier'
+                                ,'Pacific/Guadalcanal'
+                                ,'Pacific/Guam'
+                                ,'Pacific/Honolulu'
+                                ,'Pacific/Johnston'
+                                ,'Pacific/Kanton'
+                                ,'Pacific/Kiritimati'
+                                ,'Pacific/Kosrae'
+                                ,'Pacific/Kwajalein'
+                                ,'Pacific/Majuro'
+                                ,'Pacific/Marquesas'
+                                ,'Pacific/Midway'
+                                ,'Pacific/Nauru'
+                                ,'Pacific/Niue'
+                                ,'Pacific/Norfolk'
+                                ,'Pacific/Noumea'
+                                ,'Pacific/Pago_Pago'
+                                ,'Pacific/Palau'
+                                ,'Pacific/Pitcairn'
+                                ,'Pacific/Pohnpei'
+                                ,'Pacific/Port_Moresby'
+                                ,'Pacific/Rarotonga'
+                                ,'Pacific/Saipan'
+                                ,'Pacific/Samoa'
+                                ,'Pacific/Tahiti'
+                                ,'Pacific/Tarawa'
+                                ,'Pacific/Tongatapu'
+                                ,'Pacific/Wake'
+                                ,'Pacific/Wallis'
+                                ,'Pacific/Yap'
+                                ,'UTC'
+                                ,'WET'
+                                )
+
+
             timezone = input('Enter timezone: ')
             if timezone in timezones:
                 os.system('sudo timedatectl set-timezone ' + timezone)
             else:
                 os.system('timedatectl')
-        else:
+        else: 
             exit(0)
         
-    if admin_tool == '16':
+    elif admin_tool == '16':
         flag = input('Enter top flag: ')
         if flag != '':
             os.system('top ' + flag)
         else:
             os.system('top')
 
-    if admin_tool == '17':
+    elif admin_tool == '17':
         flag = input('Enter uname flag: ')
         if flag != '':
             os.system('uname ' + flag)
         else:
             os.system('uname')
 
-    if admin_tool == '18':
+    elif admin_tool == '18':
         flag = input('Enter uptime flag: ')
         if flag != '':
             os.system('uptime ' + flag)
         else:
             os.system('uptime')
             
-    if admin_tool == '19':
+    elif admin_tool == '19':
         print('\nCommands')
         print('-------------------------------------')
         print('1. change password for user account')
@@ -1588,28 +1650,31 @@ if category == '1':
             else:
                 os.system('passwd root')
 
-        if user_command == '2':
+        elif user_command == '2':
             user = input('Enter user: ')
             if user != 'root':
                 os.system('sudo usermod -L ' + user)
             else:
                 os.system('sudo usermod -L root')
 
-        if user_command == '3':
+        elif user_command == '3':
             user = input('Enter user: ')
             if user != 'root':
                 os.system('su ' + user)
             else:
                 os.system('su')
 
-        if user_command == '4':
+        elif user_command == '4':
             user = input('Enter user: ')
             if user != 'root':
                 os.system('sudo usermod -U ' + user)
             else:
                 os.system('sudo usermod -U root')
 
-    if admin_tool == '20':
+        else:
+            exit(0)
+
+    elif admin_tool == '20':
         flag = input('Enter whoami flag: ')
         if flag == '--version':
             os.system('whoami ' + flag)
@@ -1621,7 +1686,7 @@ if category == '1':
         
 # Files and Directories
         
-if category == '2':
+elif category == '2':
     print('\nFiles and Directories')
     print('-------------------------------------')
     print('1. add and delete files ')
@@ -1660,7 +1725,7 @@ if category == '2':
                 else:
                     exit(0)
             
-            if add_command == '2':
+            elif add_command == '2':
                 add_file = input('Do you want to make a file from a command / file?: ')
                 if add_file == 'y':
                     file = input('Enter file to make: ')
@@ -1670,7 +1735,7 @@ if category == '2':
                 if add_file == 'n':
                     exit(0)
             
-            if add_command == '3':
+            elif add_command == '3':
                     append_file = input('Do you want to append an existing file?: ')
                     if append_file == 'y':
                         file = input('Enter file to modify: ')
@@ -1679,16 +1744,21 @@ if category == '2':
                             os.system(command + ' >> ' + file)
                     if append_file == 'n':
                         exit(0)
+
+            else:
+                exit(0)
         
-        
-        if add_or_del_files == '2':
+        elif add_or_del_files == '2':
             file = input('Enter file to modify: ')
             if file != '':
                 os.system('rm' + ' ' + file)
             else:
                 exit(0)
+
+        else:
+            exit(0)
                 
-    if files_command == '2':
+    elif files_command == '2':
         print('\nCommands')
         print('-------------------------------------')
         print('1. add directories')
@@ -1703,7 +1773,7 @@ if category == '2':
             else:
                 exit(0)
     
-        if add_or_del_folders == '2':
+        elif add_or_del_folders == '2':
             folder = input('Enter folder to modify: ')
             empty = input('Is the folder empty: ')
             if folder != '' and empty == 'no':
@@ -1712,8 +1782,11 @@ if category == '2':
                 os.system('rmdir ' + folder + '/')
             else:
                 exit(0)
+
+        else:
+            exit(0)
                 
-    if files_command == '3':
+    elif files_command == '3':
         print('\nCommands')
         print('-------------------------------------')
         print('1. directory permissions')
@@ -1737,7 +1810,7 @@ if category == '2':
                 exit(0)
             
         
-        if perm_command == '2':
+        elif perm_command == '2':
             
             permissions = ('+x', '-x', '777', '776', '775', '774', '773', '772', '771', '770', '767', '766', '765', '764', '763', '762', '761', '760', '757', '756', '755', '754', '753', '752', '751', '750', '747', '746', '745', '744', '743', '742', '741', '740', '737', '736', '735', '734', '733', '732', '731', '730', '727', '726', '725', '724', '723', '722', '721', '720', '717', '716', '715', '714', '713', '712', '711', '710', '707', '706', '705', '704', '703', '702', '701', '700', '677', '676', '675', '674', '673', '672', '671', '670', '667', '666', '665', '664', '663', '662', '661', '660', '657', '656', '655', '654', '653', '652', '651', '650', '647', '646', '645', '644', '643', '642', '641', '640', '637', '636', '635', '634', '633', '632', '631', '630', '627', '626', '625', '624', '623', '622', '621', '620', '617', '616', '615', '614', '613', '612', '611', '610', '607', '606', '605', '604', '603', '602', '601', '600', '577', '576', '575', '574', '573', '572', '571', '570', '567', '566', '565', '564', '563', '562', '561', '560', '557', '556', '555', '554', '553', '552', '551', '550', '547', '546', '545', '544', '543', '542', '541', '540', '537', '536', '535', '534', '533', '532', '531', '530', '527', '526', '525', '524', '523', '522', '521', '520', '517', '516', '515', '514', '513', '512', '511', '510', '507', '506', '505', '504', '503', '502', '501', '500', '477', '476', '475', '474', '473', '472', '471', '470', '467', '466', '465', '464', '463', '462', '461', '460', '457', '456', '455', '454', '453', '452', '451', '450', '447', '446', '445', '444', '443', '442', '441', '440', '437', '436', '435', '434', '433', '432', '431', '430', '427', '426', '425', '424', '423', '422', '421', '420', '417', '416', '415', '414', '413', '412', '411', '410', '407', '406', '405', '404', '403', '402', '401', '400', '377', '376', '375', '374', '373', '372', '371', '370', '367', '366', '365', '364', '363', '362', '361', '360', '357', '356', '355', '354', '353', '352', '351', '350', '347', '346', '345', '344', '343', '342', '341', '340', '337', '336', '335', '334', '333', '332', '331', '330', '327', '326', '325', '324', '323', '322', '321', '320', '317', '316', '315', '314', '313', '312', '311', '310', '307', '306', '305', '304', '303', '302', '301', '300', '277', '276', '275', '274', '273', '272', '271', '270', '267', '266', '265', '264', '263', '262', '261', '260', '257', '256', '255', '254', '253', '252', '251', '250', '247', '246', '245', '244', '243', '242', '241', '240', '237', '236', '235', '234', '233', '232', '231', '230', '227', '226', '225', '224', '223', '222', '221', '220', '217', '216', '215', '214', '213', '212', '211', '210', '207', '206', '205', '204', '203', '202', '201', '200', '177', '176', '175', '174', '173', '172', '171', '170', '167', '166', '165', '164', '163', '162', '161', '160', '157', '156', '155', '154', '153', '152', '151', '150', '147', '146', '145', '144', '143', '142', '141', '140', '137', '136', '135', '134', '133', '132', '131', '130', '127', '126', '125', '124', '123', '122', '121', '120', '117', '116', '115', '114', '113', '112', '111', '110', '107', '106', '105', '104', '103', '102', '101', '100', '077', '076', '075', '074', '073', '072', '071', '070', '067', '066', '065', '064', '063', '062', '061', '060', '057', '056', '055', '054', '053', '052', '051', '050', '047', '046', '045', '044', '043', '042', '041', '040', '037', '036', '035', '034', '033', '032', '031', '030', '027', '026', '025', '024', '023', '022', '021', '020', '017', '016', '015', '014', '013', '012', '011', '010', '007', '006', '005', '004', '003', '002', '001', '000')     
             
@@ -1751,8 +1824,11 @@ if category == '2':
                     exit(0)
             else:
                 exit(0)
+
+        else:
+            exit(0)
                 
-    if files_command == '4':
+    elif files_command == '4':
         file = input('Enter file to read it: ')
         flag = input('Enter cat flag: ')
         if flag != '' and file != '':
@@ -1762,7 +1838,7 @@ if category == '2':
         if flag == '' and file == '':
             exit(0)
 
-    if files_command == '5':
+    elif files_command == '5':
         grep_flag = input('Enter grep flag: ')
         grep_file_dir = input('Enter file: ')
         grep_words = input('What word(s) do you want to look for?: ')
@@ -1773,7 +1849,7 @@ if category == '2':
         else:
             exit(0)
 
-    if files_command == '6':
+    elif files_command == '6':
         stat_flag = input('Enter stat flag: ')
         file = input('Enter filename: ')
         if stat_flag != '' and file != '':
@@ -1783,7 +1859,7 @@ if category == '2':
         else:
             exit(0)
     
-    if files_command == '7':
+    elif files_command == '7':
         print('\nCommands')
         print('-------------------------------------')
         print('1. nano')
@@ -1802,12 +1878,15 @@ if category == '2':
             if file != '':
                 os.system('sudo vi ' + file)
 
-        if editor_command == '3':
+        elif editor_command == '3':
             file = input('Enter file to edit it: ')
             if file != '':
                 os.system('sudo vim ' + file)
+
+        else:
+            exit(0)
                 
-    if files_command == '8':
+    elif files_command == '8':
         flag = input('Enter tree flag: ')
         directory = input('Enter directory: ')
         if flag == '' and directory != '':
@@ -1816,13 +1895,13 @@ if category == '2':
         elif flag != '' and directory != '':
             os.system('tree ' + flag + ' ' + directory)
         
-        if flag != '' and directory == '':
+        elif flag != '' and directory == '':
             os.system('tree ' + flag)
 
         else:
             exit(0)
             
-    if files_command == '9':
+    elif files_command == '9':
         file = input('Enter name of file: ')
         flag = input('Enter wc flag: ')
         if file != '' and flag == '':
@@ -1837,7 +1916,7 @@ if category == '2':
             
 # Networking Tools
       
-if category == '3':
+elif category == '3':
     print('\nNetworking Tools')
     print('-------------------------------------')
     print('1.  arp')
@@ -1859,10 +1938,13 @@ if category == '3':
         if flag != '':
             os.system('arp ' + flag)
 
-        if flag == '':
+        elif flag == '':
             os.system('arp')
+
+        else:
+            exit(0)
         
-    if network_tool == '2':
+    elif network_tool == '2':
 
         print('\nCommands')
         print('-------------------------------------')
@@ -1884,19 +1966,21 @@ if category == '3':
                     
             if package_manager == '1':
                 os.system('sudo apt install bind9-dnsutils')
-            if package_manager == '2':
+            elif package_manager == '2':
                 os.system('sudo dnf install bind9-dnsutils')
-            if package_manager == '3':
+            elif package_manager == '3':
                 os.system('sudo pacman -S bind9-dnsutils')
+            else:
+                exit(0)
 
-        if dig_option == '2':
+        elif dig_option == '2':
             ip_or_url = input("Enter ip address or url: ")
             if ip_or_url != '':
                 os.system('dig ' + ip_or_url)
             else:
                 exit(0)
 
-        if dig_option == '3':
+        elif dig_option == '3':
                             
             print('\nPackage Managers')
             print('-------------------------------------')
@@ -1908,12 +1992,17 @@ if category == '3':
                             
             if package_manager == '1':
                 os.system('sudo apt remove bind9-dnsutils')
-            if package_manager == '2':
+            elif package_manager == '2':
                 os.system('sudo dnf remove bind9-dnsutils')
-            if package_manager == '3':
+            elif package_manager == '3':
                 os.system('sudo pacman -Rns bind9-dnsutils')
+            else:
+                exit(0)
+
+        else:
+            exit(0)
             
-    if network_tool == '3':
+    elif network_tool == '3':
         print('\nAvailable Network Interfaces')
         print('-------------------------------------')
         os.system('ls -1 /sys/class/net | cat -n')
@@ -1936,7 +2025,7 @@ if category == '3':
         else:
             os.system('ifconfig')
      
-    if network_tool == '4':
+    elif network_tool == '4':
         print('\nCommands')
         print('-------------------------------------')
         print('1. addr show')
@@ -1957,7 +2046,7 @@ if category == '3':
             else:
                 os.system('ip addr show')
 
-        if ip_command == '2':
+        elif ip_command == '2':
             print('\nAvailable Network Interfaces')
             print('-------------------------------------')
             os.system('ip -br addr show')
@@ -1967,14 +2056,14 @@ if category == '3':
                 os.system('sudo ip link set ' + interface + ' up')
                 os.system('echo ' + interface + ' is now up!') 
 
-            if interface != '' and up_or_down == 'down':
+            elif interface != '' and up_or_down == 'down':
                 os.system('sudo ip link set ' + interface + ' down')
                 os.system('echo ' + interface + ' is now down!')
 
             else:
                 exit(0) 
 
-        if ip_command == '3':
+        elif ip_command == '3':
             print('\nAvailable Network Interfaces')
             print('-------------------------------------')
             os.system('ip -br addr show')
@@ -1985,7 +2074,7 @@ if category == '3':
             else:
                 os.system('ip link show')
 
-        if ip_command == '4':
+        elif ip_command == '4':
             print('\nAvailable Network Interfaces')
             print('-------------------------------------')
             os.system('ip -br addr show')
@@ -1993,21 +2082,24 @@ if category == '3':
             if interface != '' and interface != 'lo':
                 os.system('ip route show dev ' + interface)
 
-            if interface != '' and interface == 'lo':
+            elif interface != '' and interface == 'lo':
                 os.system('ip route show table local dev ' + interface)
 
-            if interface == '':
+            else:
                 os.system('ip route show')
 
-    if network_tool == '5':
+        else:
+            exit(0)
+
+    elif network_tool == '5':
         flag = input('Enter netstat flag: ')
         if flag != '':
             os.system('netstat ' + flag)
 
-        if flag == '':
+        else:
             os.system('netstat')
         
-    if network_tool == '6':
+    elif network_tool == '6':
         
         print('\nCommands')
         print('-------------------------------------')
@@ -2029,12 +2121,14 @@ if category == '3':
             
             if package_manager == '1':
                 os.system('sudo apt install nmap')
-            if package_manager == '2':
+            elif package_manager == '2':
                 os.system('sudo dnf install nmap')
-            if package_manager == '3':
+            elif package_manager == '3':
                 os.system('sudo pacman -S nmap')
+            else:
+                exit(0)
         
-        if nmap_option == '2':
+        elif nmap_option == '2':
             
             print('\nCommands')
             print('-------------------------------------')
@@ -2055,14 +2149,14 @@ if category == '3':
                 else:
                     exit(0)
                     
-            if nmap_command == '2':
+            elif nmap_command == '2':
                 ip_address = input('Enter ip address: ')
                 if ip_address != '':
                     os.system('sudo nmap -O ' + ip_address)
                 else:
                     exit(0)
 
-            if nmap_command == '3':
+            elif nmap_command == '3':
 
                 print('\nCommands')
                 print('-------------------------------------')
@@ -2079,43 +2173,49 @@ if category == '3':
                     else:
                         exit(0)
 
-                if nmap_port_command == '2':
+                elif nmap_port_command == '2':
                     ip_address = input('Enter ip address: ')
                     port_number_range = input('Enter port range: ')
                     if ip_address != '' and '-' in port_number_range:
                         os.system('nmap ' + ip_address + ' -sV -p ' + port_number_range)
                     else:
                         exit(0)
+
+                else:
+                    exit(0)
                     
-            if nmap_command == '4':
+            elif nmap_command == '4':
                 ip_address = input('Enter ip address: ')
                 if ip_address != '':
                     os.system('sudo nmap -sS ' + ip_address)
                 else:
                     exit(0)
                     
-            if nmap_command == '5':
+            elif nmap_command == '5':
                 ip_address = input('Enter ip address: ')
                 if ip_address != '':
                     os.system('nmap -sT ' + ip_address)
                 else:
                     exit(0)
                     
-            if nmap_command == '6':
+            elif nmap_command == '6':
                 ip_address = input('Enter ip address: ')
                 if ip_address != '':
                     os.system('sudo nmap -sU ' + ip_address)
                 else:
                     exit(0)
             
-            if nmap_command == '7':
+            elif nmap_command == '7':
                 ip_address = input('Enter ip address: ')
                 if ip_address != '':
                     os.system('nmap -sV ' + ip_address)
                 else:
                     exit(0)
+
+            else:
+                exit(0)
             
-        if nmap_option == '3':
+        elif nmap_option == '3':
             
             print('\nPackage Managers')
             print('-------------------------------------')
@@ -2127,12 +2227,14 @@ if category == '3':
             
             if package_manager == '1':
                 os.system('sudo apt remove nmap')
-            if package_manager == '2':
+            elif package_manager == '2':
                 os.system('sudo dnf remove nmap')
-            if package_manager == '3':
+            elif package_manager == '3':
                 os.system('sudo pacman -Rns nmap')
+            else:
+                exit(0)
 
-    if network_tool == '7':
+    elif network_tool == '7':
 
         print('\nCommands')
         print('-------------------------------------')
@@ -2154,19 +2256,21 @@ if category == '3':
                             
             if package_manager == '1':
                 os.system('sudo apt install bind9-dnsutils')
-            if package_manager == '2':
+            elif package_manager == '2':
                 os.system('sudo dnf install bind9-dnsutils')
-            if package_manager == '3':
+            elif package_manager == '3':
                 os.system('sudo pacman -S bind9-dnsutils')
+            else:
+                exit(0)
         
-        if nslookup_option == '2':
+        elif nslookup_option == '2':
             ip_or_url = input("Enter ip address or url: ")
             if ip_or_url != '':
                 os.system('nslookup ' + ip_or_url)
             else:
                 exit(0)
         
-        if nslookup_option == '3':
+        elif nslookup_option == '3':
                                     
             print('\nPackage Managers')
             print('-------------------------------------')
@@ -2178,12 +2282,17 @@ if category == '3':
                                     
             if package_manager == '1':
                 os.system('sudo apt remove bind9-dnsutils')
-            if package_manager == '2':
+            elif package_manager == '2':
                 os.system('sudo dnf remove bind9-dnsutils')
-            if package_manager == '3':
+            elif package_manager == '3':
                 os.system('sudo pacman -Rns bind9-dnsutils')
+            else:
+                exit(0)
+
+        else:
+            exit(0)
         
-    if network_tool == '8':
+    elif network_tool == '8':
         address = input("Enter ip address: ")
         packet_num = input('How many packets to capture?: ')
         if address != '' and packet_num != '':
@@ -2193,7 +2302,7 @@ if category == '3':
         else:
             exit(0)
         
-    if network_tool == '9': 
+    elif network_tool == '9': 
         
         print('\nCommands')
         print('-------------------------------------')
@@ -2215,15 +2324,15 @@ if category == '3':
             
             if package_manager == '1':
                 os.system('sudo apt install tcpdump')
-            if package_manager == '2':
+            elif package_manager == '2':
                 os.system('sudo dnf install tcpdump')
-            if package_manager == '3':
+            elif package_manager == '3':
                 os.system('sudo pacman -S tcpdump')
             else:
                 exit(0)
         
         
-        if tcpdump_option == '2':
+        elif tcpdump_option == '2':
         
             flag = input('Enter tcpdump flag: ')
             interface = input('Enter network interface: ')
@@ -2240,7 +2349,7 @@ if category == '3':
                 exit(0)
             
             
-        if tcpdump_option == '3':
+        elif tcpdump_option == '3':
         
             print('\nPackage Managers')
             print('-------------------------------------')
@@ -2252,12 +2361,17 @@ if category == '3':
             
             if package_manager == '1':
                 os.system('sudo apt remove tcpdump')
-            if package_manager == '2':
+            elif package_manager == '2':
                 os.system('sudo dnf remove tcpdump')
-            if package_manager == '3':
+            elif package_manager == '3':
                 os.system('sudo pacman -Rns tcpdump')
+            else:
+                exit(0)
+
+        else:
+            exit(0)
         
-    if network_tool == '10':
+    elif network_tool == '10':
         address = input("Enter ip address: ")
         if address != '':
             os.system('traceroute ' + address)
@@ -2265,21 +2379,31 @@ if category == '3':
         else:
             exit(0)
 
-    if network_tool == '11':
+    elif network_tool == '11':
         ip_url = input('Enter an ip or url: ')
         if ip_url != '':
             os.system('whois ' + ip_url)
         else:
             exit(0)
 
+    else:
+        exit(0)
+
 # Scripts
 
-if category == '4':
+elif category == '4':
+    print('\nScripts and Configs')
+    print('-------------------------------------')
+    print('1. post installation scripts')
+    print('2. window manager configs')
+
+
+
     print('\nScripts')
     print('-------------------------------------')
     print('1. EndeavourOS post installation')
     print('2. Linux Mint post installation')
-    print('3. Rocky 9 Linux post installation')
+    print('3. Rocky Linux 9 post installation')
     print('4. Ubuntu post installation')
 
     run_script = input('\nChoose script to run: ')  
@@ -2302,8 +2426,10 @@ if category == '4':
             package_cache = input('\nChoose an option: ')
             if package_cache == '1':
                 os.system('yay -Sc --aur')
-            if package_cache == '2':
+            elif package_cache == '2':
                 os.system('sudo pacman -S --needed pacman-contrib && paccache -ruk0 && paccache -rk3')
+            else:
+                exit(0)
         if next_dns == 'y':
             os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
         if ms_fonts == 'y':
@@ -2334,7 +2460,7 @@ if category == '4':
                     os.system('sudo usermod -aG vboxusers $USER')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
-                if nvidia == 'n':
+                elif nvidia == 'n':
                     os.system('sudo usermod -L root')
                     os.system('sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc bluez bluez-utils blueman flatpak veracrypt ')
                     os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
@@ -2349,7 +2475,9 @@ if category == '4':
                     os.system('sudo usermod -aG vboxusers $USER')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
-            if wallpapers == 'n':
+                else:
+                    exit(0)
+            elif wallpapers == 'n':
                 os.system('sudo pacman --needed -S git')
                 os.system('git clone https://github.com/kylecartier/python-programs.git')
                 nvidia = input('Do you have a nvidia card?: ')
@@ -2370,7 +2498,7 @@ if category == '4':
                     os.system('sudo usermod -aG vboxusers $USER')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
-                if nvidia == 'n':
+                elif nvidia == 'n':
                     os.system('sudo usermod -L root')
                     os.system('sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc bluez bluez-utils blueman flatpak veracrypt ')
                     os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
@@ -2395,7 +2523,7 @@ if category == '4':
     # Linux Mint script (Install virtualbox, vscode, veracrypt, and ventoy manually)
     # Install the Faded-Dream theme from the themes section of the settings app (Do so before running script and download all wallpapers)
 
-    if run_script == '2':
+    elif run_script == '2':
         os.system('sudo apt update && sudo apt upgrade')
         os.system('sudo apt autoremove')
         os.system('sudo apt install --no-upgrade mint-meta-codecs')
@@ -2407,9 +2535,9 @@ if category == '4':
         vscode = input('Do you have VSCode downloaded?: ')
         veracrypt = input('Do you have VeraCrypt downloaded?: ')
         post_install = input('Do you want to run my post installation script?: ')
-        if clear_cache == 'y' and clear_disk_space == 'n':
+        if clear_cache == 'y':
             os.system('sudo apt autoclean')
-        if clear_cache == 'n' and clear_disk_space == 'y':
+        if clear_disk_space == 'y':
             os.system('sudo apt clean')
         if next_dns == 'y':
             os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
@@ -2456,7 +2584,7 @@ if category == '4':
                 os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
                 os.system('sudo updatedb')
                 os.system('sudo shutdown -r 1')
-            if wallpapers == 'n':
+            elif wallpapers == 'n':
                 os.system('sudo apt install --no-upgrade git')
                 os.system('git clone https://github.com/kylecartier/python-programs.git')
                 os.system('sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx git net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  ')
@@ -2491,10 +2619,10 @@ if category == '4':
         else:
             exit(0)
 
-    # Rocky Linux script (Choose Workstation and choose GNOME Applications, Graphical Administration Tools, Security Tools, and System Tools during installation) 
+    # Rocky Linux 9 script (Choose Workstation and choose GNOME Applications, Graphical Administration Tools, Security Tools, and System Tools during installation) 
     # Install libreoffice (run sudo rpm -ih *.rpm in RPMS directory), steam, veracrypt, virtualbox, vscode, and ventoy manually
 
-    if run_script == '3':
+    elif run_script == '3':
         os.system('sudo dnf update && sudo dnf autoremove')
         clear_cache = input('Do you want to clear package cache?: ')
         next_dns = input('Do you want to install / configure / remove NextDNS?: ')
@@ -2512,7 +2640,7 @@ if category == '4':
             version = input('What version are you installing?: ')
             if version != '':
                 os.system('tar -xvf LibreOffice_' + version + '_Linux_x86-64_rpm.tar.gz && cd LibreOffice_' + version + '_Linux_x86-64_rpm/RPMS && sudo rpm -ih *.rpm && cd ../.. && rm -rf LibreOffice_' + version + '_Linux_x86-64_rpm/ && rm LibreOffice_' + version + '_Linux_x86-64_rpm.tar.gz')
-            if version == '':
+            else:
                 exit(0)
         if virtualbox == 'y':
             os.system('sudo dnf install ./virtualbox*.rpm && sudo usermod -aG vboxusers $USER')
@@ -2555,7 +2683,7 @@ if category == '4':
                     os.system('sudo dnf install timeshift geany vlc ghc gparted')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
-                if nvidia == 'n':
+                elif nvidia == 'n':
                     os.system('sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release')
                     os.system('sudo dnf install intel-media-driver libva-utils')
                     os.system('sudo dnf groupinstall "Development Tools" && sudo dnf install gtk3-devel')
@@ -2578,7 +2706,9 @@ if category == '4':
                     os.system('sudo dnf install timeshift geany vlc ghc gparted ')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
-            if wallpapers == 'n':
+                else:
+                    exit(0)
+            elif wallpapers == 'n':
                 os.system('sudo dnf install git')
                 #os.system('git clone https://github.com/kylecartier/python-programs.git')
                 nvidia = input('Do you have a nvidia card?: ')
@@ -2608,7 +2738,7 @@ if category == '4':
                     os.system('sudo dnf install timeshift geany vlc ghc gparted ')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
-                if nvidia == 'n':
+                elif nvidia == 'n':
                     os.system('sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release')
                     os.system('sudo dnf install intel-media-driver libva-utils')
                     os.system('sudo dnf groupinstall "Development Tools" && sudo dnf install gtk3-devel')
@@ -2638,7 +2768,7 @@ if category == '4':
 
     # Ubuntu script (Install virtualbox, vscode, veracrypt, and ventoy manually)
     
-    if run_script == '4':
+    elif run_script == '4':
         os.system('sudo apt update && sudo apt upgrade')
         os.system('sudo apt autoremove')
         os.system('sudo apt install ubuntu-restricted-extras')
@@ -2698,7 +2828,7 @@ if category == '4':
                 os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
                 os.system('sudo updatedb')
                 os.system('sudo shutdown -r 1')
-            if wallpapers == 'n':
+            elif wallpapers == 'n':
                 os.system('sudo apt install --no-upgrade git')
                 os.system('git clone https://github.com/kylecartier/python-programs.git')
                 os.system('sudo apt install --no-upgrade ssh cmake gdb timeshift gnome-tweaks brasero geany geany-plugins plocate gparted tree build-essential steam-installer numlockx git net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc flatpak  ')
@@ -2746,7 +2876,7 @@ if category == '4':
         
 # Security Tools
             
-if category == '5':
+elif category == '5':
     print('\nSecurity Tools')
     print('-------------------------------------')
     print('1. Defensive Tools')
@@ -2793,15 +2923,17 @@ if category == '5':
 
                     if package_manager == '1':
                         os.system('sudo apt install firewalld')
-                    if package_manager == '2':
+                    elif package_manager == '2':
                         os.system('sudo dnf install firewalld')
-                    if package_manager == '3':
+                    elif package_manager == '3':
                         os.system('sudo pacman -S firewalld')
+                    else:
+                        exit(0)
 
-                if firewalld_option == '2':
+                elif firewalld_option == '2':
                     os.system('sudo firewall-cmd --state')
 
-                if firewalld_option == '3':
+                elif firewalld_option == '3':
 
                     print('\nPackage Managers')
                     print('-------------------------------------')
@@ -2813,10 +2945,15 @@ if category == '5':
 
                     if package_manager == '1':
                         os.system('sudo apt remove firewalld && sudo apt autoremove')
-                    if package_manager == '2':
+                    elif package_manager == '2':
                         os.system('sudo dnf remove firewalld')
-                    if package_manager == '3':
+                    elif package_manager == '3':
                         os.system('sudo pacman -Rns firewalld')
+                    else:
+                        exit(0)
+
+                else:
+                    exit(0)
 
 
 
@@ -2825,7 +2962,7 @@ if category == '5':
 
 
 
-            if firewall_option == '3':
+            elif firewall_option == '3':
                 print('\nCommands')
                 print('--------------------------------------')
                 print('1. allow, deny, limit, and reject rules')
@@ -2857,26 +2994,26 @@ if category == '5':
                     else:
                         exit(0)
                         
-                if ufw_command == '2':
+                elif ufw_command == '2':
                     os.system('sudo ufw disable')
                     
-                if ufw_command == '3':
+                elif ufw_command == '3':
                     os.system('sudo ufw enable')
                     
-                if ufw_command == '4':
+                elif ufw_command == '4':
                     numbers_command = input('Show in numbered format?: ')
                     if numbers_command == 'y':
                         os.system('sudo systemctl is-enabled ufw')
                         os.system('sudo ufw status numbered')
                         
-                    if numbers_command == 'n':
+                    elif numbers_command == 'n':
                         os.system('sudo systemctl is-enabled ufw')
                         os.system('sudo ufw status')
                         
                     else:
                         exit(0)
                         
-                if ufw_command == '5':
+                elif ufw_command == '5':
                     print('\nPackage Managers')
                     print('-------------------------------------')
                     print('1. apt')
@@ -2888,13 +3025,16 @@ if category == '5':
                     if package_manager == '1':
                         os.system('sudo apt install ufw')
 
-                    if package_manager == '2':
+                    elif package_manager == '2':
                         os.system('sudo dnf install ufw')
 
-                    if package_manager == '3':
+                    elif package_manager == '3':
                         os.system('sudo pacman -S ufw')
-                    
-                if ufw_command == '6':
+
+                    else:
+                        exit(0)
+
+                elif ufw_command == '6':
                     print('\nPackage Managers')
                     print('-------------------------------------')
                     print('1. apt')
@@ -2906,13 +3046,16 @@ if category == '5':
                     if package_manager == '1':
                         os.system('sudo apt install gufw')
 
-                    if package_manager == '2':
+                    elif package_manager == '2':
                         os.system('sudo dnf install gufw')
 
-                    if package_manager == '3':
+                    elif package_manager == '3':
                         os.system('sudo pacman -S gufw')
+
+                    else:
+                        exit(0)
                         
-                if ufw_command == '7':
+                elif ufw_command == '7':
                     print('\nPackage Managers')
                     print('-------------------------------------')
                     print('1. apt')
@@ -2924,13 +3067,16 @@ if category == '5':
                     if package_manager == '1':
                         os.system('sudo apt remove ufw')
 
-                    if package_manager == '2':
+                    elif package_manager == '2':
                         os.system('sudo dnf remove ufw')
 
-                    if package_manager == '3':
+                    elif package_manager == '3':
                         os.system('sudo pacman -Rns ufw')
+
+                    else:
+                        exit(0)
                         
-                if ufw_command == '8':
+                elif ufw_command == '8':
                     print('\nPackage Managers')
                     print('-------------------------------------')
                     print('1. apt')
@@ -2942,27 +3088,35 @@ if category == '5':
                     if package_manager == '1':
                         os.system('sudo apt remove gufw')
 
-                    if package_manager == '2':
+                    elif package_manager == '2':
                         os.system('sudo dnf remove gufw')
 
-                    if package_manager == '3':
+                    elif package_manager == '3':
                         os.system('sudo pacman -Rns gufw')
+
+                    else:
+                        exit(0)
                         
                 else:
                     exit(0)
-                    
+
+            else:
+                exit(0)        
                         
-    if tools == '2':
+    elif tools == '2':
         print('\nOffensive Tools')
         print('-------------------------------------')
         print('1. ')
     
         offensive_tool = input('\nChoose an option: ')
 
+    else:
+        exit(0)
 
 
 
-if category == '6':
+
+elif category == '6':
     print('\nUtility Tools')
     print('-------------------------------------')
     print('1. bc')
@@ -2979,7 +3133,7 @@ if category == '6':
         else:
             os.system('bc')
 
-    if utility_tool == '2':
+    elif utility_tool == '2':
         print('\nOptions')
         print('-------------------------------------')
         print('1. install calc')
@@ -3000,23 +3154,27 @@ if category == '6':
             if package_manager == '1':
                 os.system('sudo apt install calc')
             
-            if package_manager == '2':
+            elif package_manager == '2':
                 os.system('sudo dnf install calc')
                 
-            if package_manager == '3':
+            elif package_manager == '3':
                 os.system('sudo pacman -S calc')
 
-        if calc_option == '2':
-            
+            else:
+                exit(0)
+
+        elif calc_option == '2':
             flag = input('Enter calc flag: ')
-            
             if flag != '':
                 os.system('calc ' + flag)
             
-            if flag == '':
+            elif flag == '':
                 os.system('calc')
 
-        if calc_option == '3':
+            else:
+                exit(0)
+
+        elif calc_option == '3':
             print('\nPackage Managers')
             print('-------------------------------------')
             print('1. apt')
@@ -3028,13 +3186,16 @@ if category == '6':
             if package_manager == '1':
                 os.system('sudo apt remove calc')
                 
-            if package_manager == '2':
+            elif package_manager == '2':
                 os.system('sudo dnf remove calc')
                     
-            if package_manager == '3':
+            elif package_manager == '3':
                 os.system('sudo pacman -Rns calc')
 
-    if utility_tool == '3':
+            else:
+                exit(0)
+
+    elif utility_tool == '3':
         print('\nOptions')
         print('-------------------------------------')
         print('1. install ncal')
@@ -3055,23 +3216,27 @@ if category == '6':
             if package_manager == '1':
                 os.system('sudo apt install ncal')
             
-            if package_manager == '2':
+            elif package_manager == '2':
                 os.system('sudo dnf install ncal')
                 
-            if package_manager == '3':
+            elif package_manager == '3':
                 os.system('yay -S bsdmainutils')
 
-        if ncal_option == '2':
-            
+            else:
+                exit(0)
+
+        elif ncal_option == '2':
             flag = input('Enter ncal flag: ')
-            
             if flag != "":
                 os.system('ncal ' + flag)
             
-            if flag == '':
+            elif flag == '':
                 os.system('ncal') 
 
-        if ncal_option == '3':
+            else:
+                exit(0)
+
+        elif ncal_option == '3':
             print('\nPackage Managers')
             print('-------------------------------------')
             print('1. apt')
@@ -3083,13 +3248,19 @@ if category == '6':
             if package_manager == '1':
                 os.system('sudo apt remove ncal')
                 
-            if package_manager == '2':
+            elif package_manager == '2':
                 os.system('sudo dnf remove ncal')
                     
-            if package_manager == '3':
+            elif package_manager == '3':
                 os.system('yay -Rns bsdmainutils')
 
-    if utility_tool == '4':
+            else:
+                exit(0)
+
+        else:
+            exit(0)
+
+    elif utility_tool == '4':
 
         print('\nOptions')
         print('-------------------------------------')
@@ -3115,13 +3286,16 @@ if category == '6':
             if package_manager == '1':
                 os.system('sudo apt install rofi')
         
-            if package_manager == '2':    
+            elif package_manager == '2':    
                 os.system('sudo dnf install rofi')
     
-            if package_manager == '3':
+            elif package_manager == '3':
                 os.system('sudo pacman -S rofi')
+
+            else:
+                exit(0)
         
-        if rofi_command == '2':
+        elif rofi_command == '2':
             print('\nOptions')
             print('-------------------------------------')
             print('1. reload desktop drun cache')
@@ -3130,20 +3304,23 @@ if category == '6':
             print('4. theme selector')
     
             options_command = input('\nChoose an option: ')
-    
+
             if options_command == '1':
                 os.system('rofi -drun-reload-desktop-cache -show drun')
     
-            if options_command == '2':
+            elif options_command == '2':
                 os.system('rofi -show drun -show-icons')
         
-            if options_command == '3':
+            elif options_command == '3':
                 os.system('rofi -show window -show-icons')
         
-            if options_command == '4':
+            elif options_command == '4':
                 os.system('rofi-theme-selector')
+
+            else:
+                exit(0)
         
-        if rofi_command == '3':
+        elif rofi_command == '3':
             print('\nPackage Managers')
             print('-------------------------------------')
             print('1. apt')
@@ -3155,15 +3332,18 @@ if category == '6':
             if package_manager == '1':
                 os.system('sudo apt remove rofi && sudo apt autoremove')
                 
-            if package_manager == '2':    
+            elif package_manager == '2':    
                 os.system('sudo dnf remove rofi && sudo dnf autoremove')
             
-            if package_manager == '3':
+            elif package_manager == '3':
                 os.system('sudo pacman -Rns rofi')
-                    
+
+            else:
+                exit(0)
+
 # Need some help?
             
-if category == '0':
+elif category == '0':
 
     command_list = ('sed', 'visudo', 'stat', 'bc', 'chsh', 'nmcli', 'NetworkManager', 'plocate', 'parted', 'ps', 'downgrade', 'paccache', 'grep', 'rofi', 'passwd', 'usermod', 'sudo', 'su', 'df', 'free', 'echo', 'id', 'hostnamectl', 'htop', 'apt', 'dnf', 'pacman', 'localectl', 'ls', 'lsblk', 'lscpu', 'lshw', 'lsmem', 'lsmod', 'lspci', 'lsusb', 'pwd', 'shutdown', 'systemctl', 'timedatectl', 'top', 'touch', 'rm', 'rmdir', 'chmod', 'cat', 'ufw', 'gufw', 'arp', 'dig', 'ifconfig', 'ip', 'netstat', 'nmap', 'nslookup', 'ping', 'tcpdump', 'traceroute', 'nano', 'vi', 'vim', 'tree', 'dmesg', 'journalctl', 'history', 'blkid', 'firewalld', 'iptables', 'ssh', 'timeshift', 'wc', 'man', 'flatpak', 'snap', 'ncal', 'calc')
     
