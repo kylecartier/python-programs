@@ -91,7 +91,7 @@ if category == '1':
             else:
                 exit(0)
 
-        if hostname_option == 'n':    
+        elif hostname_option == 'n':    
             os.system('hostnamectl')
 
         else:
@@ -126,6 +126,9 @@ if category == '1':
             else:
                 os.system('id')
 
+        else:
+            exit(0)
+
     if admin_tool == '7':
             os.system('localectl')
             
@@ -148,9 +151,9 @@ if category == '1':
             directory = input('Enter directory: ') 
             if directory != '' and flag != '':
                 os.system('ls ' + flag + ' ' + directory)
-            if flag == '' and directory != '':
+            elif flag == '' and directory != '':
                 os.system('ls ' + directory)
-            if directory == '' and flag != '':
+            elif directory == '' and flag != '':
                 os.system('ls ' + flag)
             else:
                 os.system ('ls')
@@ -276,7 +279,7 @@ if category == '1':
             print('1. clear out .bash_history')
             print('2. history')
             print('3. history with numbers')
-            print('4. search for sudo hisotry commands via journalctl')
+            print('4. search for sudo history commands via journalctl')
             
             history_command = input('\nChoose an option: ')
 
@@ -694,9 +697,9 @@ if category == '1':
         print('3. snap')
         print('4. yay (aur)')
         
-        package = input('\nChoose an option: ')
+        package_format = input('\nChoose an option: ')
         
-        if package == '1':
+        if package_format == '1':
             flatpak_installed = input('Is flathub installed?: ')
             if flatpak_installed == 'y':
                 update = input('Do you want to update flatpaks?: ')
@@ -704,10 +707,10 @@ if category == '1':
                 if update == 'y' and list == 'n':
                     os.system('flatpak update')
 
-                if update == 'n' and list == 'y':
+                elif update == 'n' and list == 'y':
                     os.system('flatpak list')
 
-                if update == 'y' and list == 'y':
+                elif update == 'y' and list == 'y':
                     os.system ("flatpak update && flatpak list")
 
                 else:    
@@ -737,7 +740,7 @@ if category == '1':
                 else:
                     exit(0)
         
-        if package == '2':
+        if package_format == '2':
             print('\nPackage Managers')
             print('-------------------------------------')
             print('1. apt')
@@ -749,24 +752,24 @@ if category == '1':
             command = input('Want to install or remove package?: ')
             
             if package_manager == '1':
-                if command == 'install':
+                if command == 'install' and package != "":
                     os.system('sudo apt install ' + package)
-                if command == 'remove':
+                if command == 'remove' and package != "":
                     os.system('sudo apt remove ' + package)
 
             if package_manager == '2':
-                if command == 'install':
+                if command == 'install' and package != '':
                     os.system('sudo dnf install ' + package)
-                if command == 'remove':
+                if command == 'remove' and package != '':
                     os.system('sudo dnf remove ' + package)
 
             if package_manager == '3':
-                if command == 'install':
+                if command == 'install' and package != '':
                     os.system('sudo pacman -S ' + package)
-                if command == 'remove':
+                if command == 'remove' and package != '':
                     os.system('sudo pacman -Rns ' + package)
                     
-        if package == '3':
+        if package_format == '3':
             print('\nPackage Managers')
             print('-------------------------------------')
             print('1. apt')
@@ -783,7 +786,7 @@ if category == '1':
                     if update == 'y' and list == 'n':
                         os.system('sudo snap refresh')
                     
-                    if update == 'n' and list == 'y':
+                    elif update == 'n' and list == 'y':
                         os.system('snap list')
 
                     else:
@@ -798,7 +801,7 @@ if category == '1':
                 snapd_installed = input('Is snapd installed?: ')
                 if snapd_installed == 'y':
                     os.system('snap list')
-                if snapd_installed == 'n':
+                elif snapd_installed == 'n':
                     os.system('sudo dnf install snapd')
                 else:
                     exit(0)
@@ -807,7 +810,7 @@ if category == '1':
                 snapd_installed = input('Is snapd installed?: ')
                 if snapd_installed == 'y':
                     os.system('snap list')
-                if snapd_installed == 'n':
+                elif snapd_installed == 'n':
                     os.system('sudo pacman -S snapd')
                 else:
                     exit(0)
@@ -815,16 +818,27 @@ if category == '1':
             else:
                 exit(0)
 
-        if package == '4':
-            update = input('Update aur packages?: ')
-            install = input('Install aur packages?: ')
-            if update == 'y' and install == 'n':
-                os.system('yay -Sua')
+        if package_format == '4':
+            yay_install = input('Do you have yay installed?: ')
+            if yay_install == 'y':
+                update = input('Update aur packages?: ')
+                install = input('Install aur packages?: ')
+                if update == 'y' and install == 'n':
+                    os.system('yay -Sua')
 
-            if update == 'n' and install == 'y':
-                packages = input('What packages do you want to install?: ')
-                if packages != '':
-                    os.system('yay -S ' + packages)
+                elif update == 'n' and install == 'y':
+                    packages = input('What packages do you want to install?: ')
+                    if packages != '':
+                        os.system('yay -S ' + packages)
+
+            if yay_install == 'n':
+                yay = input('Do you want to install yay?: ')
+                if yay == "y":
+                    os.system('sudo pacman -S --needed git base-devel')
+                    os.system('git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si && cd ..')
+                    print('\necho Yay is now installed!')
+                    os.system('yay --version')
+
                 else:
                     exit(0)
 
@@ -1743,7 +1757,7 @@ if category == '2':
         flag = input('Enter cat flag: ')
         if flag != '' and file != '':
             os.system('cat ' + flag + ' ' + file)
-        if flag == '' and file != '':
+        elif flag == '' and file != '':
             os.system('cat ' + file)
         if flag == '' and file == '':
             exit(0)
@@ -1754,7 +1768,7 @@ if category == '2':
         grep_words = input('What word(s) do you want to look for?: ')
         if grep_flag != '' and grep_file_dir != '' and grep_words != '':
             os.system('grep ' + grep_flag + ' "' + grep_words + '" ' + grep_file_dir)
-        if grep_flag == '' and grep_file_dir != '' and grep_words != '':
+        elif grep_flag == '' and grep_file_dir != '' and grep_words != '':
             os.system('grep "' + grep_words + '" ' + grep_file_dir)
         else:
             exit(0)
@@ -1764,7 +1778,7 @@ if category == '2':
         file = input('Enter filename: ')
         if stat_flag != '' and file != '':
             os.system('stat ' + stat_flag + ' ' + file)
-        if stat_flag == '' and file != '':
+        elif stat_flag == '' and file != '':
             os.system('stat ' + file)
         else:
             exit(0)
@@ -1783,7 +1797,7 @@ if category == '2':
             if file != '':
                 os.system('sudo nano ' + file)
 
-        if editor_command == '2':
+        elif editor_command == '2':
             file = input('Enter file to edit it: ')
             if file != '':
                 os.system('sudo vi ' + file)
@@ -1799,7 +1813,7 @@ if category == '2':
         if flag == '' and directory != '':
             os.system('tree ' + directory)
         
-        if flag != '' and directory != '':
+        elif flag != '' and directory != '':
             os.system('tree ' + flag + ' ' + directory)
         
         if flag != '' and directory == '':
@@ -1813,7 +1827,7 @@ if category == '2':
         flag = input('Enter wc flag: ')
         if file != '' and flag == '':
             os.system('cat ' + file + ' | wc')
-        if file != '' and flag != '':
+        elif file != '' and flag != '':
             os.system('wc ' + flag + ' ' + file)
         else:
             exit(0)
@@ -2174,7 +2188,7 @@ if category == '3':
         packet_num = input('How many packets to capture?: ')
         if address != '' and packet_num != '':
             os.system('ping -c ' + packet_num + ' ' + address)
-        if address != '' and packet_num == '':
+        elif address != '' and packet_num == '':
             os.system('ping ' + address)
         else:
             exit(0)
@@ -2205,6 +2219,8 @@ if category == '3':
                 os.system('sudo dnf install tcpdump')
             if package_manager == '3':
                 os.system('sudo pacman -S tcpdump')
+            else:
+                exit(0)
         
         
         if tcpdump_option == '2':
@@ -2212,12 +2228,12 @@ if category == '3':
             flag = input('Enter tcpdump flag: ')
             interface = input('Enter network interface: ')
             if flag != '' and interface != '':
-                os.system('sudo tcpdump ' + flag + '-i ' + interface)
+                os.system('sudo tcpdump ' + flag + ' -i ' + interface)
             
-            if flag != '' and interface == '':
+            elif flag != '' and interface == '':
                 os.system('sudo tcpdump ' + flag)
         
-            if flag == '' and interface == '':
+            elif flag == '' and interface == '':
                 os.system('sudo tcpdump')
 
             else:
@@ -2441,6 +2457,7 @@ if category == '4':
                 os.system('sudo updatedb')
                 os.system('sudo shutdown -r 1')
             if wallpapers == 'n':
+                os.system('sudo apt install --no-upgrade git')
                 os.system('git clone https://github.com/kylecartier/python-programs.git')
                 os.system('sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx git net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  ')
                 os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
@@ -2633,9 +2650,9 @@ if category == '4':
         vscode = input('Do you have VSCode downloaded?: ')
         veracrypt = input('Do you have VeraCrypt downloaded?: ')
         post_install = input('Do you want to run my post installation script?: ')
-        if clear_cache == 'y' and clear_disk_space == 'n':
+        if clear_cache == 'y':
             os.system('sudo apt autoclean')
-        if clear_cache == 'y' and clear_disk_space == 'y':
+        if clear_disk_space == 'y':
             os.system('sudo apt clean')
         if next_dns == 'y':
             os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
@@ -2827,13 +2844,13 @@ if category == '5':
                     if command == 'allow':
                         os.system('sudo ufw allow ' + rule)
                         
-                    if command == 'deny':
+                    elif command == 'deny':
                         os.system('sudo ufw deny ' + rule)
                         
-                    if command == 'limit':
+                    elif command == 'limit':
                         os.system('sudo ufw limit ' + rule)
                         
-                    if command == 'reject':
+                    elif command == 'reject':
                         os.system('sudo ufw reject ' + rule)
                         
                     else:
