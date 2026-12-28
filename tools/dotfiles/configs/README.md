@@ -1,1 +1,1 @@
-This will be implied for my window manager configuration files.
+This will be implied for my Qtile window manager configuration files.
