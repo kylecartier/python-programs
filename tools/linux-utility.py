@@ -291,17 +291,6 @@ if category == '1':
 
             if history_command == "4":
                 os.system('sudo journalctl -t sudo')
-
-            symbol = (',', '.', '/', '//', '<', '>', '?', ';', ':', "'", '"', '_', '=', '+', '`', '~', '!', '!!', '@', '#', '$', '%', '^', '&', '*', '()', '(', ')', '\\', '|', '||')
-            if history_command == '3':
-                history_number = input('Enter number: ')
-                if history_number not in symbol and history_number != '':
-                    os.system('!' + history_number)
-                else:
-                    exit(0)
-
-            if history_command == '4':
-                os.system('!!')
             
         if maintenance_command == '3':
             flag = input('Enter journalctl flag: ')
