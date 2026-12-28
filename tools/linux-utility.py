@@ -273,18 +273,24 @@ if category == '1':
         if maintenance_command == '2':
             print('\nCommands')
             print('-------------------------------------')
-            print('1. history')
-            print('2. history with numbers')
-            print('3. pick a number in history (!)')
-            print('4. run last command in history (!!)')
+            print('1. clear out .bash_history')
+            print('2. history')
+            print('3. history with numbers')
+            print('4. sudo hisotry commands via journalctl')
             
             history_command = input('\nChoose an option: ')
 
             if history_command == '1':
-                os.system('history')
+                os.system('history -c && > $HOME/.bash_history')
                 
             if history_command == '2':
+                os.system('cat $HOME/.bash_history')
+
+            if history_command == "3":
                 os.system('cat -n $HOME/.bash_history')
+
+            if history_command == "4":
+                os.system('sudo journalctl -t sudo')
 
             symbol = (',', '.', '/', '//', '<', '>', '?', ';', ':', "'", '"', '_', '=', '+', '`', '~', '!', '!!', '@', '#', '$', '%', '^', '&', '*', '()', '(', ')', '\\', '|', '||')
             if history_command == '3':
@@ -301,13 +307,13 @@ if category == '1':
             flag = input('Enter journalctl flag: ')
             service = input('Enter service: ')
             if flag != '' and service != '':
-                os.system('journalctl ' + flag + ' ' + service)
+                os.system('sudo journalctl ' + flag + ' ' + service)
             
             if flag != '' and service == '':
-                os.system('journalctl ' + flag)
+                os.system('sudo journalctl ' + flag)
                 
             if flag == '' and service == '':
-                os.system('journalctl')
+                os.system('sudo journalctl')
 
         if maintenance_command == '4':
             os.system('cat /etc/shells')
