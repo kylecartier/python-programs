@@ -739,14 +739,14 @@ if category == '1':
             flatpak_installed = input('Is flathub installed?: ')
             if flatpak_installed == 'y':
                 update = input('Do you want to update flatpaks?: ')
-                list = input('Do you want to list flatpaks?: ')
-                if update == 'y' and list == 'n':
+                list_packages = input('Do you want to list flatpaks?: ')
+                if update == 'y' and list_packages == 'n':
                     os.system('flatpak update')
 
-                elif update == 'n' and list == 'y':
+                elif update == 'n' and list_packages == 'y':
                     os.system('flatpak list')
 
-                elif update == 'y' and list == 'y':
+                elif update == 'y' and list_packages == 'y':
                     os.system ("flatpak update && flatpak list")
 
                 else:    
@@ -828,12 +828,12 @@ if category == '1':
             if package_manager == '1':
                 snapd_installed = input('Is snapd installed?: ')
                 if snapd_installed == 'y':
-                    update = input('Do you want to update snaps: ')
-                    list = input('Do you want to list snaps?: ')
-                    if update == 'y' and list == 'n':
+                    update = input('Do you want to update snaps?: ')
+                    list_packages = input('Do you want to list snaps?: ')
+                    if update == 'y' and list_packages == 'n':
                         os.system('sudo snap refresh')
                     
-                    elif update == 'n' and list == 'y':
+                    elif update == 'n' and list_packages == 'y':
                         os.system('snap list')
 
                     else:
@@ -888,7 +888,7 @@ if category == '1':
                 if yay == "y":
                     os.system('sudo pacman -S --needed git base-devel')
                     os.system('git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si && cd ..')
-                    print('\necho Yay is now installed!')
+                    print('\nYay is now installed!')
                     os.system('yay --version')
 
                 else:
@@ -1775,10 +1775,10 @@ elif category == '2':
     
         elif add_or_del_folders == '2':
             folder = input('Enter folder to modify: ')
-            empty = input('Is the folder empty: ')
-            if folder != '' and empty == 'no':
+            empty = input('Is the folder empty?: ')
+            if folder != '' and empty == 'n':
                 os.system('rm -rf ' + folder + '/')
-            if folder != '' and empty == 'yes':
+            if folder != '' and empty == 'y':
                 os.system('rmdir ' + folder + '/')
             else:
                 exit(0)
@@ -2397,368 +2397,234 @@ elif category == '4':
     print('1. post installation scripts')
     print('2. window manager configs')
 
+    run_script_and_config = input('\nChoose an option: ')
 
+    if run_script_and_config == "1":
+        print('\nPost Installation Scripts ')
+        print('-------------------------------------')
+        print("1. Debian post installation")
+        print('1. EndeavourOS post installation')
+        print("3. Fedora post installation")
+        print('4. Linux Mint post installation')
+        print('5. Rocky Linux 9 post installation')
+        print('6. Ubuntu post installation')
 
-    print('\nScripts')
-    print('-------------------------------------')
-    print('1. EndeavourOS post installation')
-    print('2. Linux Mint post installation')
-    print('3. Rocky Linux 9 post installation')
-    print('4. Ubuntu post installation')
+        run_script = input('\nChoose script to run: ')  
 
-    run_script = input('\nChoose script to run: ')  
+        # Debian script
 
-    # EndeavourOS script (Install the Faded-Dream theme from the themes section of the settings app, do so before running script and download all wallpapers)
+        if run_script == "1":
+            os.system('sudo apt update && sudo apt autoremove')
 
-    if run_script == '1':
-        os.system('sudo pacman -Syu && yay -Sua')
-        os.system('yay -Yc')
-        # os.system('sudo pacman -Rns $(pacman -Qtdq)')
-        clear_cache = input('Do you want to clear package cache?: ')
-        next_dns = input('Do you want to install / configure / remove NextDNS?: ')
-        ms_fonts = input('Do you want to install Microsoft fonts?: ')
-        post_install = input('Do you want to run my post installation script?: ')
-        if clear_cache == 'y':
-            print('\nPackage Cache')
-            print('-------------------------------------')
-            print('1. aur cache')
-            print('2. pacman cache')
-            package_cache = input('\nChoose an option: ')
-            if package_cache == '1':
-                os.system('yay -Sc --aur')
-            elif package_cache == '2':
-                os.system('sudo pacman -S --needed pacman-contrib && paccache -ruk0 && paccache -rk3')
-            else:
-                exit(0)
-        if next_dns == 'y':
-            os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
-        if ms_fonts == 'y':
-            os.system('sudo pacman -S --needed ttf-ms-fonts')
-        if post_install == 'y':
-            wallpapers = input('Do you want my wallpapers?: ')
-            if wallpapers == 'y':
-                os.system('sudo pacman -S --needed git')
-                os.system('git clone https://github.com/kylecartier/python-programs.git')
-                os.system('cd python-programs/tools/dotfiles/ && mv wallpapers "desktop-walls" && mv "desktop-walls" ~/Pictures/ && cd ../../.. && rm ~/Pictures/"desktop-walls"/README.md')
-                os.system('gsettings set org.cinnamon.desktop.background picture-uri "file://$HOME/Pictures/desktop-walls/warm-trees.jpg"')
-                os.system('sudo cp -r ~/Pictures/"desktop-walls"/ /usr/share/backgrounds/')
-                nvidia = input('Do you have a nvidia card?: ')
-                if nvidia == 'y':
-                    os.system('sudo usermod -L root')
-                    os.system('sudo pacman -S --needed nvidia-inst')
-                    os.system('sudo nvidia-inst --32')
-                    os.system('sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt ')
-                    os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
-                    os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
-                    os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
-                    os.system('yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin')
-                    os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
-                    os.system('flatpak install chrome zoom')
-                    os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
-                    os.system('sudo systemctl enable --now bluetooth')
-                    os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
-                    os.system('sudo usermod -aG vboxusers $USER')
-                    os.system('sudo updatedb')
-                    os.system('sudo shutdown -r 1')
-                elif nvidia == 'n':
-                    os.system('sudo usermod -L root')
-                    os.system('sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc bluez bluez-utils blueman flatpak veracrypt ')
-                    os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
-                    os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
-                    os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
-                    os.system('yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin')
-                    os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
-                    os.system('flatpak install chrome zoom')
-                    os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
-                    os.system('sudo systemctl enable --now bluetooth')
-                    os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
-                    os.system('sudo usermod -aG vboxusers $USER')
-                    os.system('sudo updatedb')
-                    os.system('sudo shutdown -r 1')
+        # EndeavourOS script (Install the Faded-Dream theme from the themes section of the settings app, do so before running script and download all wallpapers)
+
+        elif run_script == '2':
+            os.system('sudo pacman -Syu && yay -Sua')
+            os.system('yay -Yc')
+            # os.system('sudo pacman -Rns $(pacman -Qtdq)')
+            clear_cache = input('Do you want to clear package cache?: ')
+            next_dns = input('Do you want to install / configure / remove NextDNS?: ')
+            ms_fonts = input('Do you want to install Microsoft fonts?: ')
+            post_install = input('Do you want to run my post installation script?: ')
+            if clear_cache == 'y':
+                print('\nPackage Cache')
+                print('-------------------------------------')
+                print('1. aur cache')
+                print('2. pacman cache')
+                package_cache = input('\nChoose an option: ')
+                if package_cache == '1':
+                    os.system('yay -Sc --aur')
+                elif package_cache == '2':
+                    os.system('sudo pacman -S --needed pacman-contrib && paccache -ruk0 && paccache -rk3')
                 else:
                     exit(0)
-            elif wallpapers == 'n':
-                os.system('sudo pacman --needed -S git')
-                os.system('git clone https://github.com/kylecartier/python-programs.git')
-                nvidia = input('Do you have a nvidia card?: ')
-                if nvidia == 'y':
-                    os.system('sudo usermod -L root')
-                    os.system('sudo pacman -S --needed nvidia-inst')
-                    os.system('sudo nvidia-inst --32')
-                    os.system('sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt ')
-                    os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
-                    os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
-                    os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
-                    os.system('yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin')
-                    os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
-                    os.system('flatpak install chrome zoom')
-                    os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
-                    os.system('sudo systemctl enable --now bluetooth')
-                    os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
-                    os.system('sudo usermod -aG vboxusers $USER')
-                    os.system('sudo updatedb')
-                    os.system('sudo shutdown -r 1')
-                elif nvidia == 'n':
-                    os.system('sudo usermod -L root')
-                    os.system('sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc bluez bluez-utils blueman flatpak veracrypt ')
-                    os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
-                    os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
-                    os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
-                    os.system('yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin')
-                    os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
-                    os.system('flatpak install chrome zoom')
-                    os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
-                    os.system('sudo systemctl enable --now bluetooth')
-                    os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
-                    os.system('sudo usermod -aG vboxusers $USER')
-                    os.system('sudo updatedb')
-                    os.system('sudo shutdown -r 1')
-                else:
-                    exit(0)            
-            else:
-                exit(0)
-        else:
-            exit(0)
-
-    # Linux Mint script (Install virtualbox, vscode, veracrypt, and ventoy manually)
-    # Install the Faded-Dream theme from the themes section of the settings app (Do so before running script and download all wallpapers)
-
-    elif run_script == '2':
-        os.system('sudo apt update && sudo apt upgrade')
-        os.system('sudo apt autoremove')
-        os.system('sudo apt install --no-upgrade mint-meta-codecs')
-        clear_cache = input('Do you want to clear package cache?: ')
-        clear_disk_space = input('Do you need to clean up disk space?: ')
-        next_dns = input('Do you want to install / configure / remove NextDNS?: ')
-        ms_fonts = input('Do you want to install Microsoft fonts?: ')
-        virtualbox = input('Do you have VirtualBox downloaded?: ')
-        vscode = input('Do you have VSCode downloaded?: ')
-        veracrypt = input('Do you have VeraCrypt downloaded?: ')
-        post_install = input('Do you want to run my post installation script?: ')
-        if clear_cache == 'y':
-            os.system('sudo apt autoclean')
-        if clear_disk_space == 'y':
-            os.system('sudo apt clean')
-        if next_dns == 'y':
-            os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
-        if ms_fonts == 'y':
-            os.system('sudo apt install ttf-mscorefonts-installer')
-        if virtualbox == 'y':
-            os.system('sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers $USER')
-        if vscode == 'y':
-            os.system('sudo apt install ./vscode*.deb')
-        if veracrypt == 'y':
-            os.system('sudo apt install ./veracrypt*.deb')
-        if post_install == 'y':
-            wallpapers = input('Do you want my wallpapers?: ')
-            if wallpapers == 'y':
-                os.system('sudo apt install --no-upgrade git')
-                os.system('git clone https://github.com/kylecartier/python-programs.git')
-                os.system('cd python-programs/tools/dotfiles/ && mv wallpapers "desktop-walls" && mv "desktop-walls" ~/Pictures/ && cd ../../.. && rm ~/Pictures/"desktop-walls"/README.md')
-                os.system('gsettings set org.cinnamon.desktop.background picture-uri "file://$HOME/Pictures/desktop-walls/warm-trees.jpg"')
-                os.system('sudo cp -r ~/Pictures/"desktop-walls"/ /usr/share/backgrounds/')
-                os.system('sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  ')
-                os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
-                os.system('gsettings set org.cinnamon.desktop.interface gtk-theme "Arc-Dark"')
-                os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
-                os.system('flatpak install zoom discord chrome')
-                os.system('curl -sS https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/spotify.gpg')
-                os.system('echo "deb https://repository.spotify.com stable non-free" | sudo tee /etc/apt/sources.list.d/spotify.list')
-                os.system('sudo apt-get update && sudo apt-get install spotify-client')
-                os.system('curl https://updates.signal.org/desktop/apt/keys.asc | gpg --dearmor > signal-desktop-keyring.gpg')
-                os.system('cat signal-desktop-keyring.gpg | sudo tee /usr/share/keyrings/signal-desktop-keyring.gpg > /dev/null')
-                os.system('curl -o signal-desktop.sources https://updates.signal.org/static/desktop/apt/signal-desktop.sources')
-                os.system('cat signal-desktop.sources | sudo tee /etc/apt/sources.list.d/signal-desktop.sources > /dev/null')
-                os.system('sudo apt update && sudo apt install signal-desktop')
-                os.system('sudo cp ~/Downloads/signal-desktop-keyring.gpg /usr/share/keyrings/')
-                os.system('rm ~/Downloads/signal-desktop-keyring.gpg')
-                os.system('rm ~/Downloads/signal-desktop.sources')
-                os.system('git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git')
-                os.system('cd Tela-circle-icon-theme && ./install.sh -a')
-                os.system('rm -rf Tela-circle-icon-theme/')
-                os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
-                os.system('git clone https://github.com/geany/geany-themes.git')
-                os.system('cd geany-themes && ./install.sh')
-                os.system('rm -rf geany-themes/')
-                os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
-                os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
-                os.system('sudo updatedb')
-                os.system('sudo shutdown -r 1')
-            elif wallpapers == 'n':
-                os.system('sudo apt install --no-upgrade git')
-                os.system('git clone https://github.com/kylecartier/python-programs.git')
-                os.system('sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx git net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  ')
-                os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
-                os.system('gsettings set org.cinnamon.desktop.interface gtk-theme "Arc-Dark"')
-                os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
-                os.system('flatpak install zoom discord chrome')
-                os.system('curl -sS https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/spotify.gpg')
-                os.system('echo "deb https://repository.spotify.com stable non-free" | sudo tee /etc/apt/sources.list.d/spotify.list')
-                os.system('sudo apt-get update && sudo apt-get install spotify-client')
-                os.system('curl https://updates.signal.org/desktop/apt/keys.asc | gpg --dearmor > signal-desktop-keyring.gpg')
-                os.system('cat signal-desktop-keyring.gpg | sudo tee /usr/share/keyrings/signal-desktop-keyring.gpg > /dev/null')
-                os.system('curl -o signal-desktop.sources https://updates.signal.org/static/desktop/apt/signal-desktop.sources')
-                os.system('cat signal-desktop.sources | sudo tee /etc/apt/sources.list.d/signal-desktop.sources > /dev/null')
-                os.system('sudo apt update && sudo apt install signal-desktop')
-                os.system('sudo cp ~/Downloads/signal-desktop-keyring.gpg /usr/share/keyrings/')
-                os.system('rm ~/Downloads/signal-desktop-keyring.gpg')
-                os.system('rm ~/Downloads/signal-desktop.sources')
-                os.system('git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git')
-                os.system('cd Tela-circle-icon-theme && ./install.sh -a')
-                os.system('rm -rf Tela-circle-icon-theme/')
-                os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
-                os.system('git clone https://github.com/geany/geany-themes.git')
-                os.system('cd geany-themes && ./install.sh')
-                os.system('rm -rf geany-themes/')
-                os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
-                os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
-                os.system('sudo updatedb')
-                os.system('sudo shutdown -r 1')
-            else:
-                exit(0)
-        else:
-            exit(0)
-
-    # Rocky Linux 9 script (Choose Workstation and choose GNOME Applications, Graphical Administration Tools, Security Tools, and System Tools during installation) 
-    # Install libreoffice (run sudo rpm -ih *.rpm in RPMS directory), steam, veracrypt, virtualbox, vscode, and ventoy manually
-
-    elif run_script == '3':
-        os.system('sudo dnf update && sudo dnf autoremove')
-        clear_cache = input('Do you want to clear package cache?: ')
-        next_dns = input('Do you want to install / configure / remove NextDNS?: ')
-        libreoffice = input('Do you have LibreOffice downloaded?: ')
-        virtualbox = input('Do you have VirtualBox installed?: ')
-        vscode = input('Do you have VSCode downloaded?: ')
-        veracrypt = input('Do you have VeraCrypt downloaded?: ')
-        post_install = input('Do you want to run my post installation script?: ')
-        if clear_cache == 'y':
-            os.system('sudo dnf clean all')
-        if next_dns == 'y':
-            os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
-        if libreoffice == 'y':
-            os.system('ls LibreOffice*tar.gz')
-            version = input('What version are you installing?: ')
-            if version != '':
-                os.system('tar -xvf LibreOffice_' + version + '_Linux_x86-64_rpm.tar.gz && cd LibreOffice_' + version + '_Linux_x86-64_rpm/RPMS && sudo rpm -ih *.rpm && cd ../.. && rm -rf LibreOffice_' + version + '_Linux_x86-64_rpm/ && rm LibreOffice_' + version + '_Linux_x86-64_rpm.tar.gz')
-            else:
-                exit(0)
-        if virtualbox == 'y':
-            os.system('sudo dnf install ./virtualbox*.rpm && sudo usermod -aG vboxusers $USER')
-        if vscode == 'y':
-            os.system('sudo dnf install ./vscode*.rpm')
-        if veracrypt == 'y':
-            os.system('sudo dnf install ./veracrypt*.rpm')
-        if post_install == 'y':
-            wallpapers = input('Do you want my wallpapers?: ')
-            if wallpapers == 'y':
-                os.system('sudo dnf install git')
-                os.system('git clone https://github.com/kylecartier/python-programs.git')
-                os.system('cd python-programs/tools/dotfiles/ && mv wallpapers "desktop-walls" && mv "desktop-walls" ~/Pictures/ && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/Pictures/"desktop-walls"/README.md')
-                os.system('gsettings set org.gnome.desktop.background picture-uri "file://$HOME/Pictures/desktop-walls/warm-trees.jpg"')
-                os.system('sudo cp -r ~/Pictures/"desktop-walls"/ /usr/share/backgrounds/')
-                nvidia = input('Do you have a nvidia card?: ')
-                if nvidia == 'y':
-                    os.system('sudo dnf install kernel-devel-matched kernel-headers')
-                    os.system('sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release')
-                    os.system('sudo dnf config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel9/x86_64/cuda-rhel9.repo')
-                    os.system('sudo dnf module enable nvidia-driver:open-dkms')
-                    os.system('sudo dnf install nvidia-open')
-                    os.system('sudo dnf groupinstall "Development Tools" && sudo dnf install gtk3-devel')
-                    os.system('sudo dnf install ssh cmake gdb tree net-tools lshw htop vim calc traceroute tcpdump nmap gnome-tweaks')
-                    #os.system('git clone https://github.com/horst3180/arc-theme --depth 1')
-                    #os.system('cd arc-theme && ./autogen.sh --prefix=/usr && sudo make install && cd ..')
-                    #os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
-                    #os.system('gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/')
-                    os.system('sudo dnf install flatpak')
-                    os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
-                    os.system('flatpak install zoom discord chrome spotify signal ')
-                    os.system('git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git')
-                    os.system('cd Tela-circle-icon-theme && ./install.sh -a')
-                    os.system('rm -rf Tela-circle-icon-theme/')
-                    os.system('gsettings set org.gnome.desktop.interface icon-theme "Tela-circle-nord-dark"')
-                    os.system('git clone https://github.com/geany/geany-themes.git')
-                    os.system('cd geany-themes && ./install.sh')
-                    os.system('rm -rf geany-themes/')
-                    os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
-                    os.system('sudo dnf install timeshift geany vlc ghc gparted')
-                    os.system('sudo updatedb')
-                    os.system('sudo shutdown -r 1')
-                elif nvidia == 'n':
-                    os.system('sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release')
-                    os.system('sudo dnf install intel-media-driver libva-utils')
-                    os.system('sudo dnf groupinstall "Development Tools" && sudo dnf install gtk3-devel')
-                    os.system('sudo dnf install ssh cmake gdb tree net-tools lshw htop vim calc traceroute tcpdump nmap gnome-tweaks')
-                    #os.system('git clone https://github.com/horst3180/arc-theme --depth 1')
-                    #os.system('cd arc-theme && ./autogen.sh --prefix=/usr && sudo make install && cd ..')
-                    #os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
-                    #os.system('gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/')
-                    os.system('sudo dnf install flatpak')
-                    os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
-                    os.system('flatpak install zoom discord chrome spotify signal ')
-                    os.system('git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git')
-                    os.system('cd Tela-circle-icon-theme && ./install.sh -a')
-                    os.system('rm -rf Tela-circle-icon-theme/')
-                    os.system('gsettings set org.gnome.desktop.interface icon-theme "Tela-circle-nord-dark"')
-                    os.system('git clone https://github.com/geany/geany-themes.git')
-                    os.system('cd geany-themes && ./install.sh')
-                    os.system('rm -rf geany-themes/')
-                    os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
-                    os.system('sudo dnf install timeshift geany vlc ghc gparted ')
-                    os.system('sudo updatedb')
-                    os.system('sudo shutdown -r 1')
+            if next_dns == 'y':
+                os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
+            if ms_fonts == 'y':
+                os.system('sudo pacman -S --needed ttf-ms-fonts')
+            if post_install == 'y':
+                wallpapers = input('Do you want my wallpapers?: ')
+                if wallpapers == 'y':
+                    os.system('sudo pacman -S --needed git')
+                    os.system('git clone https://github.com/kylecartier/python-programs.git')
+                    os.system('cd python-programs/tools/dotfiles/ && mv wallpapers "desktop-walls" && mv "desktop-walls" ~/Pictures/ && cd ../../.. && rm ~/Pictures/"desktop-walls"/README.md')
+                    os.system('gsettings set org.cinnamon.desktop.background picture-uri "file://$HOME/Pictures/desktop-walls/warm-trees.jpg"')
+                    os.system('sudo cp -r ~/Pictures/"desktop-walls"/ /usr/share/backgrounds/')
+                    nvidia = input('Do you have a nvidia card?: ')
+                    if nvidia == 'y':
+                        os.system('sudo usermod -L root')
+                        os.system('sudo pacman -S --needed nvidia-inst')
+                        os.system('sudo nvidia-inst --32')
+                        os.system('sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt ')
+                        os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                        os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
+                        os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
+                        os.system('yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin')
+                        os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
+                        os.system('flatpak install chrome zoom')
+                        os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
+                        os.system('sudo systemctl enable --now bluetooth')
+                        os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
+                        os.system('sudo usermod -aG vboxusers $USER')
+                        os.system('sudo updatedb')
+                        os.system('sudo shutdown -r 1')
+                    elif nvidia == 'n':
+                        os.system('sudo usermod -L root')
+                        os.system('sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc bluez bluez-utils blueman flatpak veracrypt ')
+                        os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                        os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
+                        os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
+                        os.system('yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin')
+                        os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
+                        os.system('flatpak install chrome zoom')
+                        os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
+                        os.system('sudo systemctl enable --now bluetooth')
+                        os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
+                        os.system('sudo usermod -aG vboxusers $USER')
+                        os.system('sudo updatedb')
+                        os.system('sudo shutdown -r 1')
+                    else:
+                        exit(0)
+                elif wallpapers == 'n':
+                    os.system('sudo pacman --needed -S git')
+                    os.system('git clone https://github.com/kylecartier/python-programs.git')
+                    nvidia = input('Do you have a nvidia card?: ')
+                    if nvidia == 'y':
+                        os.system('sudo usermod -L root')
+                        os.system('sudo pacman -S --needed nvidia-inst')
+                        os.system('sudo nvidia-inst --32')
+                        os.system('sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt ')
+                        os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                        os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
+                        os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
+                        os.system('yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin')
+                        os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
+                        os.system('flatpak install chrome zoom')
+                        os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
+                        os.system('sudo systemctl enable --now bluetooth')
+                        os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
+                        os.system('sudo usermod -aG vboxusers $USER')
+                        os.system('sudo updatedb')
+                        os.system('sudo shutdown -r 1')
+                    elif nvidia == 'n':
+                        os.system('sudo usermod -L root')
+                        os.system('sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc bluez bluez-utils blueman flatpak veracrypt ')
+                        os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                        os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
+                        os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
+                        os.system('yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin')
+                        os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
+                        os.system('flatpak install chrome zoom')
+                        os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
+                        os.system('sudo systemctl enable --now bluetooth')
+                        os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
+                        os.system('sudo usermod -aG vboxusers $USER')
+                        os.system('sudo updatedb')
+                        os.system('sudo shutdown -r 1')
+                    else:
+                        exit(0)            
                 else:
                     exit(0)
-            elif wallpapers == 'n':
-                os.system('sudo dnf install git')
-                #os.system('git clone https://github.com/kylecartier/python-programs.git')
-                nvidia = input('Do you have a nvidia card?: ')
-                if nvidia == 'y':
-                    os.system('sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release')
-                    os.system('sudo dnf install kernel-devel-matched kernel-headers')
-                    os.system('sudo dnf config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel9/x86_64/cuda-rhel9.repo')
-                    os.system('sudo dnf module enable nvidia-driver:open-dkms')
-                    os.system('sudo dnf install nvidia-open')
-                    os.system('sudo dnf groupinstall "Development Tools" && sudo dnf install gtk3-devel')
-                    os.system('sudo dnf install ssh cmake gdb tree net-tools lshw htop vim calc traceroute tcpdump nmap gnome-tweaks')
-                    #os.system('git clone https://github.com/horst3180/arc-theme --depth 1')
-                    #os.system('cd arc-theme && ./autogen.sh --prefix=/usr && sudo make install && cd ..')
-                    #os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
-                    #os.system('gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/')
-                    os.system('sudo dnf install flatpak')
-                    os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
-                    os.system('flatpak install zoom discord chrome spotify signal ')
+            else:
+                exit(0)   
+
+        # Fedora script
+
+        elif run_script == "3":
+            os.system("sudo dnf update && sudo dnf autoremove")
+
+        # Linux Mint script (Install virtualbox, vscode, veracrypt, and ventoy manually)
+        # Install the Faded-Dream theme from the themes section of the settings app (Do so before running script and download all wallpapers)
+
+        elif run_script == '4':
+            os.system('sudo apt update && sudo apt upgrade')
+            os.system('sudo apt autoremove')
+            os.system('sudo apt install --no-upgrade mint-meta-codecs')
+            clear_cache = input('Do you want to clear package cache?: ')
+            clear_disk_space = input('Do you need to clean up disk space?: ')
+            next_dns = input('Do you want to install / configure / remove NextDNS?: ')
+            ms_fonts = input('Do you want to install Microsoft fonts?: ')
+            virtualbox = input('Do you have VirtualBox downloaded?: ')
+            vscode = input('Do you have VSCode downloaded?: ')
+            veracrypt = input('Do you have VeraCrypt downloaded?: ')
+            post_install = input('Do you want to run my post installation script?: ')
+            if clear_cache == 'y':
+                os.system('sudo apt autoclean')
+            if clear_disk_space == 'y':
+                os.system('sudo apt clean')
+            if next_dns == 'y':
+                os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
+            if ms_fonts == 'y':
+                os.system('sudo apt install ttf-mscorefonts-installer')
+            if virtualbox == 'y':
+                os.system('sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers $USER')
+            if vscode == 'y':
+                os.system('sudo apt install ./vscode*.deb')
+            if veracrypt == 'y':
+                os.system('sudo apt install ./veracrypt*.deb')
+            if post_install == 'y':
+                wallpapers = input('Do you want my wallpapers?: ')
+                if wallpapers == 'y':
+                    os.system('sudo apt install --no-upgrade git')
+                    os.system('git clone https://github.com/kylecartier/python-programs.git')
+                    os.system('cd python-programs/tools/dotfiles/ && mv wallpapers "desktop-walls" && mv "desktop-walls" ~/Pictures/ && cd ../../.. && rm ~/Pictures/"desktop-walls"/README.md')
+                    os.system('gsettings set org.cinnamon.desktop.background picture-uri "file://$HOME/Pictures/desktop-walls/warm-trees.jpg"')
+                    os.system('sudo cp -r ~/Pictures/"desktop-walls"/ /usr/share/backgrounds/')
+                    os.system('sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  ')
+                    os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                    os.system('gsettings set org.cinnamon.desktop.interface gtk-theme "Arc-Dark"')
+                    os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
+                    os.system('flatpak install zoom discord chrome')
+                    os.system('curl -sS https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/spotify.gpg')
+                    os.system('echo "deb https://repository.spotify.com stable non-free" | sudo tee /etc/apt/sources.list.d/spotify.list')
+                    os.system('sudo apt-get update && sudo apt-get install spotify-client')
+                    os.system('curl https://updates.signal.org/desktop/apt/keys.asc | gpg --dearmor > signal-desktop-keyring.gpg')
+                    os.system('cat signal-desktop-keyring.gpg | sudo tee /usr/share/keyrings/signal-desktop-keyring.gpg > /dev/null')
+                    os.system('curl -o signal-desktop.sources https://updates.signal.org/static/desktop/apt/signal-desktop.sources')
+                    os.system('cat signal-desktop.sources | sudo tee /etc/apt/sources.list.d/signal-desktop.sources > /dev/null')
+                    os.system('sudo apt update && sudo apt install signal-desktop')
+                    os.system('sudo cp ~/Downloads/signal-desktop-keyring.gpg /usr/share/keyrings/')
+                    os.system('rm ~/Downloads/signal-desktop-keyring.gpg')
+                    os.system('rm ~/Downloads/signal-desktop.sources')
                     os.system('git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git')
                     os.system('cd Tela-circle-icon-theme && ./install.sh -a')
                     os.system('rm -rf Tela-circle-icon-theme/')
-                    os.system('gsettings set org.gnome.desktop.interface icon-theme "Tela-circle-nord-dark"')
+                    os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
                     os.system('git clone https://github.com/geany/geany-themes.git')
                     os.system('cd geany-themes && ./install.sh')
                     os.system('rm -rf geany-themes/')
                     os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
-                    os.system('sudo dnf install timeshift geany vlc ghc gparted ')
+                    os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
-                elif nvidia == 'n':
-                    os.system('sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release')
-                    os.system('sudo dnf install intel-media-driver libva-utils')
-                    os.system('sudo dnf groupinstall "Development Tools" && sudo dnf install gtk3-devel')
-                    os.system('sudo dnf install ssh cmake gdb tree net-tools lshw htop vim calc traceroute tcpdump nmap gnome-tweaks')
-                    #os.system('git clone https://github.com/horst3180/arc-theme --depth 1')
-                    #os.system('cd arc-theme && ./autogen.sh --prefix=/usr && sudo make install && cd ..')
-                    #os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
-                    #os.system('gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/')
-                    os.system('sudo dnf install flatpak')
-                    os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
-                    os.system('flatpak install zoom discord chrome spotify signal ')
+                elif wallpapers == 'n':
+                    os.system('sudo apt install --no-upgrade git')
+                    os.system('git clone https://github.com/kylecartier/python-programs.git')
+                    os.system('sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx git net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  ')
+                    os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                    os.system('gsettings set org.cinnamon.desktop.interface gtk-theme "Arc-Dark"')
+                    os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
+                    os.system('flatpak install zoom discord chrome')
+                    os.system('curl -sS https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/spotify.gpg')
+                    os.system('echo "deb https://repository.spotify.com stable non-free" | sudo tee /etc/apt/sources.list.d/spotify.list')
+                    os.system('sudo apt-get update && sudo apt-get install spotify-client')
+                    os.system('curl https://updates.signal.org/desktop/apt/keys.asc | gpg --dearmor > signal-desktop-keyring.gpg')
+                    os.system('cat signal-desktop-keyring.gpg | sudo tee /usr/share/keyrings/signal-desktop-keyring.gpg > /dev/null')
+                    os.system('curl -o signal-desktop.sources https://updates.signal.org/static/desktop/apt/signal-desktop.sources')
+                    os.system('cat signal-desktop.sources | sudo tee /etc/apt/sources.list.d/signal-desktop.sources > /dev/null')
+                    os.system('sudo apt update && sudo apt install signal-desktop')
+                    os.system('sudo cp ~/Downloads/signal-desktop-keyring.gpg /usr/share/keyrings/')
+                    os.system('rm ~/Downloads/signal-desktop-keyring.gpg')
+                    os.system('rm ~/Downloads/signal-desktop.sources')
                     os.system('git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git')
                     os.system('cd Tela-circle-icon-theme && ./install.sh -a')
                     os.system('rm -rf Tela-circle-icon-theme/')
-                    os.system('gsettings set org.gnome.desktop.interface icon-theme "Tela-circle-nord-dark"')
+                    os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
                     os.system('git clone https://github.com/geany/geany-themes.git')
                     os.system('cd geany-themes && ./install.sh')
                     os.system('rm -rf geany-themes/')
                     os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
-                    os.system('sudo dnf install timeshift geany vlc ghc gparted ')
+                    os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
                     os.system('sudo updatedb')
                     os.system('sudo shutdown -r 1')
                 else:
@@ -2766,110 +2632,315 @@ elif category == '4':
             else:
                 exit(0)
 
-    # Ubuntu script (Install virtualbox, vscode, veracrypt, and ventoy manually)
-    
-    elif run_script == '4':
-        os.system('sudo apt update && sudo apt upgrade')
-        os.system('sudo apt autoremove')
-        os.system('sudo apt install ubuntu-restricted-extras')
-        clear_cache = input('Do you want to clear package cache?: ')
-        clear_disk_space = input('Do you need to clean up disk space?: ')
-        next_dns = input('Do you want to install / configure / remove NextDNS?: ')
-        ms_fonts = input('Do you want to install Microsoft fonts?: ')
-        virtualbox = input('Do you have VirtualBox downloaded?: ')
-        vscode = input('Do you have VSCode downloaded?: ')
-        veracrypt = input('Do you have VeraCrypt downloaded?: ')
-        post_install = input('Do you want to run my post installation script?: ')
-        if clear_cache == 'y':
-            os.system('sudo apt autoclean')
-        if clear_disk_space == 'y':
-            os.system('sudo apt clean')
-        if next_dns == 'y':
-            os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
-        if ms_fonts == 'y':
-            os.system('sudo apt install ttf-mscorefonts-installer')
-        if virtualbox == 'y':
-            os.system('sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers $USER')
-        if vscode == 'y':
-            os.system('sudo apt install ./vscode*.deb')
-        if veracrypt == 'y':
-            os.system('sudo apt install ./veracrypt*.deb')
-        if post_install == 'y':
-            wallpapers = input('Do you want my wallpapers?: ')
-            if wallpapers == 'y':
-                os.system('sudo apt install --no-upgrade git')
-                os.system('git clone https://github.com/kylecartier/python-programs.git')
-                os.system('cd python-programs/tools/dotfiles/ && mv wallpapers "desktop-walls" && mv "desktop-walls" ~/Pictures/ && cd ../../.. && rm ~/Pictures/"desktop-walls"/README.md')
-                os.system('gsettings set org.gnome.desktop.background picture-uri "file://$HOME/Pictures/desktop-walls/warm-trees.jpg"')
-                os.system('sudo cp -r ~/Pictures/"desktop-walls"/ /usr/share/backgrounds/')
-                os.system('sudo apt install --no-upgrade ssh cmake gdb timeshift gnome-tweaks brasero geany geany-plugins plocate gparted tree build-essential steam-installer numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc flatpak  ')
-                os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
-                os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
-                os.system('flatpak install zoom discord chrome')
-                os.system('curl -sS https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/spotify.gpg')
-                os.system('echo "deb https://repository.spotify.com stable non-free" | sudo tee /etc/apt/sources.list.d/spotify.list')
-                os.system('sudo apt-get update && sudo apt-get install spotify-client')
-                os.system('curl https://updates.signal.org/desktop/apt/keys.asc | gpg --dearmor > signal-desktop-keyring.gpg')
-                os.system('cat signal-desktop-keyring.gpg | sudo tee /usr/share/keyrings/signal-desktop-keyring.gpg > /dev/null')
-                os.system('curl -o signal-desktop.sources https://updates.signal.org/static/desktop/apt/signal-desktop.sources')
-                os.system('cat signal-desktop.sources | sudo tee /etc/apt/sources.list.d/signal-desktop.sources > /dev/null')
-                os.system('sudo apt update && sudo apt install signal-desktop')
-                os.system('sudo cp ~/Downloads/signal-desktop-keyring.gpg /usr/share/keyrings/')
-                os.system('rm ~/Downloads/signal-desktop-keyring.gpg')
-                os.system('rm ~/Downloads/signal-desktop.sources')
-                os.system('git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git')
-                os.system('cd Tela-circle-icon-theme && ./install.sh -a')
-                os.system('rm -rf Tela-circle-icon-theme/')
-                os.system('gsettings set org.gnome.desktop.interface icon-theme "Tela-circle-nord-dark"')
-                os.system('git clone https://github.com/geany/geany-themes.git')
-                os.system('cd geany-themes && ./install.sh')
-                os.system('rm -rf geany-themes/')
-                os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
-                os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
-                os.system('sudo updatedb')
-                os.system('sudo shutdown -r 1')
-            elif wallpapers == 'n':
-                os.system('sudo apt install --no-upgrade git')
-                os.system('git clone https://github.com/kylecartier/python-programs.git')
-                os.system('sudo apt install --no-upgrade ssh cmake gdb timeshift gnome-tweaks brasero geany geany-plugins plocate gparted tree build-essential steam-installer numlockx git net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc flatpak  ')
-                os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
-                os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
-                os.system('flatpak install zoom discord chrome')
-                os.system('curl -sS https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/spotify.gpg')
-                os.system('echo "deb https://repository.spotify.com stable non-free" | sudo tee /etc/apt/sources.list.d/spotify.list')
-                os.system('sudo apt-get update && sudo apt-get install spotify-client')
-                os.system('curl https://updates.signal.org/desktop/apt/keys.asc | gpg --dearmor > signal-desktop-keyring.gpg')
-                os.system('cat signal-desktop-keyring.gpg | sudo tee /usr/share/keyrings/signal-desktop-keyring.gpg > /dev/null')
-                os.system('curl -o signal-desktop.sources https://updates.signal.org/static/desktop/apt/signal-desktop.sources')
-                os.system('cat signal-desktop.sources | sudo tee /etc/apt/sources.list.d/signal-desktop.sources > /dev/null')
-                os.system('sudo apt update && sudo apt install signal-desktop')
-                os.system('sudo cp ~/Downloads/signal-desktop-keyring.gpg /usr/share/keyrings/')
-                os.system('rm ~/Downloads/signal-desktop-keyring.gpg')
-                os.system('rm ~/Downloads/signal-desktop.sources')
-                os.system('git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git')
-                os.system('cd Tela-circle-icon-theme && ./install.sh -a')
-                os.system('rm -rf Tela-circle-icon-theme/')
-                os.system('gsettings set org.gnome.desktop.interface icon-theme "Tela-circle-nord-dark"')
-                os.system('git clone https://github.com/geany/geany-themes.git')
-                os.system('cd geany-themes && ./install.sh')
-                os.system('rm -rf geany-themes/')
-                os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
-                os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
-                os.system('sudo updatedb')
-                os.system('sudo shutdown -r 1')
-            else:
-                exit(0)
-        else:
-            exit(0)
-    
+        # Rocky Linux 9 script (Choose Workstation and choose GNOME Applications, Graphical Administration Tools, Security Tools, and System Tools during installation) 
+        # Install libreoffice (run sudo rpm -ih *.rpm in RPMS directory), steam, veracrypt, virtualbox, vscode, and ventoy manually
+
+        elif run_script == '5':
+            os.system('sudo dnf update && sudo dnf autoremove')
+            clear_cache = input('Do you want to clear package cache?: ')
+            next_dns = input('Do you want to install / configure / remove NextDNS?: ')
+            libreoffice = input('Do you have LibreOffice downloaded?: ')
+            virtualbox = input('Do you have VirtualBox installed?: ')
+            vscode = input('Do you have VSCode downloaded?: ')
+            veracrypt = input('Do you have VeraCrypt downloaded?: ')
+            post_install = input('Do you want to run my post installation script?: ')
+            if clear_cache == 'y':
+                os.system('sudo dnf clean all')
+            if next_dns == 'y':
+                os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
+            if libreoffice == 'y':
+                os.system('ls LibreOffice*tar.gz')
+                version = input('What version are you installing?: ')
+                if version != '':
+                    os.system('tar -xvf LibreOffice_' + version + '_Linux_x86-64_rpm.tar.gz && cd LibreOffice_' + version + '_Linux_x86-64_rpm/RPMS && sudo rpm -ih *.rpm && cd ../.. && rm -rf LibreOffice_' + version + '_Linux_x86-64_rpm/ && rm LibreOffice_' + version + '_Linux_x86-64_rpm.tar.gz')
+                else:
+                    exit(0)
+            if virtualbox == 'y':
+                os.system('sudo dnf install ./virtualbox*.rpm && sudo usermod -aG vboxusers $USER')
+            if vscode == 'y':
+                os.system('sudo dnf install ./vscode*.rpm')
+            if veracrypt == 'y':
+                os.system('sudo dnf install ./veracrypt*.rpm')
+            if post_install == 'y':
+                wallpapers = input('Do you want my wallpapers?: ')
+                if wallpapers == 'y':
+                    os.system('sudo dnf install git')
+                    os.system('git clone https://github.com/kylecartier/python-programs.git')
+                    os.system('cd python-programs/tools/dotfiles/ && mv wallpapers "desktop-walls" && mv "desktop-walls" ~/Pictures/ && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/Pictures/"desktop-walls"/README.md')
+                    os.system('gsettings set org.gnome.desktop.background picture-uri "file://$HOME/Pictures/desktop-walls/warm-trees.jpg"')
+                    os.system('sudo cp -r ~/Pictures/"desktop-walls"/ /usr/share/backgrounds/')
+                    nvidia = input('Do you have a nvidia card?: ')
+                    if nvidia == 'y':
+                        os.system('sudo dnf install kernel-devel-matched kernel-headers')
+                        os.system('sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release')
+                        os.system('sudo dnf config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel9/x86_64/cuda-rhel9.repo')
+                        os.system('sudo dnf module enable nvidia-driver:open-dkms')
+                        os.system('sudo dnf install nvidia-open')
+                        os.system('sudo dnf groupinstall "Development Tools" && sudo dnf install gtk3-devel')
+                        os.system('sudo dnf install ssh cmake gdb tree net-tools lshw htop vim calc traceroute tcpdump nmap gnome-tweaks')
+                        #os.system('git clone https://github.com/horst3180/arc-theme --depth 1')
+                        #os.system('cd arc-theme && ./autogen.sh --prefix=/usr && sudo make install && cd ..')
+                        #os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                        #os.system('gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/')
+                        os.system('sudo dnf install flatpak')
+                        os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
+                        os.system('flatpak install zoom discord chrome spotify signal ')
+                        os.system('git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git')
+                        os.system('cd Tela-circle-icon-theme && ./install.sh -a')
+                        os.system('rm -rf Tela-circle-icon-theme/')
+                        os.system('gsettings set org.gnome.desktop.interface icon-theme "Tela-circle-nord-dark"')
+                        os.system('git clone https://github.com/geany/geany-themes.git')
+                        os.system('cd geany-themes && ./install.sh')
+                        os.system('rm -rf geany-themes/')
+                        os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
+                        os.system('sudo dnf install timeshift geany vlc ghc gparted')
+                        os.system('sudo updatedb')
+                        os.system('sudo shutdown -r 1')
+                    elif nvidia == 'n':
+                        os.system('sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release')
+                        os.system('sudo dnf install intel-media-driver libva-utils')
+                        os.system('sudo dnf groupinstall "Development Tools" && sudo dnf install gtk3-devel')
+                        os.system('sudo dnf install ssh cmake gdb tree net-tools lshw htop vim calc traceroute tcpdump nmap gnome-tweaks')
+                        #os.system('git clone https://github.com/horst3180/arc-theme --depth 1')
+                        #os.system('cd arc-theme && ./autogen.sh --prefix=/usr && sudo make install && cd ..')
+                        #os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                        #os.system('gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/')
+                        os.system('sudo dnf install flatpak')
+                        os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
+                        os.system('flatpak install zoom discord chrome spotify signal ')
+                        os.system('git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git')
+                        os.system('cd Tela-circle-icon-theme && ./install.sh -a')
+                        os.system('rm -rf Tela-circle-icon-theme/')
+                        os.system('gsettings set org.gnome.desktop.interface icon-theme "Tela-circle-nord-dark"')
+                        os.system('git clone https://github.com/geany/geany-themes.git')
+                        os.system('cd geany-themes && ./install.sh')
+                        os.system('rm -rf geany-themes/')
+                        os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
+                        os.system('sudo dnf install timeshift geany vlc ghc gparted ')
+                        os.system('sudo updatedb')
+                        os.system('sudo shutdown -r 1')
+                    else:
+                        exit(0)
+                elif wallpapers == 'n':
+                    os.system('sudo dnf install git')
+                    #os.system('git clone https://github.com/kylecartier/python-programs.git')
+                    nvidia = input('Do you have a nvidia card?: ')
+                    if nvidia == 'y':
+                        os.system('sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release')
+                        os.system('sudo dnf install kernel-devel-matched kernel-headers')
+                        os.system('sudo dnf config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel9/x86_64/cuda-rhel9.repo')
+                        os.system('sudo dnf module enable nvidia-driver:open-dkms')
+                        os.system('sudo dnf install nvidia-open')
+                        os.system('sudo dnf groupinstall "Development Tools" && sudo dnf install gtk3-devel')
+                        os.system('sudo dnf install ssh cmake gdb tree net-tools lshw htop vim calc traceroute tcpdump nmap gnome-tweaks')
+                        #os.system('git clone https://github.com/horst3180/arc-theme --depth 1')
+                        #os.system('cd arc-theme && ./autogen.sh --prefix=/usr && sudo make install && cd ..')
+                        #os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                        #os.system('gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/')
+                        os.system('sudo dnf install flatpak')
+                        os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
+                        os.system('flatpak install zoom discord chrome spotify signal ')
+                        os.system('git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git')
+                        os.system('cd Tela-circle-icon-theme && ./install.sh -a')
+                        os.system('rm -rf Tela-circle-icon-theme/')
+                        os.system('gsettings set org.gnome.desktop.interface icon-theme "Tela-circle-nord-dark"')
+                        os.system('git clone https://github.com/geany/geany-themes.git')
+                        os.system('cd geany-themes && ./install.sh')
+                        os.system('rm -rf geany-themes/')
+                        os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
+                        os.system('sudo dnf install timeshift geany vlc ghc gparted ')
+                        os.system('sudo updatedb')
+                        os.system('sudo shutdown -r 1')
+                    elif nvidia == 'n':
+                        os.system('sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release')
+                        os.system('sudo dnf install intel-media-driver libva-utils')
+                        os.system('sudo dnf groupinstall "Development Tools" && sudo dnf install gtk3-devel')
+                        os.system('sudo dnf install ssh cmake gdb tree net-tools lshw htop vim calc traceroute tcpdump nmap gnome-tweaks')
+                        #os.system('git clone https://github.com/horst3180/arc-theme --depth 1')
+                        #os.system('cd arc-theme && ./autogen.sh --prefix=/usr && sudo make install && cd ..')
+                        #os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                        #os.system('gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/')
+                        os.system('sudo dnf install flatpak')
+                        os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
+                        os.system('flatpak install zoom discord chrome spotify signal ')
+                        os.system('git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git')
+                        os.system('cd Tela-circle-icon-theme && ./install.sh -a')
+                        os.system('rm -rf Tela-circle-icon-theme/')
+                        os.system('gsettings set org.gnome.desktop.interface icon-theme "Tela-circle-nord-dark"')
+                        os.system('git clone https://github.com/geany/geany-themes.git')
+                        os.system('cd geany-themes && ./install.sh')
+                        os.system('rm -rf geany-themes/')
+                        os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
+                        os.system('sudo dnf install timeshift geany vlc ghc gparted ')
+                        os.system('sudo updatedb')
+                        os.system('sudo shutdown -r 1')
+                    else:
+                        exit(0)
+                else:
+                    exit(0)
+
+        # Ubuntu script (Install virtualbox, vscode, veracrypt, and ventoy manually)
         
+        elif run_script == '6':
+            os.system('sudo apt update && sudo apt upgrade')
+            os.system('sudo apt autoremove')
+            os.system('sudo apt install ubuntu-restricted-extras')
+            clear_cache = input('Do you want to clear package cache?: ')
+            clear_disk_space = input('Do you need to clean up disk space?: ')
+            next_dns = input('Do you want to install / configure / remove NextDNS?: ')
+            ms_fonts = input('Do you want to install Microsoft fonts?: ')
+            virtualbox = input('Do you have VirtualBox downloaded?: ')
+            vscode = input('Do you have VSCode downloaded?: ')
+            veracrypt = input('Do you have VeraCrypt downloaded?: ')
+            post_install = input('Do you want to run my post installation script?: ')
+            if clear_cache == 'y':
+                os.system('sudo apt autoclean')
+            if clear_disk_space == 'y':
+                os.system('sudo apt clean')
+            if next_dns == 'y':
+                os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
+            if ms_fonts == 'y':
+                os.system('sudo apt install ttf-mscorefonts-installer')
+            if virtualbox == 'y':
+                os.system('sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers $USER')
+            if vscode == 'y':
+                os.system('sudo apt install ./vscode*.deb')
+            if veracrypt == 'y':
+                os.system('sudo apt install ./veracrypt*.deb')
+            if post_install == 'y':
+                wallpapers = input('Do you want my wallpapers?: ')
+                if wallpapers == 'y':
+                    os.system('sudo apt install --no-upgrade git')
+                    os.system('git clone https://github.com/kylecartier/python-programs.git')
+                    os.system('cd python-programs/tools/dotfiles/ && mv wallpapers "desktop-walls" && mv "desktop-walls" ~/Pictures/ && cd ../../.. && rm ~/Pictures/"desktop-walls"/README.md')
+                    os.system('gsettings set org.gnome.desktop.background picture-uri "file://$HOME/Pictures/desktop-walls/warm-trees.jpg"')
+                    os.system('sudo cp -r ~/Pictures/"desktop-walls"/ /usr/share/backgrounds/')
+                    os.system('sudo apt install --no-upgrade ssh cmake gdb timeshift gnome-tweaks brasero geany geany-plugins plocate gparted tree build-essential steam-installer numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc flatpak  ')
+                    os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                    os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
+                    os.system('flatpak install zoom discord chrome')
+                    os.system('curl -sS https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/spotify.gpg')
+                    os.system('echo "deb https://repository.spotify.com stable non-free" | sudo tee /etc/apt/sources.list.d/spotify.list')
+                    os.system('sudo apt-get update && sudo apt-get install spotify-client')
+                    os.system('curl https://updates.signal.org/desktop/apt/keys.asc | gpg --dearmor > signal-desktop-keyring.gpg')
+                    os.system('cat signal-desktop-keyring.gpg | sudo tee /usr/share/keyrings/signal-desktop-keyring.gpg > /dev/null')
+                    os.system('curl -o signal-desktop.sources https://updates.signal.org/static/desktop/apt/signal-desktop.sources')
+                    os.system('cat signal-desktop.sources | sudo tee /etc/apt/sources.list.d/signal-desktop.sources > /dev/null')
+                    os.system('sudo apt update && sudo apt install signal-desktop')
+                    os.system('sudo cp ~/Downloads/signal-desktop-keyring.gpg /usr/share/keyrings/')
+                    os.system('rm ~/Downloads/signal-desktop-keyring.gpg')
+                    os.system('rm ~/Downloads/signal-desktop.sources')
+                    os.system('git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git')
+                    os.system('cd Tela-circle-icon-theme && ./install.sh -a')
+                    os.system('rm -rf Tela-circle-icon-theme/')
+                    os.system('gsettings set org.gnome.desktop.interface icon-theme "Tela-circle-nord-dark"')
+                    os.system('git clone https://github.com/geany/geany-themes.git')
+                    os.system('cd geany-themes && ./install.sh')
+                    os.system('rm -rf geany-themes/')
+                    os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
+                    os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
+                    os.system('sudo updatedb')
+                    os.system('sudo shutdown -r 1')
+                elif wallpapers == 'n':
+                    os.system('sudo apt install --no-upgrade git')
+                    os.system('git clone https://github.com/kylecartier/python-programs.git')
+                    os.system('sudo apt install --no-upgrade ssh cmake gdb timeshift gnome-tweaks brasero geany geany-plugins plocate gparted tree build-essential steam-installer numlockx git net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc flatpak  ')
+                    os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                    os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
+                    os.system('flatpak install zoom discord chrome')
+                    os.system('curl -sS https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/spotify.gpg')
+                    os.system('echo "deb https://repository.spotify.com stable non-free" | sudo tee /etc/apt/sources.list.d/spotify.list')
+                    os.system('sudo apt-get update && sudo apt-get install spotify-client')
+                    os.system('curl https://updates.signal.org/desktop/apt/keys.asc | gpg --dearmor > signal-desktop-keyring.gpg')
+                    os.system('cat signal-desktop-keyring.gpg | sudo tee /usr/share/keyrings/signal-desktop-keyring.gpg > /dev/null')
+                    os.system('curl -o signal-desktop.sources https://updates.signal.org/static/desktop/apt/signal-desktop.sources')
+                    os.system('cat signal-desktop.sources | sudo tee /etc/apt/sources.list.d/signal-desktop.sources > /dev/null')
+                    os.system('sudo apt update && sudo apt install signal-desktop')
+                    os.system('sudo cp ~/Downloads/signal-desktop-keyring.gpg /usr/share/keyrings/')
+                    os.system('rm ~/Downloads/signal-desktop-keyring.gpg')
+                    os.system('rm ~/Downloads/signal-desktop.sources')
+                    os.system('git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git')
+                    os.system('cd Tela-circle-icon-theme && ./install.sh -a')
+                    os.system('rm -rf Tela-circle-icon-theme/')
+                    os.system('gsettings set org.gnome.desktop.interface icon-theme "Tela-circle-nord-dark"')
+                    os.system('git clone https://github.com/geany/geany-themes.git')
+                    os.system('cd geany-themes && ./install.sh')
+                    os.system('rm -rf geany-themes/')
+                    os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
+                    os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
+                    os.system('sudo updatedb')
+                    os.system('sudo shutdown -r 1')
+                else:
+                    exit(0)
+            else:
+                exit(0)
+        else:
+            exit(0)
 
+    elif run_script_and_config == "2":
+        print('\nwindow manager configs')
+        print('-------------------------------------')
+        print('1. Qtile')
+        print('2. XMonad')
 
+        window_manager = input('\nChoose an option: ')
 
+        if window_manager == '1':
+            print('\nwindow manager configs') 
+            print('\nDistributions')
+            print('-------------------------------------')
+            print('1. Debian')
+            print('2. EndeavourOS')
+            print('3. Fedora')
+            print('4. Linux Mint')
 
+            distribution = input ('\nChoose an option: ')
 
+            if distribution == '1':
+                os.system('sudo apt update && sudo apt autoremove')
 
+            elif distribution == '2':
+                os.system('sudo pacman -Syu && yay -Sua')
+                os.system('yay -Yc --noconfirm')
 
+            elif distribution == '3':
+                os.system('sudo dnf update && sudo dnf autoremove')
+
+            elif distribution == '4':
+                os.system('sudo apt update && sudo apt autoremove')
+
+            else:
+                exit(0)
+
+        elif window_manager == '1':
+            print('\nwindow manager configs') 
+            print('\nDistributions')
+            print('-------------------------------------')
+            print('1. Debian')
+            print('2. EndeavourOS')
+            print('3. Fedora')
+            print('4. Linux Mint')
+
+            distribution = input ('\nChoose an option: ')
+
+            if distribution == '1':
+                os.system('sudo apt update && sudo apt autoremove')
+
+            elif distribution == '2':
+                os.system('sudo pacman -Syu && yay -Sua')
+                os.system('yay -Yc --noconfirm')
+
+            elif distribution == '3':
+                os.system('sudo dnf update && sudo dnf autoremove')
+
+            elif distribution == '4':
+                os.system('sudo apt update && sudo apt autoremove')
+
+            else:
+                exit(0)
+
+        else:
+            exit(0)
 
     else:
         exit(0)
@@ -2893,7 +2964,7 @@ elif category == '5':
         
         if defensive_tool == '1':
         
-            print('\nfirewalls')
+            print('\nFirewalls')
             print('-------------------------------------')
             print('1. firewalld')
             print('2.   ')
