@@ -72,7 +72,10 @@ if category == '1':
 
     elif admin_tool == '2':
         echo_command = input('Enter echo command: ')
-        os.system('echo ' + echo_command)
+        if echo_command != '':
+            os.system('echo ' + echo_command)
+        else:
+            exit(0)
          
     elif admin_tool == '3':
         flag = input('Enter free flag: ')
@@ -202,9 +205,9 @@ if category == '1':
             elif lshw_option == '2':
                 flag = input('Enter lshw flag: ')
                 if flag != '':
-                    os.system('lshw' + ' ' + flag)
+                    os.system('sudo lshw' + ' ' + flag)
                 else:
-                    os.system('lshw')
+                    os.system('sudo lshw')
     
             elif lshw_option == '3':
                 print('\nPackage Managers')
@@ -899,8 +902,6 @@ if category == '1':
 
         else:
             exit(0)
-
-
                 
     elif admin_tool == '11':
         os.system('pwd')
@@ -918,6 +919,8 @@ if category == '1':
                 if minutes != '':
                     if ':' not in minutes:
                         os.system('sudo shutdown -r ' + minutes)
+                    elif ':' in minutes:
+                        print('Minutes is not in the correct format.')
                     else:
                         exit(0)
                 else:
@@ -928,6 +931,8 @@ if category == '1':
                 if time != '':
                     if ':' in time:
                         os.system('sudo shutdown -r ' + time)
+                    elif ':' in time:
+                        print('Time is not in the correct format.')
                     else:
                         exit(0)
                 else:
@@ -949,6 +954,8 @@ if category == '1':
                 if minutes != '':
                     if ':' not in minutes:
                         os.system('sudo shutdown -h ' + minutes)
+                    elif ':' in minutes:
+                        print('Minutes is not in the correct format.')
                     else:
                         exit(0)
                 else:
@@ -959,6 +966,8 @@ if category == '1':
                 if time != '':
                     if ':' in time:
                         os.system('sudo shutdown -h ' + time)
+                    elif ':' in time:
+                        print('Time is not in the correct format.')
                     else:
                         exit(0)
                 else:
@@ -1075,7 +1084,7 @@ if category == '1':
                 else:
                     exit(0)
             if service == 'n':        
-                os.system('sudo systemctl --full')
+                os.system('sudo systemctl --full | cat -n | less')
             else:
                 exit(0)
 
@@ -1605,10 +1614,12 @@ if category == '1':
 
 
             timezone = input('Enter timezone: ')
-            if timezone in timezones:
-                os.system('sudo timedatectl set-timezone ' + timezone)
-            else:
+            if timezone in timezones and timezone != '':
+                os.system('sudo timedatectl set-timezone ' + timezone + ' && echo ' + timezone + ' is now your new timezone!')
+            elif timezone not in timezones and timezone != '':
                 os.system('timedatectl')
+            else:
+                exit(0)
         else: 
             exit(0)
         
@@ -1645,31 +1656,39 @@ if category == '1':
 
         if user_command == '1':
             user = input('Enter user: ')
-            if user != 'root':
+            if user != '' and user != 'root':
                 os.system('passwd ' + user)
+            elif user != '' and user == 'root':
+                os.system('passwd')
             else:
-                os.system('passwd root')
+                exit(0)
 
         elif user_command == '2':
             user = input('Enter user: ')
-            if user != 'root':
+            if user != '' and user != 'root':
                 os.system('sudo usermod -L ' + user)
-            else:
+            elif user != '' and user != 'root':
                 os.system('sudo usermod -L root')
+            else:
+                exit(0)
 
         elif user_command == '3':
             user = input('Enter user: ')
-            if user != 'root':
+            if user != '' and user != 'root':
                 os.system('su ' + user)
-            else:
+            elif user != '' and user == 'root':
                 os.system('su')
+            else:
+                exit(0)
 
         elif user_command == '4':
             user = input('Enter user: ')
-            if user != 'root':
+            if user != '' and user != 'root':
                 os.system('sudo usermod -U ' + user)
-            else:
+            elif user != '' and user == 'root':
                 os.system('sudo usermod -U root')
+            else:
+                exit(0)
 
         else:
             exit(0)
