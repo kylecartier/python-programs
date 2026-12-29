@@ -1,35 +1,33 @@
-def main():
     
-    # Prompt user for password 
-    
-    password = input("Enter the password: ")
 
-    # Length of password
+# Prompt user for password 
     
-    length = len(password)
+password = input("Enter the password: ")
 
-    # If Else Statement
+# Length of password
     
-    if length <= 1:
-        print("Make a password....")
-        password = input("Set a password: ")
-        print(password)
-    if length in range (2, 4):
-        print("Very weak!")
-        new_password = input("Set new a password: ")
-        print(new_password)
-    if length in range (4, 8):
-        print("Weak")
-        new_password = input("Set a new password: ")
-        print(new_password)
-    if length in range (8, 13):
-        print("Decent")
-    if length >= 15:
-        print("Very good!")
-    else:
-        print("Have a good day!")
+length = len(password)
 
-main()
+# If Else Statement
+    
+if length <= 1:
+    print("Make a password....")
+    password = input("Set a password: ")
+    print(password)
+elif length in range (2, 4):
+    print("Very weak!")
+    new_password = input("Set new a password: ")
+    print(new_password)
+elif length in range (4, 8):
+    print("Weak")
+    new_password = input("Set a new password: ")
+    print(new_password)
+elif length in range (8, 13):
+    print("Decent")
+elif length >= 15:
+    print("Very good!")
+else:
+    print("Have a good day!")
 
 # End of Code    
 
