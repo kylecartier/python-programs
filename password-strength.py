@@ -27,7 +27,7 @@ elif length in range (8, 13):
 elif length >= 15:
     print("Very good!")
 else:
-    print("Have a good day!")
+    exit(0)
 
 # End of Code    
 
