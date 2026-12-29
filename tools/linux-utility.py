@@ -1667,7 +1667,7 @@ if category == '1':
             user = input('Enter user: ')
             if user != '' and user != 'root':
                 os.system('sudo usermod -L ' + user)
-            elif user != '' and user != 'root':
+            elif user != '' and user == 'root':
                 os.system('sudo usermod -L root')
             else:
                 exit(0)
