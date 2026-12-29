@@ -2501,7 +2501,7 @@ elif category == '4':
 
         # Debian script
 
-        if run_script == "2":
+        elif run_script == "2":
             os.system('sudo apt update && sudo apt upgrade')
             os.system('sudo apt autoremove')
 
@@ -2991,7 +2991,7 @@ elif category == '4':
                 os.system('yay -Yc --noconfirm')
 
 
-            if distribution == '2':
+            elif distribution == '2':
                 os.system('sudo apt update && sudo apt autoremove')
 
 
@@ -3032,7 +3032,7 @@ elif category == '4':
                     os.system('yay -Yc --noconfirm')
 
         
-                if distribution == '2':
+                elif distribution == '2':
                     os.system('sudo apt update && sudo apt autoremove')
 
         
@@ -3157,9 +3157,7 @@ elif category == '5':
                 else:
                     exit(0)
 
-
-
-
+            # elif firewall_option == "2"
 
 
 
@@ -3543,6 +3541,9 @@ elif category == '6':
             else:
                 exit(0)
 
+        else:
+            exit(0)
+
 # Need some help?
             
 elif category == '0':
@@ -3555,11 +3556,6 @@ elif category == '0':
 
     else:
         print(command + ' not found in command list')
-        exit(0)
-
-    exit_string = []
-
-    if category not in exit_string:
         exit(0)
 
 else:
