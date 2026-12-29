@@ -2767,10 +2767,10 @@ elif category == '4':
                         os.system('sudo dnf install nvidia-open')
                         os.system('sudo dnf groupinstall "Development Tools" && sudo dnf install gtk3-devel')
                         os.system('sudo dnf install ssh cmake gdb tree net-tools lshw htop vim calc traceroute tcpdump nmap gnome-tweaks')
-                        #os.system('git clone https://github.com/horst3180/arc-theme --depth 1')
-                        #os.system('cd arc-theme && ./autogen.sh --prefix=/usr && sudo make install && cd ..')
-                        #os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
-                        #os.system('gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/')
+                        # os.system('git clone https://github.com/horst3180/arc-theme --depth 1')
+                        # os.system('cd arc-theme && ./autogen.sh --prefix=/usr && sudo make install && cd ..')
+                        # os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                        # os.system('gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/')
                         os.system('sudo dnf install flatpak')
                         os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
                         os.system('flatpak install zoom discord chrome spotify signal ')
@@ -2790,10 +2790,10 @@ elif category == '4':
                         os.system('sudo dnf install intel-media-driver libva-utils')
                         os.system('sudo dnf groupinstall "Development Tools" && sudo dnf install gtk3-devel')
                         os.system('sudo dnf install ssh cmake gdb tree net-tools lshw htop vim calc traceroute tcpdump nmap gnome-tweaks')
-                        #os.system('git clone https://github.com/horst3180/arc-theme --depth 1')
-                        #os.system('cd arc-theme && ./autogen.sh --prefix=/usr && sudo make install && cd ..')
-                        #os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
-                        #os.system('gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/')
+                        # os.system('git clone https://github.com/horst3180/arc-theme --depth 1')
+                        # os.system('cd arc-theme && ./autogen.sh --prefix=/usr && sudo make install && cd ..')
+                        # os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                        # os.system('gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/')
                         os.system('sudo dnf install flatpak')
                         os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
                         os.system('flatpak install zoom discord chrome spotify signal ')
@@ -2812,7 +2812,7 @@ elif category == '4':
                         exit(0)
                 elif wallpapers == 'n':
                     os.system('sudo dnf install git')
-                    #os.system('git clone https://github.com/kylecartier/python-programs.git')
+                    # os.system('git clone https://github.com/kylecartier/python-programs.git')
                     nvidia = input('Do you have a nvidia card?: ')
                     if nvidia == 'y':
                         os.system('sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release')
@@ -2822,10 +2822,10 @@ elif category == '4':
                         os.system('sudo dnf install nvidia-open')
                         os.system('sudo dnf groupinstall "Development Tools" && sudo dnf install gtk3-devel')
                         os.system('sudo dnf install ssh cmake gdb tree net-tools lshw htop vim calc traceroute tcpdump nmap gnome-tweaks')
-                        #os.system('git clone https://github.com/horst3180/arc-theme --depth 1')
-                        #os.system('cd arc-theme && ./autogen.sh --prefix=/usr && sudo make install && cd ..')
-                        #os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
-                        #os.system('gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/')
+                        # os.system('git clone https://github.com/horst3180/arc-theme --depth 1')
+                        # os.system('cd arc-theme && ./autogen.sh --prefix=/usr && sudo make install && cd ..')
+                        # os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                        # os.system('gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/')
                         os.system('sudo dnf install flatpak')
                         os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
                         os.system('flatpak install zoom discord chrome spotify signal ')
@@ -2845,10 +2845,10 @@ elif category == '4':
                         os.system('sudo dnf install intel-media-driver libva-utils')
                         os.system('sudo dnf groupinstall "Development Tools" && sudo dnf install gtk3-devel')
                         os.system('sudo dnf install ssh cmake gdb tree net-tools lshw htop vim calc traceroute tcpdump nmap gnome-tweaks')
-                        #os.system('git clone https://github.com/horst3180/arc-theme --depth 1')
-                        #os.system('cd arc-theme && ./autogen.sh --prefix=/usr && sudo make install && cd ..')
-                        #os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
-                        #os.system('gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/')
+                        # os.system('git clone https://github.com/horst3180/arc-theme --depth 1')
+                        # os.system('cd arc-theme && ./autogen.sh --prefix=/usr && sudo make install && cd ..')
+                        # os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                        # os.system('gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/')
                         os.system('sudo dnf install flatpak')
                         os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
                         os.system('flatpak install zoom discord chrome spotify signal ')
@@ -3120,7 +3120,7 @@ elif category == '5':
 
                 elif firewalld_option == '2':
                     print('\nOptions')
-                    print('-------------------------------------')                                       # Add this section to Python linux utility and put firewalld options in menu 
+                    print('-------------------------------------')                                       
                     print('1. check firewalld status')
                     print('2. run firewalld')
 
@@ -3313,8 +3313,7 @@ elif category == '5':
     else:
         exit(0)
 
-
-
+# Utilities
 
 elif category == '6':
     print('\nUtility Tools')
