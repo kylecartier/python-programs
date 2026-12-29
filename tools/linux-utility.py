@@ -2959,7 +2959,7 @@ elif category == '4':
             print('-------------------------------------')
             print('1. CachyOS')
             print('2. Debian')
-            print('3. EmdeavourOS')
+            print('3. EndeavourOS')
             print('4. Fedora')
             print('5. Linux Mint')
             print('6. Ubuntu')
@@ -2988,8 +2988,8 @@ elif category == '4':
                 os.system('sudo apt update && sudo apt autoremove')
 
 
-            elif distribution == '5':
-                            os.system('sudo apt update && sudo apt autoremove')
+            elif distribution == '6':
+                os.system('sudo apt update && sudo apt autoremove')
 
 
             else:
@@ -3000,7 +3000,7 @@ elif category == '4':
                 print('-------------------------------------')
                 print('1. CachyOS')
                 print('2. Debian')
-                print('3. EmdeavourOS')
+                print('3. EndeavourOS')
                 print('4. Fedora')
                 print('5. Linux Mint')
                 print('6. Ubuntu')
@@ -3029,7 +3029,7 @@ elif category == '4':
                     os.system('sudo apt update && sudo apt autoremove')
 
         
-                elif distribution == '5':
+                elif distribution == '6':
                     os.system('sudo apt update && sudo apt autoremove')
                     
         
