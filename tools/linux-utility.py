@@ -700,7 +700,7 @@ if category == '1':
                 os.system('sudo pacman -Rns $(pacman -Qtdq)')
 
             else:
-                exit*9
+                exit(0)
 
         elif maintenance_command == '10':
             os.system('cat /etc/os-release')
@@ -2445,7 +2445,7 @@ elif category == '4':
                     os.system('gsettings set org.cinnamon.desktop.background picture-uri "file://$HOME/Pictures/desktop-walls/warm-trees.jpg"')
                     os.system('sudo cp -r ~/Pictures/"desktop-walls"/ /usr/share/backgrounds/')
                     os.system('sudo usermod -L root')
-                    os.system('sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc bluez bluez-utils blueman flatpak veracrypt ')
+                    os.system('sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt ')
                     os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
                     os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
                     os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
@@ -2462,7 +2462,7 @@ elif category == '4':
                     os.system('sudo pacman -S --needed git')
                     os.system('git clone https://github.com/kylecartier/python-programs.git')
                     os.system('sudo usermod -L root')
-                    os.system('sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc bluez bluez-utils blueman flatpak veracrypt ')
+                    os.system('sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt ')
                     os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
                     os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
                     os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
@@ -2980,7 +2980,7 @@ elif category == '4':
             else:
                 exit(0)
 
-        elif window_manager == '1':
+        elif window_manager == '2':
             print('\nDistributions')
             print('-------------------------------------')
             print('1. Debian')
