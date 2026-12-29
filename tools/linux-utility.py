@@ -2406,7 +2406,7 @@ elif category == '3':
     else:
         exit(0)
 
-# Scripts
+# Scripts and Configs
 
 elif category == '4':
     print('\nScripts and Configs')
