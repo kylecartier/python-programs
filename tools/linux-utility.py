@@ -2331,7 +2331,6 @@ elif category == '3':
             else:
                 exit(0)
         
-        
         elif tcpdump_option == '2':
         
             flag = input('Enter tcpdump flag: ')
@@ -2347,8 +2346,7 @@ elif category == '3':
 
             else:
                 exit(0)
-            
-            
+              
         elif tcpdump_option == '3':
         
             print('\nPackage Managers')
@@ -2402,25 +2400,94 @@ elif category == '4':
     if run_script_and_config == "1":
         print('\nPost Installation Scripts ')
         print('-------------------------------------')
-        print("1. Debian post installation")
-        print('1. EndeavourOS post installation')
-        print("3. Fedora post installation")
-        print('4. Linux Mint post installation')
-        print('5. Rocky Linux 9 post installation')
-        print('6. Ubuntu post installation')
+        print("1. CachyOS post installation")
+        print("2. Debian post installation")
+        print('3. EndeavourOS post installation')
+        print("4. Fedora post installation")
+        print('5. Linux Mint post installation')
+        print('6. Rocky Linux 9 post installation')
+        print('7. Ubuntu post installation')
 
         run_script = input('\nChoose script to run: ')  
 
-        # Debian script
+        # CachyOS script 
 
         if run_script == "1":
+            os.system('sudo pacman -Syu && sudo pacman -S --needed yay && yay -Sua')
+            os.system('yay -Yc --noconfirm')
+            # os.system('sudo pacman -Rns $(pacman -Qtdq)')
+            clear_cache = input('Do you want to clear package cache?: ')
+            next_dns = input('Do you want to install / configure / remove NextDNS?: ')
+            ms_fonts = input('Do you want to install Microsoft fonts?: ')
+            post_install = input('Do you want to run my post installation script?: ')
+            if clear_cache == 'y':
+                print('\nPackage Cache')
+                print('-------------------------------------')
+                print('1. aur cache')
+                print('2. pacman cache')
+                package_cache = input('\nChoose an option: ')
+                if package_cache == '1':
+                    os.system('yay -Sc --aur')
+                elif package_cache == '2':
+                    os.system('sudo pacman -S --needed pacman-contrib && paccache -ruk0 && paccache -rk3')
+                else:
+                    exit(0)
+            if next_dns == 'y':
+                os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
+            if ms_fonts == 'y':
+                os.system('sudo pacman -S --needed ttf-ms-fonts')
+            if post_install == 'y':
+                wallpapers = input('Do you want my wallpapers?: ')
+                if wallpapers == 'y':
+                    os.system('sudo pacman -S --needed git')
+                    os.system('git clone https://github.com/kylecartier/python-programs.git')
+                    os.system('cd python-programs/tools/dotfiles/ && mv wallpapers "desktop-walls" && mv "desktop-walls" ~/Pictures/ && cd ../../.. && rm ~/Pictures/"desktop-walls"/README.md')
+                    os.system('gsettings set org.cinnamon.desktop.background picture-uri "file://$HOME/Pictures/desktop-walls/warm-trees.jpg"')
+                    os.system('sudo cp -r ~/Pictures/"desktop-walls"/ /usr/share/backgrounds/')
+                    os.system('sudo usermod -L root')
+                    os.system('sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc bluez bluez-utils blueman flatpak veracrypt ')
+                    os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                    os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
+                    os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
+                    os.system('yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin')
+                    os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
+                    os.system('flatpak install chrome zoom')
+                    os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
+                    os.system('sudo systemctl enable --now bluetooth')
+                    os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
+                    os.system('sudo usermod -aG vboxusers $USER')
+                    os.system('sudo updatedb')
+                    os.system('sudo shutdown -r 1')
+                elif wallpapers == 'n':
+                    os.system('sudo pacman -S --needed git')
+                    os.system('git clone https://github.com/kylecartier/python-programs.git')
+                    os.system('sudo usermod -L root')
+                    os.system('sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc bluez bluez-utils blueman flatpak veracrypt ')
+                    os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                    os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
+                    os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
+                    os.system('yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin')
+                    os.system('flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo')
+                    os.system('flatpak install chrome zoom')
+                    os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
+                    os.system('sudo systemctl enable --now bluetooth')
+                    os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
+                    os.system('sudo usermod -aG vboxusers $USER')
+                    os.system('sudo updatedb')
+                    os.system('sudo shutdown -r 1')
+                else:
+                    exit(0)
+
+        # Debian script
+
+        if run_script == "2":
             os.system('sudo apt update && sudo apt autoremove')
 
         # EndeavourOS script (Install the Faded-Dream theme from the themes section of the settings app, do so before running script and download all wallpapers)
 
-        elif run_script == '2':
+        elif run_script == '3':
             os.system('sudo pacman -Syu && yay -Sua')
-            os.system('yay -Yc')
+            os.system('yay -Yc --noconfirm')
             # os.system('sudo pacman -Rns $(pacman -Qtdq)')
             clear_cache = input('Do you want to clear package cache?: ')
             next_dns = input('Do you want to install / configure / remove NextDNS?: ')
@@ -2530,13 +2597,13 @@ elif category == '4':
 
         # Fedora script
 
-        elif run_script == "3":
+        elif run_script == "4":
             os.system("sudo dnf update && sudo dnf autoremove")
 
         # Linux Mint script (Install virtualbox, vscode, veracrypt, and ventoy manually)
         # Install the Faded-Dream theme from the themes section of the settings app (Do so before running script and download all wallpapers)
 
-        elif run_script == '4':
+        elif run_script == '5':
             os.system('sudo apt update && sudo apt upgrade')
             os.system('sudo apt autoremove')
             os.system('sudo apt install --no-upgrade mint-meta-codecs')
@@ -2635,7 +2702,7 @@ elif category == '4':
         # Rocky Linux 9 script (Choose Workstation and choose GNOME Applications, Graphical Administration Tools, Security Tools, and System Tools during installation) 
         # Install libreoffice (run sudo rpm -ih *.rpm in RPMS directory), steam, veracrypt, virtualbox, vscode, and ventoy manually
 
-        elif run_script == '5':
+        elif run_script == '6':
             os.system('sudo dnf update && sudo dnf autoremove')
             clear_cache = input('Do you want to clear package cache?: ')
             next_dns = input('Do you want to install / configure / remove NextDNS?: ')
@@ -2781,7 +2848,7 @@ elif category == '4':
 
         # Ubuntu script (Install virtualbox, vscode, veracrypt, and ventoy manually)
         
-        elif run_script == '6':
+        elif run_script == '7':
             os.system('sudo apt update && sudo apt upgrade')
             os.system('sudo apt autoremove')
             os.system('sudo apt install ubuntu-restricted-extras')
