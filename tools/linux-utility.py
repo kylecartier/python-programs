@@ -2957,54 +2957,84 @@ elif category == '4':
         if window_manager == '1': 
             print('\nDistributions')
             print('-------------------------------------')
-            print('1. Debian')
-            print('2. EndeavourOS')
-            print('3. Fedora')
-            print('4. Linux Mint')
+            print('1. CachyOS')
+            print('2. Debian')
+            print('3. EmdeavourOS')
+            print('4. Fedora')
+            print('5. Linux Mint')
+            print('6. Ubuntu')
 
             distribution = input ('\nChoose an option: ')
 
             if distribution == '1':
-                os.system('sudo apt update && sudo apt autoremove')
-
-            elif distribution == '2':
                 os.system('sudo pacman -Syu && yay -Sua')
                 os.system('yay -Yc --noconfirm')
 
+
+            if distribution == '2':
+                os.system('sudo apt update && sudo apt autoremove')
+
+
             elif distribution == '3':
-                os.system('sudo dnf update && sudo dnf autoremove')
+                os.system('sudo pacman -Syu && yay -Sua')
+                os.system('yay -Yc --noconfirm')
+
 
             elif distribution == '4':
+                os.system('sudo dnf update && sudo dnf autoremove')
+
+
+            elif distribution == '5':
                 os.system('sudo apt update && sudo apt autoremove')
+
+
+            elif distribution == '5':
+                            os.system('sudo apt update && sudo apt autoremove')
+
 
             else:
                 exit(0)
 
-        elif window_manager == '2':
-            print('\nDistributions')
-            print('-------------------------------------')
-            print('1. Debian')
-            print('2. EndeavourOS')
-            print('3. Fedora')
-            print('4. Linux Mint')
+        if window_manager == '2': 
+                print('\nDistributions')
+                print('-------------------------------------')
+                print('1. CachyOS')
+                print('2. Debian')
+                print('3. EmdeavourOS')
+                print('4. Fedora')
+                print('5. Linux Mint')
+                print('6. Ubuntu')
+        
+                distribution = input ('\nChoose an option: ')
+        
+                if distribution == '1':
+                    os.system('sudo pacman -Syu && yay -Sua')
+                    os.system('yay -Yc --noconfirm')
 
-            distribution = input ('\nChoose an option: ')
+        
+                if distribution == '2':
+                    os.system('sudo apt update && sudo apt autoremove')
 
-            if distribution == '1':
-                os.system('sudo apt update && sudo apt autoremove')
+        
+                elif distribution == '3':
+                    os.system('sudo pacman -Syu && yay -Sua')
+                    os.system('yay -Yc --noconfirm')
 
-            elif distribution == '2':
-                os.system('sudo pacman -Syu && yay -Sua')
-                os.system('yay -Yc --noconfirm')
+        
+                elif distribution == '4':
+                    os.system('sudo dnf update && sudo dnf autoremove')
 
-            elif distribution == '3':
-                os.system('sudo dnf update && sudo dnf autoremove')
+        
+                elif distribution == '5':
+                    os.system('sudo apt update && sudo apt autoremove')
 
-            elif distribution == '4':
-                os.system('sudo apt update && sudo apt autoremove')
-
-            else:
-                exit(0)
+        
+                elif distribution == '5':
+                    os.system('sudo apt update && sudo apt autoremove')
+                    
+        
+                else:
+                    exit(0)
 
         else:
             exit(0)
