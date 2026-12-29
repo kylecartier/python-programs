@@ -1769,7 +1769,7 @@ elif category == '2':
         
         elif add_or_del_files == '2':
             file = input('Enter file to modify: ')
-            if file != '':
+            if file != '' or file != ' ':
                 os.system('rm' + ' ' + file)
             else:
                 exit(0)
@@ -1795,9 +1795,9 @@ elif category == '2':
         elif add_or_del_folders == '2':
             folder = input('Enter folder to modify: ')
             empty = input('Is the folder empty?: ')
-            if folder != '' and empty == 'n':
+            if folder != '' and empty == 'no':
                 os.system('rm -rf ' + folder + '/')
-            if folder != '' and empty == 'y':
+            if folder != '' and empty == 'yes':
                 os.system('rmdir ' + folder + '/')
             else:
                 exit(0)
@@ -1821,7 +1821,7 @@ elif category == '2':
             
             if perm in permissions:
                 directory = input('Enter directory to modify: ')
-                if directory != '':
+                if directory != '' and directory != ' ':
                     os.system('chmod ' + perm + ' ' + directory)  
                 else:
                     exit(0)
@@ -1837,7 +1837,7 @@ elif category == '2':
             
             if perm in permissions:
                 file = input('Enter file to modify: ')
-                if file != '':
+                if file != '' and file != ' ':
                     os.system('chmod ' + perm + ' ' + file)    
                 else:
                     exit(0)
@@ -2502,7 +2502,8 @@ elif category == '4':
         # Debian script
 
         if run_script == "2":
-            os.system('sudo apt update && sudo apt autoremove')
+            os.system('sudo apt update && sudo apt upgrade')
+            os.system('sudo apt autoremove')
 
         # EndeavourOS script (Install the Faded-Dream theme from the themes section of the settings app, do so before running script and download all wallpapers)
 
@@ -2688,7 +2689,7 @@ elif category == '4':
                 elif wallpapers == 'n':
                     os.system('sudo apt install --no-upgrade git')
                     os.system('git clone https://github.com/kylecartier/python-programs.git')
-                    os.system('sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx git net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  ')
+                    os.system('sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  ')
                     os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
                     os.system('gsettings set org.cinnamon.desktop.interface gtk-theme "Arc-Dark"')
                     os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
@@ -3118,7 +3119,21 @@ elif category == '5':
                         exit(0)
 
                 elif firewalld_option == '2':
-                    os.system('sudo firewall-cmd --state')
+                    print('\nOptions')
+                    print('-------------------------------------')                                       # Add this section to Python linux utility and put firewalld options in menu 
+                    print('1. check firewalld status')
+                    print('2. run firewalld')
+
+                    firewalld_run_option = input('\nChoose an option: ')
+
+                    if firewalld_run_option == '1':
+                        os.system('sudo firewall-cmd --state')
+
+                    elif firewalld_run_option == '2':
+                        os.system('sudo systemctl enable --now firewalld')
+
+                    else:
+                        exit(0)
 
                 elif firewalld_option == '3':
 
@@ -3166,16 +3181,16 @@ elif category == '5':
                 if ufw_command == '1':
                     rule = input('Enter a rule to modify: ')
                     command = input('Want to allow, deny, limit, or reject the firewall rule?: ')
-                    if command == 'allow':
+                    if command == 'Allow' or command == 'allow' :
                         os.system('sudo ufw allow ' + rule)
                         
-                    elif command == 'deny':
+                    elif command == 'Deny' or command == 'deny':
                         os.system('sudo ufw deny ' + rule)
                         
-                    elif command == 'limit':
+                    elif command == 'Limit' or command == 'limit':
                         os.system('sudo ufw limit ' + rule)
                         
-                    elif command == 'reject':
+                    elif command == 'Reject' or command == 'reject':
                         os.system('sudo ufw reject ' + rule)
                         
                     else:
@@ -3540,6 +3555,11 @@ elif category == '0':
 
     else:
         print(command + ' not found in command list')
+        exit(0)
+
+    exit_string = []
+
+    if category not in exit_string:
         exit(0)
 
 else:
