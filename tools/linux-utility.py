@@ -2477,6 +2477,8 @@ elif category == '4':
                     os.system('sudo shutdown -r 1')
                 else:
                     exit(0)
+            else:
+                exit(0)
 
         # Debian script
 
