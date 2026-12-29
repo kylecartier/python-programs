@@ -9,7 +9,6 @@ word = input("Enter a word: ")
 if word == "h@ck3r!":
     os.system('./jr.py') 
 else:
-    print()
-    print("Have a good day!")
+    exit(0
 
 # End of code
