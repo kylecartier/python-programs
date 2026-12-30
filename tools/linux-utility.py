@@ -2987,30 +2987,51 @@ elif category == '4':
             distribution = input ('\nChoose an option: ')
 
             if distribution == '1':
-                os.system('sudo pacman -Syu && yay -Sua')
+                os.system('sudo pacman -Syu sudo pacman -S --needed yay && yay -Sua')
                 os.system('yay -Yc --noconfirm')
-
+                os.system('sudo pacman -S qtile')
+                os.system('git clone https://github.com/kylecartier/python-programs.git')
+                os.system('cd python-programs/tools/dotfiles/configs/ && cp config.py config.py.backup && mkdir -p $HOME/.config/qtile && mv config.py $HOME/.config/qtile/')
+                os.system('sudo shutdown -r 1')
 
             elif distribution == '2':
-                os.system('sudo apt update && sudo apt autoremove')
-
+                os.system('sudo apt update && sudo apt autoremove')   
+                os.system('sudo apt install qtile')
+                os.system('git clone https://github.com/kylecartier/python-programs.git')
+                os.system('cd python-programs/tools/dotfiles/configs/ && cp config.py config.py.backup && mkdir -p $HOME/.config/qtile && mv config.py $HOME/.config/qtile/')
+                os.system('sudo dpkg-reconfigure lightdm')
+                os.system('sudo shutdown -r 1')
 
             elif distribution == '3':
                 os.system('sudo pacman -Syu && yay -Sua')
                 os.system('yay -Yc --noconfirm')
-
+                os.system('sudo pacman -S qtile')
+                os.system('git clone https://github.com/kylecartier/python-programs.git')
+                os.system('cd python-programs/tools/dotfiles/configs/ && cp config.py config.py.backup && mkdir -p $HOME/.config/qtile && mv config.py $HOME/.config/qtile/')
+                os.system('sudo shutdown -r 1')
 
             elif distribution == '4':
                 os.system('sudo dnf update && sudo dnf autoremove')
-
+                os.system('sudo dnf install qtile xorg-x11-server-Xorg slick-greeter lightdm-settings')
+                os.system('git clone https://github.com/kylecartier/python-programs.git')
+                os.system('cd python-programs/tools/dotfiles/configs/ && cp config.py config.py.backup && mkdir -p $HOME/.config/qtile && mv config.py $HOME/.config/qtile/')
+                os.system('sudo systemctl disable gdm && sudo systemctl enable lightdm')
+                os.system('sudo shutdown -r 1')
 
             elif distribution == '5':
                 os.system('sudo apt update && sudo apt autoremove')
-
+                os.system('sudo apt install qtile')
+                os.system('git clone https://github.com/kylecartier/python-programs.git')
+                os.system('cd python-programs/tools/dotfiles/configs/ && cp config.py config.py.backup && mkdir -p $HOME/.config/qtile && mv config.py $HOME/.config/qtile/')
+                os.system('sudo shutdown -r 1')
 
             elif distribution == '6':
                 os.system('sudo apt update && sudo apt autoremove')
-
+                os.system('sudo apt install --no-upgrade qtile xorg slick-greeter lightdm-settings')
+                os.system('git clone https://github.com/kylecartier/python-programs.git')
+                os.system('cd python-programs/tools/dotfiles/configs/ && cp config.py config.py.backup && mkdir -p $HOME/.config/qtile && mv config.py $HOME/.config/qtile/')
+                os.system('sudo dpkg-reconfigure lightdm')
+                os.system('sudo shutdown -r 1')
 
             else:
                 exit(0)
@@ -3028,29 +3049,56 @@ elif category == '4':
                 distribution = input ('\nChoose an option: ')
         
                 if distribution == '1':
-                    os.system('sudo pacman -Syu && yay -Sua')
+                    os.system('sudo pacman -Syu && sudo pacman -S --needed yay && yay -Sua')
                     os.system('yay -Yc --noconfirm')
+                    os.system('sudo pacman -S xmonad xmonad-contrib')
+                    os.system('git clone https://github.com/kylecartier/haskell-programs.git')
+                    os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
+                    os.system('sudo shutdown -r 1')
 
         
                 elif distribution == '2':
                     os.system('sudo apt update && sudo apt autoremove')
+                    os.system('sudo apt install --no-upgrade git xmonad libghc-xmonad-dev libghc-xmonad-contrib-dev')
+                    os.system('git clone https://github.com/kylecartier/haskell-programs.git')
+                    os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
+                    os.system('sudo dpkg-reconfigure lightdm')
+                    os.system('sudo shutdown -r 1')
 
         
                 elif distribution == '3':
                     os.system('sudo pacman -Syu && yay -Sua')
                     os.system('yay -Yc --noconfirm')
+                    os.system('sudo pacman -S xmonad xmonad-contrib')
+                    os.system('git clone https://github.com/kylecartier/haskell-programs.git')
+                    os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
+                    os.system('sudo shutdown -r 1')
 
         
                 elif distribution == '4':
                     os.system('sudo dnf update && sudo dnf autoremove')
+                    os.system('sudo dnf install git xmonad ghc-xmonad-devel ghc-xmonad-contrib-devel')
+                    os.system('git clone https://github.com/kylecartier/haskell-programs.git')
+                    os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
+                    os.system('sudo systemctl disable gdm && sudo systemctl enable lightdm')
+                    os.system('sudo shutdown -r 1')
 
         
                 elif distribution == '5':
                     os.system('sudo apt update && sudo apt autoremove')
+                    os.system('sudo apt install --no-upgrade git xmonad libghc-xmonad-dev libghc-xmonad-contrib-dev')
+                    os.system('git clone https://github.com/kylecartier/haskell-programs.git')
+                    os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
+                    os.system('sudo shutdown -r 1')
 
         
                 elif distribution == '6':
                     os.system('sudo apt update && sudo apt autoremove')
+                    os.system('sudo apt install --no-upgrade git xmonad libghc-xmonad-dev libghc-xmonad-contrib-dev xorg slick-greeter lightdm-settings')
+                    os.system('git clone https://github.com/kylecartier/haskell-programs.git')
+                    os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
+                    os.system('sudo dpkg-reconfigure lightdm')
+                    os.system('sudo shutdown -r 1')
                     
         
                 else:
