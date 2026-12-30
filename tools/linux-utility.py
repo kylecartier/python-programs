@@ -2429,7 +2429,7 @@ elif category == '4':
 
         run_script = input('\nChoose script to run: ')  
 
-        # CachyOS script 
+        # CachyOS script (Install the Faded-Dream theme from the themes section of the settings app. do so before running script
 
         if run_script == "1":
             os.system('sudo pacman -Syu && sudo pacman -S --needed yay && yay -Sua')
