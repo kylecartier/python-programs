@@ -3040,7 +3040,7 @@ elif category == '4':
             else:
                 exit(0)
 
-        if window_manager == '2': 
+        elif window_manager == '2': 
                 print('\nDistributions')
                 print('-------------------------------------')
                 print('1. CachyOS')
