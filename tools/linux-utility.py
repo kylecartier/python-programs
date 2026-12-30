@@ -6,7 +6,7 @@ import os
 
 # Linux Utility
 
-# Lists options or exit 
+# Lists options or exit
 
 print() 
 
