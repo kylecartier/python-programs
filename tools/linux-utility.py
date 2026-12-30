@@ -2508,6 +2508,77 @@ elif category == '4':
         elif run_script == "2":
             os.system('sudo apt update && sudo apt upgrade')
             os.system('sudo apt autoremove')
+            clear_cache = input('Do you want to clear package cache?: ')
+            clear_disk_space = input('Do you need to clean up disk space?: ')
+            next_dns = input('Do you want to install / configure / remove NextDNS?: ')
+            virtualbox = input('Do you have VirtualBox downloaded?: ')
+            virt_manager = input("Do you want to install / configure virt-manager?: ")
+            vscode = input('Do you have VSCode downloaded?: ')
+            veracrypt = input('Do you have VeraCrypt downloaded?: ')
+            post_install = input('Do you want to run my post installation script?: ')
+            if clear_cache == 'y':
+                os.system('sudo apt autoclean')
+            if clear_disk_space == 'y':
+                os.system('sudo apt clean')
+            if next_dns == 'y':
+                os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
+            if virtualbox == 'y':
+                os.system('sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers $USER')
+            if virt_manager == "y":
+                os.system('sudo apt install qemu-kvm libvirt-daemon-system libvirt-clients bridge-utils virt-manager')
+                os.system('sudo systemctl enable --now libvirtd')
+                os.system('sudo usermod -aG libvirt,kvm $USER')
+            if vscode == 'y':
+                os.system('sudo apt install ./vscode*.deb')
+            if veracrypt == 'y':
+                os.system('sudo apt install ./veracrypt*.deb')
+            if post_install == 'y':
+                wallpapers = input('Do you want my wallpapers?: ')
+                if wallpapers == 'y':
+                    os.system('sudo apt install --no-upgrade git')
+                    os.system('git clone https://github.com/kylecartier/python-programs.git')
+                    os.system('cd python-programs/tools/dotfiles/ && mv wallpapers "desktop-walls" && mv "desktop-walls" ~/Pictures/ && cd ../../.. && rm ~/Pictures/"desktop-walls"/README.md')
+                    os.system('gsettings set org.cinnamon.desktop.background picture-uri "file://$HOME/Pictures/desktop-walls/warm-trees.jpg"')
+                    os.system('sudo cp -r ~/Pictures/"desktop-walls"/ /usr/share/backgrounds/')
+                    os.system('sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  ')
+                    os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                    os.system('gsettings set org.cinnamon.desktop.interface gtk-theme "Arc-Dark"')
+                    os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
+                    os.system('flatpak install zoom discord chrome')
+                    os.system('git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git')
+                    os.system('cd Tela-circle-icon-theme && ./install.sh -a')
+                    os.system('rm -rf Tela-circle-icon-theme/')
+                    os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
+                    os.system('git clone https://github.com/geany/geany-themes.git')
+                    os.system('cd geany-themes && ./install.sh')
+                    os.system('rm -rf geany-themes/')
+                    os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
+                    os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
+                    os.system('sudo updatedb')
+                    os.system('sudo shutdown -r 1')
+                elif wallpapers == 'n':
+                    os.system('sudo apt install --no-upgrade git')
+                    os.system('git clone https://github.com/kylecartier/python-programs.git')
+                    os.system('sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  ')
+                    os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
+                    os.system('gsettings set org.cinnamon.desktop.interface gtk-theme "Arc-Dark"')
+                    os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
+                    os.system('flatpak install zoom discord chrome')
+                    os.system('git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git')
+                    os.system('cd Tela-circle-icon-theme && ./install.sh -a')
+                    os.system('rm -rf Tela-circle-icon-theme/')
+                    os.system('gsettings set org.cinnamon.desktop.interface icon-theme "Tela-circle-nord-dark"')
+                    os.system('git clone https://github.com/geany/geany-themes.git')
+                    os.system('cd geany-themes && ./install.sh')
+                    os.system('rm -rf geany-themes/')
+                    os.system('export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/')
+                    os.system('sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable')
+                    os.system('sudo updatedb')
+                    os.system('sudo shutdown -r 1')
+                else:
+                    exit(0)
+            else:
+                exit(0)
 
         # EndeavourOS script (Install the Faded-Dream theme from the themes section of the settings app, do so before running script and download all wallpapers)
 
@@ -2638,6 +2709,7 @@ elif category == '4':
             next_dns = input('Do you want to install / configure / remove NextDNS?: ')
             ms_fonts = input('Do you want to install Microsoft fonts?: ')
             virtualbox = input('Do you have VirtualBox downloaded?: ')
+            virt_manager = input("Do you want to install / configure virt-manager?: ")
             vscode = input('Do you have VSCode downloaded?: ')
             veracrypt = input('Do you have VeraCrypt downloaded?: ')
             post_install = input('Do you want to run my post installation script?: ')
@@ -2651,6 +2723,10 @@ elif category == '4':
                 os.system('sudo apt install ttf-mscorefonts-installer')
             if virtualbox == 'y':
                 os.system('sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers $USER')
+            if virt_manager == "y":
+                os.system('sudo apt install qemu-kvm libvirt-daemon-system libvirt-clients bridge-utils virt-manager')
+                os.system('sudo systemctl enable --now libvirtd')
+                os.system('sudo usermod -aG libvirt,kvm $USER')
             if vscode == 'y':
                 os.system('sudo apt install ./vscode*.deb')
             if veracrypt == 'y':
@@ -2883,6 +2959,7 @@ elif category == '4':
             next_dns = input('Do you want to install / configure / remove NextDNS?: ')
             ms_fonts = input('Do you want to install Microsoft fonts?: ')
             virtualbox = input('Do you have VirtualBox downloaded?: ')
+            virt_manager = input("Do you want to install / configure virt-manager?: ")
             vscode = input('Do you have VSCode downloaded?: ')
             veracrypt = input('Do you have VeraCrypt downloaded?: ')
             post_install = input('Do you want to run my post installation script?: ')
@@ -2896,6 +2973,10 @@ elif category == '4':
                 os.system('sudo apt install ttf-mscorefonts-installer')
             if virtualbox == 'y':
                 os.system('sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers $USER')
+            if virt_manager == "y":
+                os.system('sudo apt install qemu-kvm libvirt-daemon-system libvirt-clients bridge-utils virt-manager')
+                os.system('sudo systemctl enable --now libvirtd')
+                os.system('sudo usermod -aG libvirt,kvm $USER')
             if vscode == 'y':
                 os.system('sudo apt install ./vscode*.deb')
             if veracrypt == 'y':
