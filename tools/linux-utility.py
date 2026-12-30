@@ -3543,7 +3543,7 @@ elif category == '6':
         else:
             exit(0)
 
-# Need some help?
+# Man Page
             
 elif category == '0':
 
@@ -3556,6 +3556,8 @@ elif category == '0':
     else:
         print(command + ' not found in command list')
         exit(0)
+
+# Exit
 
 else:
     exit(0)
