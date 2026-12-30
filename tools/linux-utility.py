@@ -620,7 +620,8 @@ if category == '1':
                 print('1. check timeshift status')
                 print('2. delete snapshots')
                 print('3. list snapshots')
-                print('4. show timeshift version')
+                print('4. restore to a snapshot')
+                print('5. show timeshift version')
                 
                 options_command = input('\nChoose an option: ')
                 
@@ -646,8 +647,11 @@ if category == '1':
                 
                 elif options_command == '3':
                     os.system('sudo timeshift --list')
-                    
+
                 elif options_command == '4':
+                    os.system('sudo timeshift --restore')
+                    
+                elif options_command == '5':
                     os.system('timeshift --version')
 
                 else:
