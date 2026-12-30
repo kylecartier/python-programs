@@ -2540,7 +2540,7 @@ elif category == '4':
                     os.system('cd python-programs/tools/dotfiles/ && mv wallpapers "desktop-walls" && mv "desktop-walls" ~/Pictures/ && cd ../../.. && rm ~/Pictures/"desktop-walls"/README.md')
                     os.system('gsettings set org.cinnamon.desktop.background picture-uri "file://$HOME/Pictures/desktop-walls/warm-trees.jpg"')
                     os.system('sudo cp -r ~/Pictures/"desktop-walls"/ /usr/share/backgrounds/')
-                    os.system('sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  ')
+                    os.system('sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  ')
                     os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
                     os.system('gsettings set org.cinnamon.desktop.interface gtk-theme "Arc-Dark"')
                     os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
@@ -2559,7 +2559,7 @@ elif category == '4':
                 elif wallpapers == 'n':
                     os.system('sudo apt install --no-upgrade git')
                     os.system('git clone https://github.com/kylecartier/python-programs.git')
-                    os.system('sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  ')
+                    os.system('sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  ')
                     os.system('cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md')
                     os.system('gsettings set org.cinnamon.desktop.interface gtk-theme "Arc-Dark"')
                     os.system('gsettings set org.cinnamon.theme name "Faded-Dream"')
@@ -2895,8 +2895,8 @@ elif category == '4':
                     # os.system('git clone https://github.com/kylecartier/python-programs.git')
                     nvidia = input('Do you have a nvidia card?: ')
                     if nvidia == 'y':
-                        os.system('sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release')
                         os.system('sudo dnf install kernel-devel-matched kernel-headers')
+                        os.system('sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release')
                         os.system('sudo dnf config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel9/x86_64/cuda-rhel9.repo')
                         os.system('sudo dnf module enable nvidia-driver:open-dkms')
                         os.system('sudo dnf install nvidia-open')
@@ -3072,7 +3072,7 @@ elif category == '4':
             distribution = input ('\nChoose an option: ')
 
             if distribution == '1':
-                os.system('sudo pacman -Syu sudo pacman -S --needed yay && yay -Sua')
+                os.system('sudo pacman -Syu && sudo pacman -S --needed yay && yay -Sua')
                 os.system('yay -Yc --noconfirm')
                 os.system('sudo pacman -S qtile')
                 os.system('git clone https://github.com/kylecartier/python-programs.git')
@@ -3138,14 +3138,14 @@ elif category == '4':
                     os.system('yay -Yc --noconfirm')
                     os.system('sudo pacman -S xmonad xmonad-contrib')
                     os.system('git clone https://github.com/kylecartier/haskell-programs.git')
-                    os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
+                    os.system('cd haskell-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
                     os.system('sudo shutdown -r 1')
 
                 elif distribution == '2':
                     os.system('sudo apt update && sudo apt autoremove')
                     os.system('sudo apt install --no-upgrade git xmonad libghc-xmonad-dev libghc-xmonad-contrib-dev')
                     os.system('git clone https://github.com/kylecartier/haskell-programs.git')
-                    os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
+                    os.system('cd haskell-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
                     os.system('sudo dpkg-reconfigure lightdm')
                     os.system('sudo shutdown -r 1')
         
@@ -3154,14 +3154,14 @@ elif category == '4':
                     os.system('yay -Yc --noconfirm')
                     os.system('sudo pacman -S xmonad xmonad-contrib')
                     os.system('git clone https://github.com/kylecartier/haskell-programs.git')
-                    os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
+                    os.system('cd haskell-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
                     os.system('sudo shutdown -r 1')
         
                 elif distribution == '4':
                     os.system('sudo dnf update && sudo dnf autoremove')
                     os.system('sudo dnf install git xmonad ghc-xmonad-devel ghc-xmonad-contrib-devel')
                     os.system('git clone https://github.com/kylecartier/haskell-programs.git')
-                    os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
+                    os.system('cd haskell-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
                     os.system('sudo systemctl disable gdm && sudo systemctl enable lightdm')
                     os.system('sudo shutdown -r 1')
         
@@ -3169,14 +3169,14 @@ elif category == '4':
                     os.system('sudo apt update && sudo apt autoremove')
                     os.system('sudo apt install --no-upgrade git xmonad libghc-xmonad-dev libghc-xmonad-contrib-dev')
                     os.system('git clone https://github.com/kylecartier/haskell-programs.git')
-                    os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
+                    os.system('cd haskell-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
                     os.system('sudo shutdown -r 1')
         
                 elif distribution == '6':
                     os.system('sudo apt update && sudo apt autoremove')
                     os.system('sudo apt install --no-upgrade git xmonad libghc-xmonad-dev libghc-xmonad-contrib-dev xorg slick-greeter lightdm-settings')
                     os.system('git clone https://github.com/kylecartier/haskell-programs.git')
-                    os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
+                    os.system('cd haskell-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
                     os.system('sudo dpkg-reconfigure lightdm')
                     os.system('sudo shutdown -r 1')                
         
