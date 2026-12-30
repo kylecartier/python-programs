@@ -3056,7 +3056,6 @@ elif category == '4':
                     os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
                     os.system('sudo shutdown -r 1')
 
-        
                 elif distribution == '2':
                     os.system('sudo apt update && sudo apt autoremove')
                     os.system('sudo apt install --no-upgrade git xmonad libghc-xmonad-dev libghc-xmonad-contrib-dev')
@@ -3064,7 +3063,6 @@ elif category == '4':
                     os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
                     os.system('sudo dpkg-reconfigure lightdm')
                     os.system('sudo shutdown -r 1')
-
         
                 elif distribution == '3':
                     os.system('sudo pacman -Syu && yay -Sua')
@@ -3073,7 +3071,6 @@ elif category == '4':
                     os.system('git clone https://github.com/kylecartier/haskell-programs.git')
                     os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
                     os.system('sudo shutdown -r 1')
-
         
                 elif distribution == '4':
                     os.system('sudo dnf update && sudo dnf autoremove')
@@ -3082,7 +3079,6 @@ elif category == '4':
                     os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
                     os.system('sudo systemctl disable gdm && sudo systemctl enable lightdm')
                     os.system('sudo shutdown -r 1')
-
         
                 elif distribution == '5':
                     os.system('sudo apt update && sudo apt autoremove')
@@ -3090,7 +3086,6 @@ elif category == '4':
                     os.system('git clone https://github.com/kylecartier/haskell-programs.git')
                     os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
                     os.system('sudo shutdown -r 1')
-
         
                 elif distribution == '6':
                     os.system('sudo apt update && sudo apt autoremove')
@@ -3098,8 +3093,7 @@ elif category == '4':
                     os.system('git clone https://github.com/kylecartier/haskell-programs.git')
                     os.system('cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/')
                     os.system('sudo dpkg-reconfigure lightdm')
-                    os.system('sudo shutdown -r 1')
-                    
+                    os.system('sudo shutdown -r 1')                
         
                 else:
                     exit(0)
