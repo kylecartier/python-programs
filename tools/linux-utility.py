@@ -3632,8 +3632,6 @@ elif category == '5':
                 else:
                     exit(0)
 
-
-
             elif john_tool == '3':
                         
                 print('\nPackage Managers')
