@@ -2442,6 +2442,7 @@ elif category == '4':
             clear_cache = input('Do you want to clear package cache?: ')
             next_dns = input('Do you want to install / configure / remove NextDNS?: ')
             ms_fonts = input('Do you want to install Microsoft fonts?: ')
+            virt_manager = input("Do you want to install / configure virt-manager?: ")
             post_install = input('Do you want to run my post installation script?: ')
             if clear_cache == 'y':
                 print('\nPackage Cache')
@@ -2459,6 +2460,10 @@ elif category == '4':
                 os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
             if ms_fonts == 'y':
                 os.system('sudo pacman -S --needed ttf-ms-fonts')
+            if virt_manager == 'y':
+                os.system('sudo pacman -S --needed qemu virt-manager libvirt dnsmasq ebtables iptables-nft')
+                os.system('sudo systemctl enable --now libvirtd')
+                os.system('sudo usermod -aG libvirt,kvm $USER')
             if post_install == 'y':
                 wallpapers = input('Do you want my wallpapers?: ')
                 if wallpapers == 'y':
@@ -2589,6 +2594,7 @@ elif category == '4':
             clear_cache = input('Do you want to clear package cache?: ')
             next_dns = input('Do you want to install / configure / remove NextDNS?: ')
             ms_fonts = input('Do you want to install Microsoft fonts?: ')
+            virt_manager = input("Do you want to install / configure virt-manager?: ")
             post_install = input('Do you want to run my post installation script?: ')
             if clear_cache == 'y':
                 print('\nPackage Cache')
@@ -2606,6 +2612,10 @@ elif category == '4':
                 os.system('sh -c "$(curl -sL https://nextdns.io/install)"')
             if ms_fonts == 'y':
                 os.system('sudo pacman -S --needed ttf-ms-fonts')
+            if virt_manager == 'y':
+                os.system('sudo pacman -S --needed qemu virt-manager libvirt dnsmasq ebtables iptables-nft')
+                os.system('sudo systemctl enable --now libvirtd')
+                os.system('sudo usermod -aG libvirt,kvm $USER')
             if post_install == 'y':
                 wallpapers = input('Do you want my wallpapers?: ')
                 if wallpapers == 'y':
