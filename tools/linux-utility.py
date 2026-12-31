@@ -3611,13 +3611,13 @@ elif category == '5':
 
                 if john_option == '1':
                     locked_file = input('Enter name of password protected file: ')
-                    file_format = input('\nEnter file format: : ')
+                    file_format = input('\nEnter file format: ')
                     if locked_file != '' and file_format == '.zip': 
                         os.system('zip2john ' + locked_file + file_format)
                         os.system('zip2john ' + locked_file + file_format + ' > hash.txt')
                         os.system('john --show --format=zip hash.txt')
                     elif locked_file != '' and file_format == '.pdf': 
-                        os.system('pdf2john ' + locked_file + file_format')
+                        os.system('pdf2john ' + locked_file + file_format)
                         os.system('pdf2john ' + locked_file + file_format + ' > hash.txt')
                         os.system('john --show --format=pdf hash.txt')
                     elif locked_file != '' and file_format == '.rar':
