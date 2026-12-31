@@ -3572,10 +3572,63 @@ elif category == '5':
     elif tools == '2':
         print('\nOffensive Tools')
         print('-------------------------------------')
-        print('1. ')
+        print('1. john')
     
         offensive_tool = input('\nChoose an option: ')
 
+        if offensive_tool == "1":
+            print('1. install john')
+            print('2. john options')
+            print('3. uninstall johm')
+            
+            john_option = input('\nChoose an option: ')
+            
+            if john_option == '1':
+            
+                print('\nPackage Managers')
+                print('-------------------------------------')
+                print('1. apt')
+                print('2. dnf')
+                print('3. pacman')
+            
+                package_manager = input('\nChoose an option: ')
+            
+                if package_manager == '1':
+                    os.system('sudo apt install john')
+                elif package_manager == '2':
+                    os.system('sudo dnf install john')
+                elif package_manager == '3':
+                    os.system('sudo pacman -S john')
+                else:
+                    exit(0)
+
+
+
+
+
+
+            elif john_option == '3':
+                        
+                print('\nPackage Managers')
+                print('-------------------------------------')
+                print('1. apt')
+                print('2. dnf')
+                print('3. pacman')
+                        
+                package_manager = input('\nChoose an option: ')
+                        
+                if package_manager == '1':
+                    os.system('sudo apt remove john')
+                elif package_manager == '2':
+                    os.system('sudo dnf remove john')
+                elif package_manager == '3':
+                    os.system('sudo pacman -Rns john')
+                else:
+                    exit(0)
+            else:
+                exit(0)
+        else: 
+            exit(0)
     else:
         exit(0)
 
