@@ -3602,8 +3602,35 @@ elif category == '5':
                 else:
                     exit(0)
 
+            elif john_tool == '2':
+                print('\nOptions')
+                print('-------------------------------------')
+                print('1. get the password to a protected file')
+
+                john_option = input('\nChoose an option: ')
+
+                if john_option == '1':
+                    locked_file = input('Enter text filename to get the hash: ')
+                    if locked_file != '' and locked_file == '.zip': 
+                        os.system('zip2john ' ++ locked_file ++ ' .zip')
+                        os.system('zip2john ' ++ locked_file ++ ' .zip > hash.txt')
+                        os.system('john --show --format=zip hash.txt')
+                    elif locked_file != '' and locked_file == '.pdf': 
+                        os.system('pdf2john ' ++ locked_file ++ ' .zip')
+                        os.system('pdf2john ' ++ locked_file ++ ' .zip > hash.txt')
+                        os.system('john --show --format=pdf hash.txt')
+                    elif locked_file != '' and locked_file == '.rar':
+                        os.system('rar2john ' ++ locked_file ++ ' .zip')
+                        os.system('rar2john ' ++ locked_file ++ ' .zip > hash.txt')
+                        os.system('john --show --format=rar hash.txt')
+                    else:
+                        exit(0)
 
 
+
+
+                else:
+                    exit(0)
 
 
 
