@@ -3581,9 +3581,9 @@ elif category == '5':
             print('2. john options')
             print('3. uninstall johm')
             
-            john_option = input('\nChoose an option: ')
+            john_tool = input('\nChoose an option: ')
             
-            if john_option == '1':
+            if john_tool == '1':
             
                 print('\nPackage Managers')
                 print('-------------------------------------')
@@ -3607,7 +3607,7 @@ elif category == '5':
 
 
 
-            elif john_option == '3':
+            elif john_tool == '3':
                         
                 print('\nPackage Managers')
                 print('-------------------------------------')
