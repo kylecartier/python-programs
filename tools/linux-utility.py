@@ -2431,7 +2431,7 @@ elif category == '4':
         print('6. Rocky Linux 9 post installation')
         print('7. Ubuntu post installation')
 
-        run_script = input('\nChoose script to run: ')  
+        run_script = input('\nChoose an option: ')  
 
         # CachyOS script (Install the Faded-Dream theme from the themes section of the settings app. do so before running script)
 
